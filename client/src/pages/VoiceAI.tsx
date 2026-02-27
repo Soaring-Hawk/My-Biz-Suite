@@ -232,57 +232,41 @@ export default function VoiceAI() {
         </div>
       </section>
 
-      {/* ── Video Section ── */}
-      <section className="py-20 px-4 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection className="text-center mb-10">
-            <span className="inline-block bg-orange-50 text-orange-600 text-sm font-bold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">See It In Action</span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">
-              Watch Voice AI Handle a Real Call
+      {/* ── EXPLAINER VIDEO ── */}
+      <AnimatedSection className="py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="inline-block bg-orange-50 text-orange-600 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+              Why Voice AI?
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-4">
+              Every Call Answered.{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-purple-600">Every Time.</span>
             </h2>
-            <p className="text-gray-600 max-w-xl mx-auto">
-              See exactly how your personalized Voice AI assistant greets callers, answers questions, books appointments, and captures leads — all without any human involvement.
+            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+              See how Voice AI answers calls, books appointments, and captures leads 24/7 — in your brand's voice, without a single human on the line.
             </p>
-          </AnimatedSection>
+          </div>
+          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-black">
+            <video
+              className="w-full h-auto"
+              controls
+              playsInline
+              preload="metadata"
+            >
+              <source
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/VoiceAIIntroduction_7fba4701.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </AnimatedSection>
 
-          {/* ── VIDEO EMBED AREA ── */}
-          {/* 
-            TO EMBED YOUR VIDEO:
-            Replace the placeholder div below with your video iframe.
-            
-            YouTube example:
-            <iframe 
-              src="https://www.youtube.com/embed/YOUR_VIDEO_ID" 
-              title="Voice AI Demo"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full"
-            />
-            
-            Vimeo example:
-            <iframe 
-              src="https://player.vimeo.com/video/YOUR_VIDEO_ID"
-              title="Voice AI Demo"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full"
-            />
-          */}
-          <AnimatedSection>
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-200 bg-gray-900" style={{ aspectRatio: "16/9" }}>
-              {/* VIDEO EMBED PLACEHOLDER — Replace this div with your iframe */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-gray-900 via-purple-950 to-gray-900">
-                <div className="w-20 h-20 rounded-full bg-orange-500/20 border-2 border-orange-400/40 flex items-center justify-center mb-4">
-                  <div className="w-0 h-0 border-t-[14px] border-t-transparent border-b-[14px] border-b-transparent border-l-[24px] border-l-orange-400 ml-2" />
-                </div>
-                <p className="text-white/70 font-semibold text-lg mb-2">Video Coming Soon</p>
-                <p className="text-white/40 text-sm text-center max-w-xs">
-                  Replace this placeholder with your video embed code to showcase Voice AI in action.
-                </p>
-              </div>
-              {/* END PLACEHOLDER */}
-            </div>
-          </AnimatedSection>
+      {/* ── Demo CTA (kept) ── */}
+      <section className="py-0 px-4 bg-white">
+        <div className="max-w-4xl mx-auto">
 
           {/* Demo CTA */}
           <AnimatedSection className="mt-8 text-center">
