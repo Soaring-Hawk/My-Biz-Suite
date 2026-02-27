@@ -370,7 +370,7 @@ export default function ReviewsAI() {
               preload="metadata"
             >
               <source
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/My_Biz_Suite_Review_AI_e1ba7afa.mp4"
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/ReviewsAIIntroduction_7e3d540f.mp4"
                 type="video/mp4"
               />
               Your browser does not support the video tag.
