@@ -7,10 +7,10 @@ const LOGO_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/
 
 const aiToolsLinks = [
   {
-    label: "Voice AI",
-    href: "/ai-tools/voice-ai",
-    desc: "Your 24/7 AI receptionist",
-    icon: Mic,
+    label: "Content AI",
+    href: "/ai-tools/content-ai",
+    desc: "Write emails, posts & blogs with AI",
+    icon: FileText,
   },
   {
     label: "Conversation AI",
@@ -25,22 +25,22 @@ const aiToolsLinks = [
     icon: LayoutTemplate,
   },
   {
-    label: "Content AI",
-    href: "/ai-tools/content-ai",
-    desc: "Write emails, posts & blogs with AI",
-    icon: FileText,
+    label: "Reviews AI",
+    href: "/ai-tools/reviews-ai",
+    desc: "Automate your reputation 24/7",
+    icon: Star,
+  },
+  {
+    label: "Voice AI",
+    href: "/ai-tools/voice-ai",
+    desc: "Your 24/7 AI receptionist",
+    icon: Mic,
   },
   {
     label: "Workflow AI",
     href: "/ai-tools/workflow-ai",
     desc: "Automate your business in plain English",
     icon: GitBranch,
-  },
-  {
-    label: "Reviews AI",
-    href: "/ai-tools/reviews-ai",
-    desc: "Automate your reputation 24/7",
-    icon: Star,
   },
   // Future AI tools can be added here
 ];
