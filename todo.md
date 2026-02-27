@@ -79,3 +79,8 @@
 ## Growth Stack Updates
 - [x] Rename "Get the Full Growth Stack" button to "Learn About the Full Growth Stack"
 - [x] Add Growth Stack link to main navbar
+
+## AI Funnel Builder Page
+- [x] Build /ai-tools/funnel-builder page (no pricing, no GHL mentions)
+- [x] Add Funnel Builder to AI Tools dropdown in Navbar
+- [x] Wire up route in App.tsx
