@@ -75,3 +75,7 @@
 
 ## Bug Fixes
 - [x] Fix scroll-to-top on all page navigations
+
+## Growth Stack Updates
+- [x] Rename "Get the Full Growth Stack" button to "Learn About the Full Growth Stack"
+- [x] Add Growth Stack link to main navbar

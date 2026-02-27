@@ -490,7 +490,7 @@ export default function Home() {
               style={{ background: "linear-gradient(135deg, oklch(0.38 0.19 300) 0%, oklch(0.28 0.17 300) 100%)" }}
             >
               <Link href="/growth-stack">
-                Get The Full Growth Stack <ArrowRight size={18} className="ml-2" />
+                Learn About the Full Growth Stack <ArrowRight size={18} className="ml-2" />
               </Link>
             </Button>
           </div>

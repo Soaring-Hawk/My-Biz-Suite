@@ -24,6 +24,7 @@ const aiToolsLinks = [
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Features", href: "/features" },
+  { label: "Growth Stack", href: "/growth-stack" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
