@@ -41,7 +41,7 @@ const growthStackItems = [
     tagline: "Never miss another lead",
     description:
       "Automatically capture every lead the moment they reach out. Missed-Call Text-Back, 2-Way Texting, and Consolidated Social Chat ensure every prospect gets an instant, personalized response — even when you're on the job.",
-    features: ["Missed-Call Text-Back", "2-Way Text Messaging", "Consolidated Social Chat", "Smart Webchat Widget"],
+    features: ["Voice AI Agent", "2-Way Text Messaging", "Consolidated Social Chat", "Smart Webchat Widget"],
     color: "from-orange-500 to-orange-600",
     bgColor: "bg-orange-50",
     iconColor: "text-orange-500",
