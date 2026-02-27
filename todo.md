@@ -110,3 +110,7 @@
 - [x] Scrape GHL video testimonials article for feature details
 - [x] Add Video Testimonials section to ReviewsAI.tsx
 - [x] Update What's Included checklist with Video Testimonials
+
+## Workflow AI Explainer Video
+- [x] Upload Workflow AI explainer video to CDN
+- [x] Add explainer video section to WorkflowAI.tsx (separate from demo video placeholder)
