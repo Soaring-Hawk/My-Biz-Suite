@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, Mic, MessageSquare, LayoutTemplate, FileText, GitBranch } from "lucide-react";
+import { Menu, X, ChevronDown, Mic, MessageSquare, LayoutTemplate, FileText, GitBranch, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const LOGO_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663082761896/MdwAgqKbQdEbcBVJ.png";
@@ -35,6 +35,12 @@ const aiToolsLinks = [
     href: "/ai-tools/workflow-ai",
     desc: "Automate your business in plain English",
     icon: GitBranch,
+  },
+  {
+    label: "Reviews AI",
+    href: "/ai-tools/reviews-ai",
+    desc: "Automate your reputation 24/7",
+    icon: Star,
   },
   // Future AI tools can be added here
 ];

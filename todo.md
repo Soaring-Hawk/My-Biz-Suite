@@ -100,3 +100,8 @@
 
 ## Messaging Consistency
 - [x] Update hero trust bar: replace "Free onboarding" with consistent no-free-program messaging
+
+## Reviews AI Page
+- [x] Build /ai-tools/reviews-ai page (no pricing, no GHL mentions)
+- [x] Add Reviews AI to AI Tools dropdown in Navbar
+- [x] Wire up route in App.tsx
