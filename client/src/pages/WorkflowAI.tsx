@@ -290,7 +290,7 @@ export default function WorkflowAI() {
               poster=""
             >
               <source
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/Workflow_AI__End_Busywork_ce6742b0.mp4"
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/WorkflowAIIntroduction_b6e08b23.mp4"
                 type="video/mp4"
               />
               Your browser does not support the video tag.
