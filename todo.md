@@ -114,3 +114,6 @@
 ## Workflow AI Explainer Video
 - [x] Upload Workflow AI explainer video to CDN
 - [x] Add explainer video section to WorkflowAI.tsx (separate from demo video placeholder)
+
+## Workflow AI Section Reorder
+- [x] Move explainer video section above the "See Workflow AI in Action" demo video section

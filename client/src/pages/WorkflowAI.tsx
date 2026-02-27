@@ -266,6 +266,39 @@ export default function WorkflowAI() {
         </div>
       </section>
 
+      {/* EXPLAINER VIDEO */}
+      <AnimatedSection className="py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="inline-block bg-purple-50 text-purple-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+              Why Workflow AI?
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-4">
+              End Busywork. Start{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-purple-600">Growing.</span>
+            </h2>
+            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+              See why small business owners are calling Workflow AI the most powerful tool they never knew they needed.
+            </p>
+          </div>
+          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-black">
+            <video
+              className="w-full h-auto"
+              controls
+              playsInline
+              preload="metadata"
+              poster=""
+            >
+              <source
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/Workflow_AI__End_Busywork_ce6742b0.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </AnimatedSection>
+
       {/* VIDEO EMBED PLACEHOLDER */}
       <AnimatedSection className="bg-gray-50 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -575,39 +608,6 @@ export default function WorkflowAI() {
                 <p className="text-gray-600 text-sm leading-relaxed pl-8">{faq.a}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </AnimatedSection>
-
-      {/* EXPLAINER VIDEO */}
-      <AnimatedSection className="py-20 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="inline-block bg-purple-50 text-purple-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
-              Why Workflow AI?
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-4">
-              End Busywork. Start{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-purple-600">Growing.</span>
-            </h2>
-            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-              See why small business owners are calling Workflow AI the most powerful tool they never knew they needed.
-            </p>
-          </div>
-          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-black">
-            <video
-              className="w-full h-auto"
-              controls
-              playsInline
-              preload="metadata"
-              poster=""
-            >
-              <source
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/Workflow_AI__End_Busywork_ce6742b0.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support the video tag.
-            </video>
           </div>
         </div>
       </AnimatedSection>
