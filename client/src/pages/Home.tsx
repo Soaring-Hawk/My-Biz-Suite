@@ -40,7 +40,7 @@ const growthStackItems = [
     title: "Lead Capture & Conversion Engine",
     tagline: "Never miss another lead",
     description:
-      "Automatically capture every lead the moment they reach out. Missed-Call Text-Back, 2-Way Texting, and Consolidated Social Chat ensure every prospect gets an instant, personalized response — even when you're on the job.",
+      "Automatically capture every lead the moment they reach out. Voice AI Agent, 2-Way Texting, and Consolidated Social Chat ensure every prospect gets an instant, personalized response — even when you're on the job.",
     features: ["Voice AI Agent", "2-Way Text Messaging", "Consolidated Social Chat", "Smart Webchat Widget"],
     color: "from-orange-500 to-orange-600",
     bgColor: "bg-orange-50",
@@ -80,7 +80,7 @@ const growthStackItems = [
     tagline: "Launch campaigns in minutes",
     description:
       "Everything you need to attract, nurture, and close customers. From drag-and-drop email campaigns to Text-2-Pay checkout, the Sales & Marketing Toolkit turns your platform into a complete revenue machine.",
-    features: ["Drag-and-Drop Email Builder", "Social Post Wizard", "Text-2-Pay & Tap-2-Pay", "Content AI Generator"],
+    features: ["Drag-and-Drop Email Builder", "Social Post Wizard - Done For You Social Posts", "Text-2-Pay & Tap-2-Pay", "Content AI Generator"],
     color: "from-purple-600 to-orange-500",
     bgColor: "bg-purple-50",
     iconColor: "text-purple-600",
