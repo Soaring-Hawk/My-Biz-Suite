@@ -190,51 +190,37 @@ export default function ContentAI() {
         </div>
       </section>
 
-      {/* ── Video Embed ── */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection>
-            <motion.div className="text-center mb-8">
-              <h2 className="text-2xl sm:text-3xl font-900 text-gray-900 mb-3">See Content AI in Action</h2>
-              <p className="text-gray-600">Watch how small business owners create a month of content in a single afternoon.</p>
-            </motion.div>
-            <motion.div>
-              {/*
-                VIDEO EMBED PLACEHOLDER
-                ─────────────────────────────────────────────────────────────────
-                Replace the <div> below with your <iframe> embed tag.
-
-                YouTube example:
-                  <iframe
-                    src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-                    title="Content AI Demo"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-full"
-                  />
-
-                Vimeo example:
-                  <iframe
-                    src="https://player.vimeo.com/video/YOUR_VIDEO_ID"
-                    title="Content AI Demo"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-full"
-                  />
-                ─────────────────────────────────────────────────────────────────
-              */}
-              <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-purple-900 to-orange-900" style={{ paddingBottom: "56.25%" }}>
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-white gap-3">
-                  <div className="w-16 h-16 rounded-full bg-orange-500/30 border-2 border-orange-400 flex items-center justify-center">
-                    <div className="w-0 h-0 border-t-[10px] border-b-[10px] border-l-[18px] border-t-transparent border-b-transparent border-l-orange-400 ml-1" />
-                  </div>
-                  <p className="text-sm text-orange-200 font-600">Video embed placeholder — replace with your iframe</p>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatedSection>
+      {/* ── EXPLAINER VIDEO ── */}
+      <AnimatedSection className="py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="inline-block bg-orange-50 text-orange-600 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+              Why Content AI?
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-4">
+              A Month of Content.{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-purple-600">One Afternoon.</span>
+            </h2>
+            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+              See how Content AI learns your brand voice and generates on-brand blogs, social posts, emails, and ads — so you never stare at a blank page again.
+            </p>
+          </div>
+          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-black">
+            <video
+              className="w-full h-auto"
+              controls
+              playsInline
+              preload="metadata"
+            >
+              <source
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/ContentAIIntroduction_51774beb.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
-      </section>
+      </AnimatedSection>
 
       {/* ── 6 Benefit Cards ── */}
       <section className="py-20 bg-white">

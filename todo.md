@@ -124,3 +124,6 @@
 ## Reviews AI Explainer Video
 - [x] Upload Reviews AI explainer video to CDN
 - [x] Add explainer video section to ReviewsAI.tsx (replacing demo video placeholder)
+
+## Content AI Explainer Video
+- [x] Replace Content AI demo video placeholder with explainer video section
