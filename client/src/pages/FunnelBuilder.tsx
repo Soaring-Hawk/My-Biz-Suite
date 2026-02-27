@@ -1,8 +1,26 @@
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 import { Link } from "wouter";
+
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+
+function AnimatedSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 32 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.55, ease: "easeOut" }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
 import {
   ArrowRight,
   Zap,
@@ -305,79 +323,37 @@ export default function FunnelBuilder() {
         </div>
       </section>
 
-      {/* ── VIDEO EMBED ──────────────────────────────────────────────────── */}
-      <section className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="text-center mb-10"
-          >
-            <motion.div variants={fadeUp}>
-              <span className="inline-block bg-orange-50 text-orange-700 text-sm font-700 px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
-                See It in Action
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-900 text-gray-900 mb-4">
-                Watch the AI Build a Funnel Live
-              </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
-                See exactly how fast and easy it is to go from a simple prompt to a fully designed, conversion-ready funnel page.
-              </p>
-            </motion.div>
-          </motion.div>
-
-          {/* ═══════════════════════════════════════════════════════════════
-              VIDEO EMBED PLACEHOLDER
-              Replace the div below with your <iframe> embed tag.
-              Example (YouTube):
-                <iframe
-                  src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-                  title="Funnel AI Demo"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="w-full h-full"
-                />
-              Example (Vimeo):
-                <iframe
-                  src="https://player.vimeo.com/video/YOUR_VIDEO_ID"
-                  title="Funnel AI Demo"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  className="w-full h-full"
-                />
-          ══════════════════════════════════════════════════════════════════ */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-orange-100"
-            style={{ aspectRatio: "16/9" }}
-          >
-            <div
-              className="w-full h-full flex flex-col items-center justify-center gap-4"
-              style={{ background: "linear-gradient(135deg, oklch(0.97 0.01 280) 0%, oklch(0.95 0.02 42) 100%)" }}
+      {/* ── EXPLAINER VIDEO ── */}
+      <AnimatedSection className="py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="inline-block bg-orange-50 text-orange-600 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+              Why Funnel AI?
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-4">
+              Your Funnel, Built in{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-purple-600">Minutes.</span>
+            </h2>
+            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+              See how Funnel AI turns a simple prompt into a fully designed, conversion-ready funnel — no designers, no developers, no delays.
+            </p>
+          </div>
+          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-black">
+            <video
+              className="w-full h-auto"
+              controls
+              playsInline
+              preload="metadata"
             >
-              <div
-                className="w-20 h-20 rounded-full flex items-center justify-center shadow-xl"
-                style={{ background: "linear-gradient(135deg, oklch(0.70 0.19 42) 0%, oklch(0.60 0.20 42) 100%)" }}
-              >
-                <svg viewBox="0 0 24 24" fill="white" className="w-8 h-8 ml-1">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </div>
-              <p className="text-gray-500 font-600 text-sm">
-                📹 Paste your video embed code here
-              </p>
-              <p className="text-gray-400 text-xs max-w-xs text-center">
-                Open <code className="bg-gray-100 px-1 rounded">client/src/pages/FunnelBuilder.tsx</code> and replace this placeholder with your iframe
-              </p>
-            </div>
-          </motion.div>
+              <source
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/FunnelAIIntroduction_5f27eebd.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
-      </section>
+      </AnimatedSection>
 
       {/* ── HOW IT WORKS — 3 CREATION MODES ─────────────────────────────── */}
       <section className="py-20 bg-gray-50">
