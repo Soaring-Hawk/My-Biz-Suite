@@ -279,59 +279,37 @@ export default function ConversationAI() {
         </div>
       </section>
 
-      {/* ── Video Section ── */}
-      <section className="py-20 px-4 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection className="text-center mb-10">
-            <span className="inline-block bg-orange-50 text-orange-600 text-sm font-bold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">See It In Action</span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">
-              Watch Conversation AI in Action
+      {/* ── EXPLAINER VIDEO ── */}
+      <AnimatedSection className="py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="inline-block bg-orange-50 text-orange-600 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+              Why Conversation AI?
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-4">
+              Every Lead Answered.{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-purple-600">Instantly.</span>
             </h2>
-            <p className="text-gray-600 max-w-xl mx-auto">
-              See how your AI Staff handles real conversations across multiple channels simultaneously — qualifying leads, booking appointments, and keeping every prospect engaged.
+            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+              See how Conversation AI engages leads across SMS, email, social, and live chat simultaneously — qualifying prospects and booking appointments around the clock.
             </p>
-          </AnimatedSection>
-
-          {/* ── VIDEO EMBED AREA ── */}
-          {/*
-            TO EMBED YOUR VIDEO:
-            Replace the placeholder div below with your video iframe.
-
-            YouTube example:
-            <iframe
-              src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-              title="Conversation AI Demo"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full"
-            />
-
-            Vimeo example:
-            <iframe
-              src="https://player.vimeo.com/video/YOUR_VIDEO_ID"
-              title="Conversation AI Demo"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full"
-            />
-          */}
-          <AnimatedSection>
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-200 bg-gray-900" style={{ aspectRatio: "16/9" }}>
-              {/* VIDEO EMBED PLACEHOLDER — Replace this div with your iframe */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-gray-900 via-purple-950 to-gray-900">
-                <div className="w-20 h-20 rounded-full bg-orange-500/20 border-2 border-orange-400/40 flex items-center justify-center mb-4">
-                  <div className="w-0 h-0 border-t-[14px] border-t-transparent border-b-[14px] border-b-transparent border-l-[24px] border-l-orange-400 ml-2" />
-                </div>
-                <p className="text-white/70 font-semibold text-lg mb-2">Video Coming Soon</p>
-                <p className="text-white/40 text-sm text-center max-w-xs">
-                  Replace this placeholder with your Conversation AI demo video embed code.
-                </p>
-              </div>
-              {/* END PLACEHOLDER */}
-            </div>
-          </AnimatedSection>
+          </div>
+          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-black">
+            <video
+              className="w-full h-auto"
+              controls
+              playsInline
+              preload="metadata"
+            >
+              <source
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/ConversationAIIntroduction_51312c20.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
-      </section>
+      </AnimatedSection>
 
       {/* ── How It Makes a Difference ── */}
       <section className="py-20 px-4 bg-white">
