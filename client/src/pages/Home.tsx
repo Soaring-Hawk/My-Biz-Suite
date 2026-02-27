@@ -423,7 +423,7 @@ export default function Home() {
           <AnimatedSection className="text-center mb-16">
             <motion.div variants={fadeUp}>
               <span className="inline-block bg-purple-50 text-purple-700 text-sm font-700 px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
-                The My Biz Growth Stack™
+                
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-900 text-gray-900 mb-4">
                 Four Pillars. One Platform.{" "}

@@ -55,3 +55,9 @@
 ## CTA Button Updates
 - [x] Change nav "Get Started Free" to "Log In" → app.mybizsuite.com
 - [x] Replace all "Free"-mentioning CTAs with "Learn More" → booking URL
+
+## Voice AI Page & AI Tools Navbar
+- [x] Scrape content from mybizsuite.com/voice-ai
+- [x] Build /ai-tools/voice-ai page with video embed placeholder
+- [x] Add "AI Tools" dropdown to Navbar with Voice AI link
+- [x] Wire up route in App.tsx
