@@ -188,8 +188,8 @@ export default function Features() {
               className="text-white font-700 px-8 py-4 rounded-xl shadow-xl"
               style={{ background: "linear-gradient(135deg, oklch(0.70 0.19 42) 0%, oklch(0.55 0.19 42) 100%)" }}
             >
-              <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
-                Start Free Today <ArrowRight size={18} className="ml-2" />
+              <a href="https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW" target="_blank" rel="noopener noreferrer">
+                Learn More <ArrowRight size={18} className="ml-2" />
               </a>
             </Button>
           </motion.div>
@@ -293,8 +293,8 @@ export default function Features() {
                 className="text-white font-700 px-8 rounded-xl"
                 style={{ background: "linear-gradient(135deg, oklch(0.70 0.19 42) 0%, oklch(0.55 0.19 42) 100%)" }}
               >
-                <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
-                  Get Started Free
+                <a href="https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW" target="_blank" rel="noopener noreferrer">
+                  Learn More
                 </a>
               </Button>
               <Button asChild variant="outline" size="lg" className="border-purple-200 text-purple-700 hover:bg-purple-50 font-700 px-8 rounded-xl">

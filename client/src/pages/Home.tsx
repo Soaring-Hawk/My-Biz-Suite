@@ -263,8 +263,8 @@ export default function Home() {
                   className="text-white font-700 px-8 py-4 rounded-xl text-base shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
                   style={{ background: "linear-gradient(135deg, oklch(0.70 0.19 42) 0%, oklch(0.55 0.19 42) 100%)" }}
                 >
-                  <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
-                    Start Free Today <ArrowRight size={18} className="ml-2" />
+                  <a href="https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW" target="_blank" rel="noopener noreferrer">
+                    Learn More <ArrowRight size={18} className="ml-2" />
                   </a>
                 </Button>
                 <Button
@@ -564,9 +564,9 @@ export default function Home() {
               variant="outline"
               className="border-purple-200 text-purple-700 hover:bg-purple-50 font-700 px-8 py-3 rounded-xl"
             >
-              <Link href="/contact">
-                Book a Free Demo <ChevronRight size={16} className="ml-1" />
-              </Link>
+              <a href="https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW" target="_blank" rel="noopener noreferrer">
+                Learn More <ChevronRight size={16} className="ml-1" />
+              </a>
             </Button>
           </motion.div>
         </div>
@@ -740,8 +740,8 @@ export default function Home() {
                   className="text-white font-700 px-10 py-4 rounded-xl text-base shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
                   style={{ background: "linear-gradient(135deg, oklch(0.70 0.19 42) 0%, oklch(0.55 0.19 42) 100%)" }}
                 >
-                  <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
-                    Start Free Today <ArrowRight size={18} className="ml-2" />
+                  <a href="https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW" target="_blank" rel="noopener noreferrer">
+                    Learn More <ArrowRight size={18} className="ml-2" />
                   </a>
                 </Button>
                 <Button

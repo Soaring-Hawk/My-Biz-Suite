@@ -51,3 +51,7 @@
 - [x] Research CRMPros offer page structure
 - [x] Build /growth-stack page with 3 steps
 - [x] Link from homepage Growth Stack button
+
+## CTA Button Updates
+- [x] Change nav "Get Started Free" to "Log In" → app.mybizsuite.com
+- [x] Replace all "Free"-mentioning CTAs with "Learn More" → booking URL

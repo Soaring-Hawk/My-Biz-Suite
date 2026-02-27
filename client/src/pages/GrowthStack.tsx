@@ -181,7 +181,7 @@ export default function GrowthStack() {
               className="border-white/30 text-white hover:bg-white/10 font-bold px-10 py-4 rounded-xl text-base"
               asChild
             >
-              <Link href="/contact">Book a Free Strategy Call</Link>
+              <a href="https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW" target="_blank" rel="noopener noreferrer">Learn More</a>
             </Button>
           </div>
 
@@ -283,8 +283,8 @@ export default function GrowthStack() {
             style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
             asChild
           >
-            <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
-              Start With a Free Audit Call <ArrowRight size={18} className="ml-2" />
+            <a href="https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW" target="_blank" rel="noopener noreferrer">
+              Learn More <ArrowRight size={18} className="ml-2" />
             </a>
           </Button>
         </div>
@@ -562,7 +562,7 @@ export default function GrowthStack() {
               className="border-white/30 text-white hover:bg-white/10 font-bold px-10 py-4 rounded-xl text-base"
               asChild
             >
-              <Link href="/contact">Book a Free Strategy Call</Link>
+              <a href="https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW" target="_blank" rel="noopener noreferrer">Learn More</a>
             </Button>
           </div>
         </div>

@@ -282,8 +282,8 @@ export default function Pricing() {
                       className="w-full text-white font-700 py-3 rounded-xl mb-6 shadow-md hover:shadow-lg transition-shadow"
                       style={plan.ctaStyle}
                     >
-                      <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
-                        Get Started with {plan.name} <ArrowRight size={16} className="ml-2" />
+                      <a href="https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW" target="_blank" rel="noopener noreferrer">
+                        Learn More <ArrowRight size={16} className="ml-2" />
                       </a>
                     </Button>
 

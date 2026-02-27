@@ -81,7 +81,7 @@ export default function Navbar() {
               }}
             >
               <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
-                Get Started Free
+                Log In
               </a>
             </Button>
           </div>
@@ -125,7 +125,7 @@ export default function Navbar() {
                 }}
               >
                 <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
-                  Get Started Free
+                  Log In
                 </a>
               </Button>
             </div>
