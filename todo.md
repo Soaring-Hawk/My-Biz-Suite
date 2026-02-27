@@ -120,3 +120,7 @@
 
 ## Workflow AI Real-World Results
 - [x] Replace "See Workflow AI in Action" demo video placeholder with a Real-World Results section
+
+## Reviews AI Explainer Video
+- [x] Upload Reviews AI explainer video to CDN
+- [x] Add explainer video section to ReviewsAI.tsx (replacing demo video placeholder)

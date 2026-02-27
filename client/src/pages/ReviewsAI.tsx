@@ -347,45 +347,37 @@ export default function ReviewsAI() {
         </div>
       </section>
 
-      {/* ── VIDEO EMBED ── */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center mb-10">
+      {/* ── EXPLAINER VIDEO ── */}
+      <AnimatedSection className="py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="inline-block bg-orange-50 text-orange-600 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+              Why Reviews AI?
+            </span>
             <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-4">
-              See Reviews AI in Action
+              Your Reputation, On{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-purple-600">Autopilot.</span>
             </h2>
             <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-              Watch how Reviews AI monitors, analyzes, and responds to customer feedback automatically — protecting your reputation while you focus on running your business.
+              See how Reviews AI turns customer feedback into your most powerful growth engine — automatically requesting, monitoring, and responding to reviews across every platform.
             </p>
-          </AnimatedSection>
-
-          <AnimatedSection>
-            {/* ─────────────────────────────────────────────────────────────────
-                VIDEO EMBED PLACEHOLDER
-                Replace this div with your <iframe> embed tag.
-                Example (YouTube):
-                <div className="aspect-video rounded-2xl overflow-hidden shadow-2xl">
-                  <iframe
-                    src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-                    title="Reviews AI Demo"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-full"
-                  />
-                </div>
-            ───────────────────────────────────────────────────────────────── */}
-            <div className="aspect-video rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-orange-100 to-purple-100 flex flex-col items-center justify-center border-2 border-dashed border-orange-300">
-              <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mb-4 shadow-lg">
-                <Star size={28} className="text-white fill-white" />
-              </div>
-              <p className="text-gray-700 font-bold text-lg mb-1">Video Demo Goes Here</p>
-              <p className="text-gray-500 text-sm text-center max-w-xs">
-                Replace this placeholder with your Reviews AI demo video embed code
-              </p>
-            </div>
-          </AnimatedSection>
+          </div>
+          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-black">
+            <video
+              className="w-full h-auto"
+              controls
+              playsInline
+              preload="metadata"
+            >
+              <source
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/My_Biz_Suite_Review_AI_e1ba7afa.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
-      </section>
+      </AnimatedSection>
 
       {/* ── CORE FEATURES ── */}
       <section className="py-24 bg-white">
