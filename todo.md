@@ -97,3 +97,6 @@
 - [x] Build /ai-tools/workflow-ai page (no pricing, no GHL mentions)
 - [x] Add Workflow AI to AI Tools dropdown in Navbar
 - [x] Wire up route in App.tsx
+
+## Messaging Consistency
+- [x] Update hero trust bar: replace "Free onboarding" with consistent no-free-program messaging

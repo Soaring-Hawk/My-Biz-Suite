@@ -247,7 +247,7 @@ export default function Home() {
 
               {/* Key proof points */}
               <div className="flex flex-col sm:flex-row gap-3 mb-8">
-                {["No contracts", "Free onboarding", "24/7 support"].map((item) => (
+                {["No contracts", "Guided onboarding", "24/7 support"].map((item) => (
                   <div key={item} className="flex items-center gap-2 text-white/80 text-sm">
                     <CheckCircle2 size={16} className="text-orange-400 shrink-0" />
                     {item}
