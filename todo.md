@@ -105,3 +105,8 @@
 - [x] Build /ai-tools/reviews-ai page (no pricing, no GHL mentions)
 - [x] Add Reviews AI to AI Tools dropdown in Navbar
 - [x] Wire up route in App.tsx
+
+## Video Testimonials Feature (Reviews AI)
+- [x] Scrape GHL video testimonials article for feature details
+- [x] Add Video Testimonials section to ReviewsAI.tsx
+- [x] Update What's Included checklist with Video Testimonials

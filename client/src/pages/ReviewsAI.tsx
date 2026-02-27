@@ -170,6 +170,9 @@ const included = [
   "Floating Badge website widget",
   "Slider carousel website widget",
   "AI-generated review summaries (3 formats)",
+  "Video Testimonials — branded collector pages",
+  "One-click video recording (no app required)",
+  "Embeddable video testimonial widget",
 ];
 
 export default function ReviewsAI() {
@@ -577,6 +580,128 @@ export default function ReviewsAI() {
                     Learn More <ArrowRight size={20} className="ml-2" />
                   </Button>
                 </a>
+              </div>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* ── VIDEO TESTIMONIALS ── */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="text-center mb-16">
+            <span className="inline-flex items-center gap-2 bg-orange-100 text-orange-600 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 border border-orange-200">
+              <Star size={14} className="fill-orange-500 text-orange-500" />
+              NEW FEATURE
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 mb-4">
+              Turn Happy Customers Into{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-purple-600">
+                Your Best Marketing Asset
+              </span>
+            </h2>
+            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+              Text reviews are powerful. Video testimonials are unstoppable. Capture authentic customer stories in seconds — no camera crew, no editing software, no friction.
+            </p>
+          </AnimatedSection>
+
+          <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
+            {/* Left: value copy */}
+            <AnimatedSection>
+              <h3 className="text-2xl sm:text-3xl font-black text-gray-900 mb-6">
+                One Link. Instant Social Proof.
+              </h3>
+              <p className="text-gray-600 text-lg leading-relaxed mb-8">
+                Imagine sending a single link to a happy customer and receiving a polished, on-brand video testimonial within minutes — recorded directly on their phone, no app download required. That's exactly what Video Testimonials delivers.
+              </p>
+              <div className="space-y-5">
+                {[
+                  { icon: Zap, title: "Zero Friction for Your Customers", desc: "Customers click a link, record a short video on their phone or desktop, and submit — all in under 2 minutes. No app, no account, no hassle." },
+                  { icon: Shield, title: "Fully Branded Collector Pages", desc: "Create custom-branded collection pages with your logo, colors, and a personal welcome message from you or a team member. Every touchpoint reflects your brand." },
+                  { icon: MessageSquare, title: "Guided Questions for Better Stories", desc: "Add up to three guided questions to help customers tell a compelling story — from the problem they faced, to the solution you provided, to the results they achieved." },
+                  { icon: Globe, title: "Send via SMS, Email, or WhatsApp", desc: "Deliver your video request through whatever channel your customers prefer. Automated follow-up ensures maximum response rates without any manual effort." },
+                ].map(({ icon: Icon, title, desc }) => (
+                  <div key={title} className="flex gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon size={18} className="text-orange-500" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-900 mb-1">{title}</h4>
+                      <p className="text-gray-500 text-sm leading-relaxed">{desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </AnimatedSection>
+
+            {/* Right: mockup */}
+            <AnimatedSection>
+              <div className="relative">
+                <div className="bg-gradient-to-br from-[#1a0533] to-[#2d0a5e] rounded-3xl p-8 shadow-2xl">
+                  {/* Browser chrome */}
+                  <div className="flex items-center gap-2 mb-6">
+                    <div className="w-3 h-3 rounded-full bg-red-400" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-400" />
+                    <div className="w-3 h-3 rounded-full bg-green-400" />
+                    <div className="flex-1 bg-white/10 rounded-lg px-3 py-1 ml-2 text-white/50 text-xs">mybizsuite.com/collect/broomfield-med-spa</div>
+                  </div>
+                  {/* Collector UI */}
+                  <div className="bg-white rounded-2xl p-6">
+                    <div className="flex items-center gap-3 mb-5">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-purple-600 flex items-center justify-center">
+                        <span className="text-white text-xs font-bold">BMS</span>
+                      </div>
+                      <div>
+                        <p className="font-bold text-gray-900 text-sm">Broomfield Med Spa</p>
+                        <p className="text-gray-400 text-xs">We'd love to hear your story!</p>
+                      </div>
+                    </div>
+                    <div className="bg-gray-50 rounded-xl p-4 mb-4">
+                      <p className="text-gray-700 text-sm font-medium mb-3">Question 1 of 3</p>
+                      <p className="text-gray-900 text-sm font-semibold">"What was your biggest concern before visiting us, and how did we help?"</p>
+                    </div>
+                    <div className="relative bg-gray-900 rounded-xl h-32 flex items-center justify-center mb-4">
+                      <div className="w-12 h-12 rounded-full bg-orange-500 flex items-center justify-center shadow-lg shadow-orange-500/40">
+                        <div className="w-4 h-4 rounded-full bg-white" />
+                      </div>
+                      <span className="absolute bottom-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-pulse">● REC</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-400 text-xs">No app required · Records on any device</span>
+                      <span className="text-orange-500 text-xs font-bold">0:47 / 2:30</span>
+                    </div>
+                  </div>
+                </div>
+                {/* Floating badge */}
+                <div className="absolute -top-4 -right-4 bg-orange-500 text-white rounded-2xl px-4 py-2 shadow-xl shadow-orange-500/30">
+                  <p className="text-xs font-bold">✓ Video Received!</p>
+                  <p className="text-xs opacity-80">Ready to publish</p>
+                </div>
+              </div>
+            </AnimatedSection>
+          </div>
+
+          {/* Embed & Display row */}
+          <AnimatedSection>
+            <div className="bg-gradient-to-br from-purple-50 to-orange-50 rounded-3xl p-8 md:p-12">
+              <div className="text-center mb-10">
+                <h3 className="text-2xl sm:text-3xl font-black text-gray-900 mb-3">Showcase Videos Everywhere Your Buyers Look</h3>
+                <p className="text-gray-500 max-w-xl mx-auto">Once collected, your video testimonials are instantly available to embed on any page of your website — turning your happiest customers into your most persuasive salespeople.</p>
+              </div>
+              <div className="grid sm:grid-cols-3 gap-6">
+                {[
+                  { icon: Globe, title: "Website Video Widget", desc: "Embed a beautiful video carousel directly on your homepage, landing pages, or service pages. Filter by collector to show the most relevant testimonials for each offer." },
+                  { icon: QrCode, title: "QR Code Collection", desc: "Print a QR code at your front desk, on receipts, or in follow-up cards. Customers scan, record, and submit — turning every in-person interaction into a potential testimonial." },
+                  { icon: BarChart3, title: "Centralized Dashboard", desc: "View, manage, and download every video submission from one place. Approve what you want to publish, archive the rest, and always stay in control of your brand story." },
+                ].map(({ icon: Icon, title, desc }) => (
+                  <div key={title} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-400 to-purple-600 flex items-center justify-center mb-4">
+                      <Icon size={20} className="text-white" />
+                    </div>
+                    <h4 className="font-bold text-gray-900 mb-2">{title}</h4>
+                    <p className="text-gray-500 text-sm leading-relaxed">{desc}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </AnimatedSection>
