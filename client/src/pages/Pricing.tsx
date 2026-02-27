@@ -51,7 +51,7 @@ const plans = [
     ],
   },
   {
-    name: "Growth",
+    name: "Growth Stack",
     tagline: "For businesses ready to scale",
     price: 397,
     annualPrice: 331,

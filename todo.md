@@ -139,3 +139,6 @@
 ## Video Testimonials Feature Block (Features Page)
 - [x] Research GHL video testimonials feature details
 - [x] Add Video Testimonials block to Features page under Reputation Management section
+
+## Pricing Page Update
+- [x] Rename center pricing block from "Growth" to "Growth Stack"
