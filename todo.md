@@ -117,3 +117,6 @@
 
 ## Workflow AI Section Reorder
 - [x] Move explainer video section above the "See Workflow AI in Action" demo video section
+
+## Workflow AI Real-World Results
+- [x] Replace "See Workflow AI in Action" demo video placeholder with a Real-World Results section

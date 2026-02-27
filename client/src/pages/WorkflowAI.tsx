@@ -299,34 +299,81 @@ export default function WorkflowAI() {
         </div>
       </AnimatedSection>
 
-      {/* VIDEO EMBED PLACEHOLDER */}
-      <AnimatedSection className="bg-gray-50 py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">See Workflow AI in Action</h2>
-            <p className="text-gray-500">Watch how plain-English prompts become powerful multi-step automations in seconds.</p>
+      {/* REAL-WORLD RESULTS */}
+      <AnimatedSection className="bg-gray-50 py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="inline-block bg-orange-50 text-orange-600 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+              Real-World Results
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-4">
+              What Happens When You Stop Doing{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-purple-600">Everything Manually</span>
+            </h2>
+            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+              Small and mid-sized businesses using Workflow AI report dramatic shifts in how their teams spend time — and how fast revenue grows.
+            </p>
           </div>
-          {/*
-            ============================================================
-            VIDEO EMBED PLACEHOLDER
-            Replace the div below with your video iframe, e.g.:
-            <iframe
-              src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-              title="Workflow AI Demo"
-              className="w-full h-full absolute inset-0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-            ============================================================
-          */}
-          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-purple-900 to-orange-900" style={{ paddingBottom: "56.25%" }}>
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-              <div className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center border-2 border-white/40">
-                <Play className="w-8 h-8 text-white ml-1" />
+
+          {/* Stats Row */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-14">
+            {[
+              { stat: "20+", label: "Hours saved per week", icon: Clock, color: "text-orange-500", bg: "bg-orange-50" },
+              { stat: "3×", label: "Faster lead follow-up", icon: Zap, color: "text-purple-600", bg: "bg-purple-50" },
+              { stat: "90%", label: "Reduction in manual tasks", icon: CheckCircle2, color: "text-green-600", bg: "bg-green-50" },
+              { stat: "24/7", label: "Business runs without you", icon: BarChart3, color: "text-blue-600", bg: "bg-blue-50" },
+            ].map((s) => (
+              <div key={s.label} className="bg-white rounded-2xl p-6 text-center shadow-sm border border-gray-100">
+                <div className={`w-12 h-12 ${s.bg} rounded-xl flex items-center justify-center mx-auto mb-3`}>
+                  <s.icon className={`w-6 h-6 ${s.color}`} />
+                </div>
+                <div className="text-3xl font-black text-gray-900 mb-1">{s.stat}</div>
+                <div className="text-sm text-gray-500 leading-tight">{s.label}</div>
               </div>
-              <p className="text-white/70 text-sm font-medium">Workflow AI Demo Video</p>
-              <p className="text-white/40 text-xs">Replace this placeholder with your video embed code</p>
-            </div>
+            ))}
+          </div>
+
+          {/* Use Case Result Cards */}
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                industry: "Home Services",
+                icon: "🏠",
+                before: "Manually calling back missed calls, losing jobs to faster competitors",
+                after: "Every missed call triggers an instant text. Estimates booked automatically. Revenue up.",
+                result: "40% more booked jobs",
+              },
+              {
+                industry: "Med Spa & Wellness",
+                icon: "💆",
+                before: "Staff spending hours on appointment reminders and rescheduling no-shows",
+                after: "Automated reminder sequences and rebooking flows handle it all — zero staff time",
+                result: "65% fewer no-shows",
+              },
+              {
+                industry: "Financial Services",
+                icon: "📊",
+                before: "Leads going cold because follow-up was inconsistent and manual",
+                after: "Multi-touch nurture sequences run automatically from first contact to booked call",
+                result: "2× more qualified appointments",
+              },
+            ].map((c) => (
+              <div key={c.industry} className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                <div className="text-3xl mb-4">{c.icon}</div>
+                <div className="text-xs font-bold text-purple-600 uppercase tracking-widest mb-3">{c.industry}</div>
+                <div className="mb-4">
+                  <p className="text-xs text-gray-400 font-semibold uppercase mb-1">Before</p>
+                  <p className="text-sm text-gray-600">{c.before}</p>
+                </div>
+                <div className="mb-5">
+                  <p className="text-xs text-gray-400 font-semibold uppercase mb-1">After Workflow AI</p>
+                  <p className="text-sm text-gray-700">{c.after}</p>
+                </div>
+                <div className="inline-block bg-gradient-to-r from-orange-500 to-purple-600 text-white text-xs font-bold px-4 py-2 rounded-full">
+                  {c.result}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </AnimatedSection>
