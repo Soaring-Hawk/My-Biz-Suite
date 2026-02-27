@@ -1,0 +1,406 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Link } from "wouter";
+import {
+  CheckCircle2, X, ArrowRight, Star, Zap, Shield, ChevronDown, ChevronUp,
+  MessageSquare, Bot, TrendingUp, Award, Users, Phone
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+const plans = [
+  {
+    name: "Starter",
+    tagline: "Perfect for solo-preneurs",
+    price: 97,
+    annualPrice: 81,
+    color: "border-gray-200",
+    headerBg: "bg-gray-50",
+    badge: null,
+    icon: MessageSquare,
+    iconBg: "bg-orange-100",
+    iconColor: "text-orange-500",
+    ctaStyle: {
+      background: "linear-gradient(135deg, oklch(0.70 0.19 42) 0%, oklch(0.55 0.19 42) 100%)",
+    },
+    description:
+      "Everything you need to capture leads, manage conversations, and build your reputation — all in one place.",
+    features: [
+      "All 70+ My Biz Suite Platform Features",
+      "2-Way Text Messaging",
+      "Missed-Call Text-Back",
+      "Consolidated Social Chat",
+      "Smart Webchat Widget",
+      "Facebook & Google Reviews",
+      "Text-2-Pay & Tap-2-Pay",
+      "Mobile App (iOS & Android)",
+      "Drag-and-Drop Email Builder",
+      "Design Your Own System",
+      "Learn Your CRM™ (60+ Lessons)",
+      "My Biz Suite Community",
+      "Free Business Audit",
+      "24/7 Support (AI, KB, Email, Office Hours)",
+      "2 Months Free with Annual Plan",
+    ],
+    notIncluded: [
+      "AI Voice & Conversation Assistants",
+      "Tech Setup & Training Calls",
+      "A2P 10DLC Registration",
+      "Custom Automations",
+    ],
+  },
+  {
+    name: "Growth",
+    tagline: "For businesses ready to scale",
+    price: 397,
+    annualPrice: 331,
+    color: "border-purple-400",
+    headerBg: "bg-gradient-brand",
+    badge: "Most Popular",
+    icon: Zap,
+    iconBg: "bg-white/20",
+    iconColor: "text-white",
+    ctaStyle: {
+      background: "linear-gradient(135deg, oklch(0.38 0.19 300) 0%, oklch(0.28 0.17 300) 100%)",
+    },
+    description:
+      "Everything in Starter, plus AI assistants, done-for-you setup, and advanced automation tools to accelerate your growth.",
+    features: [
+      "Everything in Starter Plan",
+      "1 Voice AI Assistant Build",
+      "1 Conversation AI Assistant Build",
+      "Funnel AI Access",
+      "Reviews AI for SEO & Reputation",
+      "Workflow AI for Building Automations",
+      "Content AI (Text & Image Creation)",
+      "1-Hour Tech Setup Call",
+      "1-Hour System Training Call",
+      "A2P 10DLC Build for Text Messaging",
+      "Privacy Policy Page",
+      "Terms of Use Page",
+      "Social Post Wizard",
+      "2 Months Free with Annual Plan",
+    ],
+    notIncluded: [
+      "Custom Automations & Pipelines",
+      "Custom AI Bot Builds (3 Voice + 2 Chat)",
+      "Monthly SEO Management",
+      "21-Day Nurture Campaign",
+    ],
+  },
+  {
+    name: "Enterprise",
+    tagline: "White-glove, done-for-you",
+    price: 1497,
+    annualPrice: 1248,
+    setupFee: 4997,
+    color: "border-orange-300",
+    headerBg: "bg-gradient-orange",
+    badge: "High-Touch",
+    icon: Award,
+    iconBg: "bg-white/20",
+    iconColor: "text-white",
+    ctaStyle: {
+      background: "linear-gradient(135deg, oklch(0.70 0.19 42) 0%, oklch(0.55 0.19 42) 100%)",
+    },
+    description:
+      "A fully custom, done-for-you solution with dedicated AI bots, custom campaigns, and monthly SEO management.",
+    features: [
+      "Everything in Growth Plan",
+      "Custom Automations",
+      "Custom Sales Pipelines",
+      "Custom Email Campaigns",
+      "Custom Social Media Post Creation",
+      "Custom Review Automation",
+      "Custom 21-Day Nurture Campaign",
+      "3 Custom Voice AI Bots (Booking, Service, Sales)",
+      "2 Custom Conversation AI Bots",
+      "Monthly SEO for One Domain",
+      "Dedicated Account Manager",
+      "Priority Support",
+      "Quarterly Strategy Reviews",
+      "2 Months Free with Annual Plan",
+    ],
+    notIncluded: [],
+  },
+];
+
+const faqs = [
+  {
+    q: "Is there a contract or long-term commitment?",
+    a: "No contracts, ever. All plans are month-to-month and you can cancel at any time. We also offer an annual plan that saves you 2 months of subscription fees.",
+  },
+  {
+    q: "What happens after I sign up?",
+    a: "After signing up, you'll get immediate access to the platform. Starter plan users can dive in right away with our Learn Your CRM™ course. Growth and Enterprise plan users will be contacted to schedule their setup and training calls.",
+  },
+  {
+    q: "Can I upgrade or downgrade my plan?",
+    a: "Absolutely. You can upgrade to a higher plan at any time and the change takes effect immediately. Downgrades take effect at the start of your next billing cycle.",
+  },
+  {
+    q: "What does the Enterprise setup fee cover?",
+    a: "The $4,997 one-time setup fee for the Enterprise plan covers the complete build-out of your custom system: all automations, pipelines, AI bots, email campaigns, and the 21-day nurture sequence. It's a done-for-you implementation.",
+  },
+  {
+    q: "Do you offer a free trial?",
+    a: "We offer a free business audit to help you understand exactly how My Biz Suite can help your specific business. Contact us to get started.",
+  },
+  {
+    q: "What kind of support is included?",
+    a: "All plans include 24/7 AI chat support, a comprehensive knowledge base, weekly office hours, and email support. Growth and Enterprise plans include dedicated setup and training calls.",
+  },
+  {
+    q: "Is My Biz Suite built on GoHighLevel?",
+    a: "Yes, My Biz Suite is a white-label version of GoHighLevel, enhanced with our team's 40 years of marketing experience, custom onboarding, and done-for-you services that you won't find anywhere else.",
+  },
+];
+
+export default function Pricing() {
+  const [annual, setAnnual] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Navbar />
+
+      {/* Hero */}
+      <section className="pt-28 pb-16 bg-gradient-hero relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage: "linear-gradient(oklch(1 0 0 / 0.3) 1px, transparent 1px), linear-gradient(90deg, oklch(1 0 0 / 0.3) 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }} />
+        <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <span className="inline-block bg-white/10 text-white/80 text-sm font-700 px-4 py-1.5 rounded-full mb-5 border border-white/20 uppercase tracking-wide">
+              Simple, Transparent Pricing
+            </span>
+            <h1 className="text-4xl sm:text-5xl font-900 text-white mb-4">
+              Choose Your{" "}
+              <span className="text-gradient-orange">Growth Plan</span>
+            </h1>
+            <p className="text-lg text-white/70 max-w-xl mx-auto mb-8">
+              No contracts. No hidden fees. Cancel anytime. All plans include the full My Biz Suite platform.
+            </p>
+
+            {/* Billing Toggle */}
+            <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-5 py-3">
+              <button
+                onClick={() => setAnnual(false)}
+                className={`text-sm font-600 transition-colors ${!annual ? "text-white" : "text-white/50"}`}
+              >
+                Monthly
+              </button>
+              <button
+                onClick={() => setAnnual(!annual)}
+                className={`relative w-12 h-6 rounded-full transition-colors ${annual ? "bg-orange-500" : "bg-white/20"}`}
+              >
+                <span className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-transform ${annual ? "translate-x-7" : "translate-x-1"}`} />
+              </button>
+              <button
+                onClick={() => setAnnual(true)}
+                className={`text-sm font-600 transition-colors ${annual ? "text-white" : "text-white/50"}`}
+              >
+                Annual
+                <span className="ml-1.5 bg-orange-500 text-white text-xs px-2 py-0.5 rounded-full font-700">Save 17%</span>
+              </button>
+            </div>
+          </motion.div>
+        </div>
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+            <path d="M0 60L1440 60L1440 15C1200 50 960 60 720 45C480 30 240 8 0 30L0 60Z" fill="white" />
+          </svg>
+        </div>
+      </section>
+
+      {/* Pricing Cards */}
+      <section className="py-16 lg:py-20 bg-white -mt-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8 items-start">
+            {plans.map((plan, index) => {
+              const PlanIcon = plan.icon;
+              const isPopular = plan.badge === "Most Popular";
+              return (
+                <motion.div
+                  key={plan.name}
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.12 }}
+                  className={`relative rounded-2xl border-2 ${plan.color} overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 ${isPopular ? "md:-mt-4 md:mb-4" : ""}`}
+                >
+                  {/* Popular badge */}
+                  {plan.badge && (
+                    <div className="absolute top-4 right-4 z-10">
+                      <span className={`text-xs font-700 px-3 py-1 rounded-full ${isPopular ? "bg-white text-purple-700" : "bg-white text-orange-600"}`}>
+                        {plan.badge}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Header */}
+                  <div className={`${plan.headerBg} p-6 lg:p-7`}>
+                    <div className={`w-10 h-10 rounded-xl ${plan.iconBg} flex items-center justify-center mb-3`}>
+                      <PlanIcon size={20} className={plan.iconColor} />
+                    </div>
+                    <h3 className={`text-xl font-800 mb-0.5 ${isPopular || plan.name === "Enterprise" ? "text-white" : "text-gray-900"}`}>
+                      {plan.name}
+                    </h3>
+                    <p className={`text-sm mb-4 ${isPopular || plan.name === "Enterprise" ? "text-white/70" : "text-gray-500"}`}>
+                      {plan.tagline}
+                    </p>
+
+                    {/* Price */}
+                    <div className="flex items-end gap-1">
+                      <span className={`text-4xl font-900 ${isPopular || plan.name === "Enterprise" ? "text-white" : "text-gray-900"}`}>
+                        ${annual ? plan.annualPrice : plan.price}
+                      </span>
+                      <span className={`text-sm mb-1.5 ${isPopular || plan.name === "Enterprise" ? "text-white/60" : "text-gray-400"}`}>
+                        /month
+                      </span>
+                    </div>
+                    {annual && (
+                      <p className={`text-xs mt-1 ${isPopular || plan.name === "Enterprise" ? "text-white/60" : "text-gray-400"}`}>
+                        Billed annually · Save ${(plan.price - plan.annualPrice) * 12}/yr
+                      </p>
+                    )}
+                    {plan.setupFee && (
+                      <p className={`text-xs mt-1 font-600 ${plan.name === "Enterprise" ? "text-white/70" : "text-orange-600"}`}>
+                        + ${plan.setupFee.toLocaleString()} one-time setup fee
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Body */}
+                  <div className="bg-white p-6 lg:p-7">
+                    <p className="text-gray-500 text-sm leading-relaxed mb-5">{plan.description}</p>
+
+                    <Button
+                      asChild
+                      className="w-full text-white font-700 py-3 rounded-xl mb-6 shadow-md hover:shadow-lg transition-shadow"
+                      style={plan.ctaStyle}
+                    >
+                      <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
+                        Get Started with {plan.name} <ArrowRight size={16} className="ml-2" />
+                      </a>
+                    </Button>
+
+                    {/* Features */}
+                    <ul className="space-y-2.5">
+                      {plan.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2.5 text-sm text-gray-700">
+                          <CheckCircle2 size={15} className="text-green-500 shrink-0 mt-0.5" />
+                          {feature}
+                        </li>
+                      ))}
+                      {plan.notIncluded.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2.5 text-sm text-gray-400">
+                          <X size={15} className="text-gray-300 shrink-0 mt-0.5" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Trust signals */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-wrap items-center justify-center gap-6 mt-10 text-sm text-gray-400"
+          >
+            {["No contracts", "Cancel anytime", "2 months free annually", "24/7 support", "Free business audit"].map((item) => (
+              <div key={item} className="flex items-center gap-2">
+                <CheckCircle2 size={14} className="text-green-500" />
+                {item}
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* What's Included Banner */}
+      <section className="py-16 bg-gradient-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl sm:text-3xl font-900 text-gray-900 mb-3">
+              Every Plan Includes the Full Platform
+            </h2>
+            <p className="text-gray-500">No feature gating on the core tools — just more done-for-you services as you scale.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { icon: MessageSquare, title: "All Communication Tools", desc: "Text, email, social chat, webchat, and calling." },
+              { icon: Star, title: "Reputation Management", desc: "Review requests, responses, and monitoring." },
+              { icon: TrendingUp, title: "Sales & Marketing", desc: "Funnels, email builder, pipelines, and payments." },
+              { icon: Shield, title: "Support & Training", desc: "24/7 support, knowledge base, and community." },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="bg-white rounded-xl border border-gray-100 p-5 text-center">
+                <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center mx-auto mb-3">
+                  <Icon size={20} className="text-purple-600" />
+                </div>
+                <h4 className="font-700 text-gray-900 text-sm mb-1">{title}</h4>
+                <p className="text-gray-500 text-xs">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-16 lg:py-20 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl sm:text-3xl font-900 text-gray-900 mb-3">Frequently Asked Questions</h2>
+            <p className="text-gray-500">Everything you need to know before getting started.</p>
+          </div>
+          <div className="space-y-3">
+            {faqs.map((faq, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                className="border border-gray-200 rounded-xl overflow-hidden"
+              >
+                <button
+                  onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                  className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-gray-50 transition-colors"
+                >
+                  <span className="font-600 text-gray-900 text-sm pr-4">{faq.q}</span>
+                  {openFaq === index ? (
+                    <ChevronUp size={18} className="text-purple-600 shrink-0" />
+                  ) : (
+                    <ChevronDown size={18} className="text-gray-400 shrink-0" />
+                  )}
+                </button>
+                {openFaq === index && (
+                  <div className="px-5 pb-4">
+                    <p className="text-gray-500 text-sm leading-relaxed">{faq.a}</p>
+                  </div>
+                )}
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <p className="text-gray-500 text-sm mb-4">Still have questions?</p>
+            <Button asChild variant="outline" className="border-purple-200 text-purple-700 hover:bg-purple-50 font-700 rounded-xl">
+              <Link href="/contact">Talk to Our Team <ArrowRight size={16} className="ml-2" /></Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

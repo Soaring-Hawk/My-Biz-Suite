@@ -1,31 +1,758 @@
-import { useAuth } from "@/_core/hooks/useAuth";
+import { useEffect, useRef } from "react";
+import { Link } from "wouter";
+import { motion, useInView } from "framer-motion";
+import {
+  MessageSquare, Star, Zap, BarChart3, ArrowRight, CheckCircle2,
+  Phone, Globe, Bot, Mail, TrendingUp, Shield, Smartphone, Users,
+  ChevronRight, Play, Sparkles, Target, Rocket, Award
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { getLoginUrl } from "@/const";
-import { Streamdown } from 'streamdown';
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
-export default function Home() {
-  // The userAuth hooks provides authentication state
-  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
-  let { user, loading, error, isAuthenticated, logout } = useAuth();
+const LOGO_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663082761896/MdwAgqKbQdEbcBVJ.png";
 
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+/* ─── Animation Variants ──────────────────────────────────────────────────── */
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
+};
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12 } },
+};
 
+function AnimatedSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
+    <motion.div ref={ref} initial="hidden" animate={inView ? "visible" : "hidden"} variants={stagger} className={className}>
+      {children}
+    </motion.div>
+  );
+}
+
+/* ─── Data ────────────────────────────────────────────────────────────────── */
+const growthStackItems = [
+  {
+    number: "01",
+    icon: MessageSquare,
+    title: "Lead Capture & Conversion Engine",
+    tagline: "Never miss another lead",
+    description:
+      "Automatically capture every lead the moment they reach out. Missed-Call Text-Back, 2-Way Texting, and Consolidated Social Chat ensure every prospect gets an instant, personalized response — even when you're on the job.",
+    features: ["Missed-Call Text-Back", "2-Way Text Messaging", "Consolidated Social Chat", "Smart Webchat Widget"],
+    color: "from-orange-500 to-orange-600",
+    bgColor: "bg-orange-50",
+    iconColor: "text-orange-500",
+    borderColor: "border-orange-200",
+  },
+  {
+    number: "02",
+    icon: Star,
+    title: "Reputation Management & SEO",
+    tagline: "Build unshakeable trust online",
+    description:
+      "Your reputation is your most valuable asset. Automatically request reviews, respond to feedback, and let AI optimize your listings for local SEO — turning happy customers into your most powerful marketing tool.",
+    features: ["Automated Review Requests", "Google & Facebook Reviews", "Reviews AI for SEO", "Reputation Dashboard"],
+    color: "from-purple-600 to-purple-700",
+    bgColor: "bg-purple-50",
+    iconColor: "text-purple-600",
+    borderColor: "border-purple-200",
+  },
+  {
+    number: "03",
+    icon: Bot,
+    title: "AI-Powered Automation Suite",
+    tagline: "Your 24/7 digital workforce",
+    description:
+      "Deploy Voice AI and Conversation AI assistants that handle inquiries, qualify leads, and book appointments around the clock. Workflow AI builds the automations that run your business while you focus on growth.",
+    features: ["Voice AI Assistant", "Conversation AI Bot", "Workflow AI Builder", "Funnel AI Access"],
+    color: "from-orange-500 to-purple-600",
+    bgColor: "bg-gradient-to-br from-orange-50 to-purple-50",
+    iconColor: "text-orange-500",
+    borderColor: "border-orange-200",
+  },
+  {
+    number: "04",
+    icon: TrendingUp,
+    title: "Sales & Marketing Toolkit",
+    tagline: "Launch campaigns in minutes",
+    description:
+      "Everything you need to attract, nurture, and close customers. From drag-and-drop email campaigns to Text-2-Pay checkout, the Sales & Marketing Toolkit turns your platform into a complete revenue machine.",
+    features: ["Drag-and-Drop Email Builder", "Social Post Wizard", "Text-2-Pay & Tap-2-Pay", "Content AI Generator"],
+    color: "from-purple-600 to-orange-500",
+    bgColor: "bg-purple-50",
+    iconColor: "text-purple-600",
+    borderColor: "border-purple-200",
+  },
+];
+
+const howItWorksSteps = [
+  {
+    step: "01",
+    icon: Rocket,
+    title: "Connect",
+    description:
+      "Set up your My Biz Suite account in minutes. Connect your phone, email, social media channels, and existing tools. Our onboarding team guides you every step of the way.",
+    color: "bg-orange-500",
+  },
+  {
+    step: "02",
+    icon: Zap,
+    title: "Automate",
+    description:
+      "Activate your AI assistants, set up automated follow-up sequences, and configure your reputation engine. The platform starts working for you 24/7 from day one.",
+    color: "bg-purple-600",
+  },
+  {
+    step: "03",
+    icon: TrendingUp,
+    title: "Grow",
+    description:
+      "Watch your leads, reviews, and revenue climb. With real-time dashboards and AI-powered insights, you always know what's working and where to double down.",
+    color: "bg-orange-500",
+  },
+];
+
+const testimonials = [
+  {
+    name: "Sarah Mitchell",
+    role: "Owner, Mitchell HVAC Services",
+    avatar: "SM",
+    avatarBg: "bg-orange-100 text-orange-600",
+    quote:
+      "Since switching to My Biz Suite, we've recovered over $12,000 in missed-call revenue in the first 90 days. The Missed-Call Text-Back feature alone paid for the entire year.",
+    stars: 5,
+  },
+  {
+    name: "Dr. James Okafor",
+    role: "Founder, Okafor Dental Group",
+    avatar: "JO",
+    avatarBg: "bg-purple-100 text-purple-600",
+    quote:
+      "Our Google reviews went from 3.8 to 4.9 stars in four months. The automated review system is incredible — patients actually love getting the follow-up texts.",
+    stars: 5,
+  },
+  {
+    name: "Maria Gonzalez",
+    role: "CEO, Gonzalez Real Estate",
+    avatar: "MG",
+    avatarBg: "bg-orange-100 text-orange-600",
+    quote:
+      "I was paying for 6 different tools before My Biz Suite. Now I have everything in one place for less money, and my team actually uses it because it's so easy.",
+    stars: 5,
+  },
+  {
+    name: "Tom Harrington",
+    role: "Owner, Harrington Plumbing",
+    avatar: "TH",
+    avatarBg: "bg-purple-100 text-purple-600",
+    quote:
+      "The Voice AI books appointments while I'm under a sink. I've added two new crew members just from the extra business it brings in. This platform is a game-changer.",
+    stars: 5,
+  },
+  {
+    name: "Lisa Chen",
+    role: "Director, Bright Smiles Medspa",
+    avatar: "LC",
+    avatarBg: "bg-orange-100 text-orange-600",
+    quote:
+      "The Growth Plan's AI tools are phenomenal. Our Conversation AI handles 70% of initial inquiries, freeing my staff to focus on the clients who are ready to book.",
+    stars: 5,
+  },
+  {
+    name: "Derek Williams",
+    role: "Owner, Williams Auto Detailing",
+    avatar: "DW",
+    avatarBg: "bg-purple-100 text-purple-600",
+    quote:
+      "I manage my entire business from my phone now. The mobile app is fantastic — I can see every conversation, review, and lead in real time. Absolutely love it.",
+    stars: 5,
+  },
+];
+
+const clientLogos = [
+  "Mitchell HVAC", "Okafor Dental", "Gonzalez Realty", "Harrington Plumbing",
+  "Bright Smiles", "Williams Auto", "Peak Fitness", "Sunrise Landscaping",
+];
+
+const keyFeatures = [
+  { icon: Phone, title: "Missed-Call Text-Back", desc: "Instantly text every missed caller so no lead slips away." },
+  { icon: MessageSquare, title: "2-Way Text Messaging", desc: "Have real conversations with customers via SMS from one inbox." },
+  { icon: Star, title: "Review Automation", desc: "Automatically request and manage Google & Facebook reviews." },
+  { icon: Bot, title: "Voice AI Assistant", desc: "AI answers calls, qualifies leads, and books appointments 24/7." },
+  { icon: Globe, title: "Smart Webchat Widget", desc: "Convert website visitors into leads with intelligent chat." },
+  { icon: Mail, title: "Email Marketing", desc: "Beautiful drag-and-drop campaigns with AI-generated copy." },
+  { icon: Smartphone, title: "Mobile App", desc: "Run your entire business from your pocket, anywhere." },
+  { icon: BarChart3, title: "Analytics Dashboard", desc: "Real-time insights into leads, revenue, and performance." },
+];
+
+/* ─── Component ───────────────────────────────────────────────────────────── */
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-white">
+      <Navbar />
+
+      {/* ── HERO ─────────────────────────────────────────────────────────── */}
+      <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-hero pt-20">
+        {/* Background decoration */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full opacity-20"
+            style={{ background: "radial-gradient(circle, oklch(0.70 0.19 42) 0%, transparent 70%)" }} />
+          <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full opacity-15"
+            style={{ background: "radial-gradient(circle, oklch(0.55 0.18 300) 0%, transparent 70%)" }} />
+          {/* Grid pattern */}
+          <div className="absolute inset-0 opacity-5"
+            style={{
+              backgroundImage: "linear-gradient(oklch(1 0 0 / 0.3) 1px, transparent 1px), linear-gradient(90deg, oklch(1 0 0 / 0.3) 1px, transparent 1px)",
+              backgroundSize: "60px 60px",
+            }} />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Left: Copy */}
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" as const }}
+            >
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6">
+                <Sparkles size={14} className="text-orange-400" />
+                <span className="text-white/90 text-sm font-500">Over 70 Tools. One Platform. Zero Duct Tape.</span>
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-900 text-white leading-[1.1] mb-6">
+                The All-In-One Platform for{" "}
+                <span className="text-gradient-orange">Automated Revenue</span>
+              </h1>
+
+              <p className="text-lg sm:text-xl text-white/75 leading-relaxed mb-8 max-w-xl">
+                Capture leads, convert them into customers, and scale your reputation — all from one powerful platform. Say goodbye to duct-taped solutions forever.
+              </p>
+
+              {/* Key proof points */}
+              <div className="flex flex-col sm:flex-row gap-3 mb-8">
+                {["No contracts", "Free onboarding", "24/7 support"].map((item) => (
+                  <div key={item} className="flex items-center gap-2 text-white/80 text-sm">
+                    <CheckCircle2 size={16} className="text-orange-400 shrink-0" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button
+                  asChild
+                  size="lg"
+                  className="text-white font-700 px-8 py-4 rounded-xl text-base shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
+                  style={{ background: "linear-gradient(135deg, oklch(0.70 0.19 42) 0%, oklch(0.55 0.19 42) 100%)" }}
+                >
+                  <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
+                    Start Free Today <ArrowRight size={18} className="ml-2" />
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="border-white/30 text-white bg-white/10 hover:bg-white/20 font-600 px-8 py-4 rounded-xl text-base backdrop-blur-sm"
+                >
+                  <Link href="/pricing">
+                    View Pricing
+                  </Link>
+                </Button>
+              </div>
+
+              {/* Social proof mini */}
+              <div className="flex items-center gap-4 mt-8">
+                <div className="flex -space-x-2">
+                  {["SM", "JO", "MG", "TH"].map((initials, i) => (
+                    <div
+                      key={i}
+                      className="w-8 h-8 rounded-full border-2 border-purple-900 flex items-center justify-center text-xs font-700 text-white"
+                      style={{ background: i % 2 === 0 ? "oklch(0.70 0.19 42)" : "oklch(0.55 0.18 300)" }}
+                    >
+                      {initials}
+                    </div>
+                  ))}
+                </div>
+                <div>
+                  <div className="flex items-center gap-1">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={12} className="fill-orange-400 text-orange-400" />
+                    ))}
+                  </div>
+                  <p className="text-white/60 text-xs mt-0.5">Trusted by 500+ businesses</p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right: Visual */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" as const }}
+              className="relative hidden lg:block"
+            >
+              {/* Dashboard mockup */}
+              <div className="relative">
+                <div className="bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-6 shadow-2xl">
+                  {/* Mock header */}
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded-full bg-red-400" />
+                      <div className="w-3 h-3 rounded-full bg-yellow-400" />
+                      <div className="w-3 h-3 rounded-full bg-green-400" />
+                    </div>
+                    <div className="text-white/60 text-xs font-500">My Biz Suite Dashboard</div>
+                  </div>
+                  {/* Stats row */}
+                  <div className="grid grid-cols-3 gap-3 mb-4">
+                    {[
+                      { label: "New Leads", value: "47", change: "+23%", color: "text-orange-400" },
+                      { label: "Reviews", value: "4.9★", change: "+0.4", color: "text-yellow-400" },
+                      { label: "Revenue", value: "$12.4k", change: "+18%", color: "text-green-400" },
+                    ].map((stat) => (
+                      <div key={stat.label} className="bg-white/10 rounded-xl p-3">
+                        <div className={`text-lg font-800 ${stat.color}`}>{stat.value}</div>
+                        <div className="text-white/50 text-xs">{stat.label}</div>
+                        <div className="text-green-400 text-xs font-600">{stat.change}</div>
+                      </div>
+                    ))}
+                  </div>
+                  {/* Conversation list mock */}
+                  <div className="space-y-2">
+                    {[
+                      { name: "John D.", msg: "Thanks for the quick reply!", time: "2m", unread: true },
+                      { name: "Sarah K.", msg: "Can we schedule a call?", time: "15m", unread: true },
+                      { name: "Mike R.", msg: "Invoice received, thanks!", time: "1h", unread: false },
+                    ].map((conv) => (
+                      <div key={conv.name} className="flex items-center gap-3 bg-white/8 rounded-lg p-3">
+                        <div className="w-8 h-8 rounded-full bg-orange-500/30 flex items-center justify-center text-orange-300 text-xs font-700 shrink-0">
+                          {conv.name[0]}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between">
+                            <span className="text-white text-xs font-600">{conv.name}</span>
+                            <span className="text-white/40 text-xs">{conv.time}</span>
+                          </div>
+                          <p className="text-white/50 text-xs truncate">{conv.msg}</p>
+                        </div>
+                        {conv.unread && <div className="w-2 h-2 rounded-full bg-orange-400 shrink-0" />}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Floating badges */}
+                <motion.div
+                  animate={{ y: [-6, 6, -6] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" as const }}
+                  className="absolute -top-4 -right-4 bg-white rounded-xl shadow-xl p-3 flex items-center gap-2"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center">
+                    <Phone size={16} className="text-orange-500" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-700 text-gray-800">Missed Call!</div>
+                    <div className="text-xs text-green-500 font-600">Text sent ✓</div>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  animate={{ y: [6, -6, 6] }}
+                  transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" as const }}
+                  className="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-xl p-3 flex items-center gap-2"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center">
+                    <Star size={16} className="text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-700 text-gray-800">New Review!</div>
+                    <div className="flex">
+                      {[...Array(5)].map((_, i) => <Star key={i} size={10} className="fill-yellow-400 text-yellow-400" />)}
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Wave divider */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+            <path d="M0 80L1440 80L1440 20C1200 70 960 80 720 60C480 40 240 10 0 40L0 80Z" fill="white" />
+          </svg>
+        </div>
+      </section>
+
+      {/* ── TRUST BAR ────────────────────────────────────────────────────── */}
+      <section className="py-10 bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-sm text-gray-400 font-500 mb-6 uppercase tracking-widest">Trusted by businesses across the country</p>
+          <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
+            {clientLogos.map((name) => (
+              <div key={name} className="text-gray-300 font-700 text-sm tracking-wide hover:text-gray-500 transition-colors">
+                {name}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── GROWTH STACK ─────────────────────────────────────────────────── */}
+      <section id="offer" className="py-20 lg:py-28 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="text-center mb-16">
+            <motion.div variants={fadeUp}>
+              <span className="inline-block bg-purple-50 text-purple-700 text-sm font-700 px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+                The My Biz Growth Stack™
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-900 text-gray-900 mb-4">
+                Four Pillars. One Platform.{" "}
+                <span className="text-gradient-brand">Unlimited Growth.</span>
+              </h2>
+              <p className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+                Everything your business needs to capture leads, build trust, automate operations, and drive revenue — working together seamlessly.
+              </p>
+            </motion.div>
+          </AnimatedSection>
+
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+            {growthStackItems.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className={`group relative rounded-2xl border ${item.borderColor} ${item.bgColor} p-7 lg:p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden`}
+                >
+                  {/* Number watermark */}
+                  <div className="absolute top-4 right-6 text-7xl font-900 text-black/5 select-none leading-none">
+                    {item.number}
+                  </div>
+
+                  <div className="relative">
+                    {/* Icon */}
+                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} mb-4 shadow-md`}>
+                      <Icon size={22} className="text-white" />
+                    </div>
+
+                    {/* Tagline */}
+                    <p className={`text-xs font-700 uppercase tracking-widest mb-2 ${item.iconColor}`}>{item.tagline}</p>
+
+                    {/* Title */}
+                    <h3 className="text-xl font-800 text-gray-900 mb-3">{item.title}</h3>
+
+                    {/* Description */}
+                    <p className="text-gray-600 text-sm leading-relaxed mb-5">{item.description}</p>
+
+                    {/* Features */}
+                    <ul className="space-y-2">
+                      {item.features.map((feature) => (
+                        <li key={feature} className="flex items-center gap-2 text-sm text-gray-700">
+                          <CheckCircle2 size={15} className={item.iconColor} />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          <div className="text-center mt-12">
+            <Button
+              asChild
+              size="lg"
+              className="text-white font-700 px-10 py-4 rounded-xl text-base shadow-lg hover:shadow-xl transition-all duration-200 hover:-translate-y-1"
+              style={{ background: "linear-gradient(135deg, oklch(0.38 0.19 300) 0%, oklch(0.28 0.17 300) 100%)" }}
+            >
+              <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
+                Get The Full Growth Stack <ArrowRight size={18} className="ml-2" />
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── HOW IT WORKS ─────────────────────────────────────────────────── */}
+      <section id="how-it-works" className="py-20 lg:py-28 bg-gradient-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="text-center mb-16">
+            <motion.div variants={fadeUp}>
+              <span className="inline-block bg-orange-50 text-orange-600 text-sm font-700 px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+                How It Works
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-900 text-gray-900 mb-4">
+                Up and Running in{" "}
+                <span className="text-gradient-brand">Three Simple Steps</span>
+              </h2>
+              <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+                From sign-up to fully automated revenue — most businesses are live within a single business day.
+              </p>
+            </motion.div>
+          </AnimatedSection>
+
+          <div className="relative">
+            {/* Connector line */}
+            <div className="hidden lg:block absolute top-16 left-1/2 -translate-x-1/2 w-2/3 h-0.5 bg-gradient-to-r from-orange-200 via-purple-300 to-orange-200" />
+
+            <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+              {howItWorksSteps.map((step, index) => {
+                const Icon = step.icon;
+                return (
+                  <motion.div
+                    key={step.step}
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-60px" }}
+                    transition={{ duration: 0.6, delay: index * 0.15 }}
+                    className="text-center relative"
+                  >
+                    {/* Step circle */}
+                    <div className="relative inline-flex mb-6">
+                      <div className={`w-16 h-16 rounded-2xl ${step.color} flex items-center justify-center shadow-lg`}>
+                        <Icon size={28} className="text-white" />
+                      </div>
+                      <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center text-xs font-800 text-gray-500">
+                        {index + 1}
+                      </div>
+                    </div>
+
+                    <h3 className="text-2xl font-800 text-gray-900 mb-3">{step.title}</h3>
+                    <p className="text-gray-500 leading-relaxed text-sm">{step.description}</p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mt-14"
+          >
+            <p className="text-gray-500 mb-4 text-sm">Ready to see it in action?</p>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-purple-200 text-purple-700 hover:bg-purple-50 font-700 px-8 py-3 rounded-xl"
+            >
+              <Link href="/contact">
+                Book a Free Demo <ChevronRight size={16} className="ml-1" />
+              </Link>
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── SOCIAL PROOF ─────────────────────────────────────────────────── */}
+      <section className="py-20 lg:py-28 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="text-center mb-14">
+            <motion.div variants={fadeUp}>
+              <span className="inline-block bg-purple-50 text-purple-700 text-sm font-700 px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+                Real Results
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-900 text-gray-900 mb-4">
+                Businesses That{" "}
+                <span className="text-gradient-brand">Chose to Grow</span>
+              </h2>
+              <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+                Hear directly from business owners who replaced their fragmented software stack with My Biz Suite.
+              </p>
+            </motion.div>
+          </AnimatedSection>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {testimonials.map((t, index) => (
+              <motion.div
+                key={t.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow duration-300"
+              >
+                {/* Stars */}
+                <div className="flex gap-1 mb-4">
+                  {[...Array(t.stars)].map((_, i) => (
+                    <Star key={i} size={14} className="fill-orange-400 text-orange-400" />
+                  ))}
+                </div>
+                {/* Quote */}
+                <p className="text-gray-700 text-sm leading-relaxed mb-5 italic">"{t.quote}"</p>
+                {/* Author */}
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-full ${t.avatarBg} flex items-center justify-center text-sm font-700`}>
+                    {t.avatar}
+                  </div>
+                  <div>
+                    <div className="text-sm font-700 text-gray-900">{t.name}</div>
+                    <div className="text-xs text-gray-400">{t.role}</div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Stats bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mt-14 rounded-2xl p-8 lg:p-10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center"
+            style={{ background: "linear-gradient(135deg, oklch(0.20 0.12 300) 0%, oklch(0.14 0.08 300) 100%)" }}
+          >
+            {[
+              { value: "500+", label: "Businesses Served" },
+              { value: "70+", label: "Platform Tools" },
+              { value: "$2M+", label: "Revenue Recovered" },
+              { value: "4.9★", label: "Average Rating" },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <div className="text-3xl lg:text-4xl font-900 text-gradient-orange mb-1">{stat.value}</div>
+                <div className="text-white/60 text-sm font-500">{stat.label}</div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── FEATURES OVERVIEW ────────────────────────────────────────────── */}
+      <section className="py-20 lg:py-28 bg-gradient-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="text-center mb-14">
+            <motion.div variants={fadeUp}>
+              <span className="inline-block bg-orange-50 text-orange-600 text-sm font-700 px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+                Platform Features
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-900 text-gray-900 mb-4">
+                Everything You Need,{" "}
+                <span className="text-gradient-brand">Nothing You Don't</span>
+              </h2>
+              <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+                Over 70 tools built specifically for small and medium businesses — all included in one subscription.
+              </p>
+            </motion.div>
+          </AnimatedSection>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {keyFeatures.map((feature, index) => {
+              const Icon = feature.icon;
+              return (
+                <motion.div
+                  key={feature.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.5, delay: index * 0.07 }}
+                  className="bg-white rounded-xl border border-gray-100 p-5 hover:border-purple-200 hover:shadow-md transition-all duration-300 group"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-purple-50 group-hover:bg-purple-100 flex items-center justify-center mb-3 transition-colors">
+                    <Icon size={20} className="text-purple-600" />
+                  </div>
+                  <h4 className="font-700 text-gray-900 text-sm mb-1.5">{feature.title}</h4>
+                  <p className="text-gray-500 text-xs leading-relaxed">{feature.desc}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          <div className="text-center mt-10">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-purple-200 text-purple-700 hover:bg-purple-50 font-700 px-8 rounded-xl"
+            >
+              <Link href="/features">
+                View All 70+ Features <ArrowRight size={16} className="ml-2" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FINAL CTA ────────────────────────────────────────────────────── */}
+      <section className="py-20 lg:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="relative rounded-3xl overflow-hidden"
+            style={{ background: "linear-gradient(135deg, oklch(0.20 0.12 300) 0%, oklch(0.14 0.08 300) 60%, oklch(0.10 0.04 264) 100%)" }}
+          >
+            {/* Decoration */}
+            <div className="absolute top-0 right-0 w-96 h-96 opacity-10"
+              style={{ background: "radial-gradient(circle, oklch(0.70 0.19 42) 0%, transparent 70%)" }} />
+            <div className="absolute bottom-0 left-0 w-64 h-64 opacity-10"
+              style={{ background: "radial-gradient(circle, oklch(0.55 0.18 300) 0%, transparent 70%)" }} />
+
+            <div className="relative px-8 py-16 lg:px-16 lg:py-20 text-center">
+              <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 mb-6">
+                <Award size={14} className="text-orange-400" />
+                <span className="text-white/80 text-sm font-500">40 Years of Marketing Experience Behind Every Plan</span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-900 text-white mb-5 max-w-3xl mx-auto">
+                Ready to Stop Losing Revenue to{" "}
+                <span className="text-gradient-orange">Missed Opportunities?</span>
+              </h2>
+
+              <p className="text-white/65 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+                Join hundreds of businesses that have replaced their fragmented software stack with one powerful platform. No contracts. No complexity. Just results.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button
+                  asChild
+                  size="lg"
+                  className="text-white font-700 px-10 py-4 rounded-xl text-base shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
+                  style={{ background: "linear-gradient(135deg, oklch(0.70 0.19 42) 0%, oklch(0.55 0.19 42) 100%)" }}
+                >
+                  <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
+                    Start Free Today <ArrowRight size={18} className="ml-2" />
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="border-white/30 text-white bg-white/10 hover:bg-white/20 font-600 px-10 py-4 rounded-xl text-base"
+                >
+                  <Link href="/pricing">
+                    See Pricing Plans
+                  </Link>
+                </Button>
+              </div>
+
+              <p className="text-white/40 text-sm mt-6">
+                Starter plan from $97/mo · No setup fees · Cancel anytime
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }

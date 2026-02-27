@@ -1,0 +1,45 @@
+# My Biz Suite Website TODO
+
+## Setup & Foundation
+- [x] Upload logo to CDN and get URL
+- [x] Configure global CSS theme (orange/purple brand colors, fonts)
+- [x] Build shared Navbar component (logo, nav links, CTA button)
+- [x] Build shared Footer component
+- [x] Wire up multi-page routing in App.tsx
+
+## Homepage (/)
+- [x] Hero section — headline, sub-headline, CTA buttons, animated background
+- [x] My Biz Growth Stack offer section — 4 components with icons
+- [x] How It Works section — 3-step process (Connect, Automate, Grow)
+- [x] Social Proof section — testimonials + client logos
+- [x] Features Overview section — key capabilities grid + link to /features
+- [x] Final CTA section — bold call-to-action banner
+
+## Features Page (/features)
+- [x] Full features list organized by category (8 categories, 60+ features)
+
+## Pricing Page (/pricing)
+- [x] 3-tier pricing cards (Starter $97, Growth $397, Enterprise $1497)
+- [x] Monthly/Annual billing toggle with 17% savings
+- [x] Feature comparison highlights per tier
+- [x] FAQ accordion
+
+## About Page (/about)
+- [x] Mission & vision section
+- [x] Story/narrative section (4-milestone timeline)
+- [x] Values section
+- [x] Team commitments section
+
+## Contact Page (/contact)
+- [x] Contact form (name, email, phone, business, subject, message)
+- [x] Contact info display (email, phone, live chat, book demo)
+- [x] Business hours display
+- [x] Support resources section
+
+## Quality & Polish
+- [x] Mobile responsiveness across all pages
+- [x] Smooth scroll animations (framer-motion) on all sections
+- [x] Vitest tests (7 tests passing)
+- [x] Font-weight utilities (500-900) added to CSS
+- [x] Scrollbar-hide utility added
+- [ ] Save checkpoint
