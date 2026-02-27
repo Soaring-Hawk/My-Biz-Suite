@@ -61,3 +61,9 @@
 - [x] Build /ai-tools/voice-ai page with video embed placeholder
 - [x] Add "AI Tools" dropdown to Navbar with Voice AI link
 - [x] Wire up route in App.tsx
+
+## Conversation AI Page
+- [x] Scrape content from mybizsuite.com/conversation-ai
+- [x] Build /ai-tools/conversation-ai page with video embed placeholder
+- [x] Add Conversation AI to AI Tools dropdown in Navbar
+- [x] Wire up route in App.tsx

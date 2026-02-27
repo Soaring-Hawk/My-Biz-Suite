@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, Mic } from "lucide-react";
+import { Menu, X, ChevronDown, Mic, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const LOGO_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663082761896/MdwAgqKbQdEbcBVJ.png";
@@ -11,6 +11,12 @@ const aiToolsLinks = [
     href: "/ai-tools/voice-ai",
     desc: "Your 24/7 AI receptionist",
     icon: Mic,
+  },
+  {
+    label: "Conversation AI",
+    href: "/ai-tools/conversation-ai",
+    desc: "AI chat across SMS, social & web",
+    icon: MessageSquare,
   },
   // Future AI tools can be added here
 ];
