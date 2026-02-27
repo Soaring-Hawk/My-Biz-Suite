@@ -173,8 +173,20 @@ const testimonials = [
 ];
 
 const clientLogos = [
-  "Mitchell HVAC", "Okafor Dental", "Gonzalez Realty", "Harrington Plumbing",
-  "Bright Smiles", "Williams Auto", "Peak Fitness", "Sunrise Landscaping",
+  "Mobius Financial Advisors",
+  "Tech With Heart Foundation",
+  "Transactional Realty",
+  "C L James Consulting",
+  "Revealio",
+  "My Plan 4 Retirement",
+  "Clear Accent Speech Therapy",
+  "Broomfield Med Spa",
+  "Complements For Health",
+  "ComplyDQ",
+  "Living the Good Life",
+  "EU-Tech Automotive",
+  "Scalable Growth Solutions",
+  "Advisors Edge",
 ];
 
 const keyFeatures = [

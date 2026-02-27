@@ -43,3 +43,6 @@
 - [x] Font-weight utilities (500-900) added to CSS
 - [x] Scrollbar-hide utility added
 - [ ] Save checkpoint
+
+## Updates
+- [x] Replace placeholder trusted businesses with real client names
