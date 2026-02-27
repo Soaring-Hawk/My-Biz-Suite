@@ -135,3 +135,7 @@
 - [x] Replace fake testimonials in Home.tsx with all 6 real Google reviews
 - [x] Replace fake testimonials in WorkflowAI.tsx with real Google reviews
 - [x] Fix FunnelBuilder.tsx misplaced import error
+
+## Video Testimonials Feature Block (Features Page)
+- [x] Research GHL video testimonials feature details
+- [x] Add Video Testimonials block to Features page under Reputation Management section

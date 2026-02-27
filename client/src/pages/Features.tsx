@@ -44,6 +44,7 @@ const featureCategories = [
       { name: "Reputation Dashboard", desc: "Monitor your star rating, review volume, and sentiment in real time." },
       { name: "Review Funnel Builder", desc: "Guide happy customers to leave reviews while filtering negative feedback." },
       { name: "Multi-Location Management", desc: "Manage reviews for all your business locations from a single account." },
+      { name: "Video Testimonials", desc: "Collect authentic customer video reviews via a shareable link — no app required. Embed them on your website with a branded widget.", isNew: true },
     ],
   },
   {
@@ -253,12 +254,25 @@ export default function Features() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: fIndex * 0.05 }}
-                      className={`${category.bgColor} rounded-xl p-4 border border-transparent hover:border-gray-200 transition-all duration-200`}
+                      className={`${
+                        (feature as { name: string; desc: string; isNew?: boolean }).isNew
+                          ? "bg-gradient-to-br from-purple-50 to-orange-50 border-2 border-purple-300 shadow-md"
+                          : `${category.bgColor} border border-transparent hover:border-gray-200`
+                      } rounded-xl p-4 transition-all duration-200 relative overflow-hidden`}
                     >
+                      {(feature as { name: string; desc: string; isNew?: boolean }).isNew && (
+                        <span className="absolute top-2 right-2 bg-gradient-to-r from-orange-500 to-purple-600 text-white text-[10px] font-800 px-2 py-0.5 rounded-full uppercase tracking-wide">
+                          New
+                        </span>
+                      )}
                       <div className="flex items-start gap-2.5">
-                        <CheckCircle2 size={16} className={`${category.iconColor} shrink-0 mt-0.5`} />
+                        <CheckCircle2 size={16} className={`${
+                          (feature as { name: string; desc: string; isNew?: boolean }).isNew ? "text-purple-600" : category.iconColor
+                        } shrink-0 mt-0.5`} />
                         <div>
-                          <h4 className="font-700 text-gray-900 text-sm mb-1">{feature.name}</h4>
+                          <h4 className={`font-700 text-sm mb-1 ${
+                            (feature as { name: string; desc: string; isNew?: boolean }).isNew ? "text-purple-900" : "text-gray-900"
+                          }`}>{feature.name}</h4>
                           <p className="text-gray-500 text-xs leading-relaxed">{feature.desc}</p>
                         </div>
                       </div>
