@@ -67,3 +67,8 @@
 - [x] Build /ai-tools/conversation-ai page with video embed placeholder
 - [x] Add Conversation AI to AI Tools dropdown in Navbar
 - [x] Wire up route in App.tsx
+
+## Blog Page
+- [x] Build /blog page with hero, GHL embed zone, and footer
+- [x] Add Blog link to main navbar
+- [x] Wire up route in App.tsx

@@ -12,6 +12,7 @@ import Contact from "./pages/Contact";
 import GrowthStack from "./pages/GrowthStack";
 import VoiceAI from "./pages/VoiceAI";
 import ConversationAI from "./pages/ConversationAI";
+import Blog from "./pages/Blog";
 
 function Router() {
   return (
@@ -24,6 +25,7 @@ function Router() {
       <Route path="/growth-stack" component={GrowthStack} />
       <Route path="/ai-tools/voice-ai" component={VoiceAI} />
       <Route path="/ai-tools/conversation-ai" component={ConversationAI} />
+      <Route path="/blog" component={Blog} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
