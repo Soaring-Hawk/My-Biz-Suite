@@ -87,3 +87,8 @@
 
 ## Rename AI Funnel Builder → Funnel AI
 - [x] Replace all "AI Funnel Builder" text with "Funnel AI" across all pages and components
+
+## Content AI Page
+- [x] Build /ai-tools/content-ai page (no pricing, no GHL mentions)
+- [x] Add Content AI to AI Tools dropdown in Navbar
+- [x] Wire up route in App.tsx

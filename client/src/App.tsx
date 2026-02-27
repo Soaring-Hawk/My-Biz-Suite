@@ -15,6 +15,7 @@ import ConversationAI from "./pages/ConversationAI";
 import Blog from "./pages/Blog";
 import ScrollToTop from "./components/ScrollToTop";
 import FunnelBuilder from "./pages/FunnelBuilder";
+import ContentAI from "./pages/ContentAI";
 
 function Router() {
   return (
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/ai-tools/voice-ai" component={VoiceAI} />
       <Route path="/ai-tools/conversation-ai" component={ConversationAI} />
       <Route path="/ai-tools/funnel-builder" component={FunnelBuilder} />
+      <Route path="/ai-tools/content-ai" component={ContentAI} />
       <Route path="/blog" component={Blog} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

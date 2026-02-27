@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, Mic, MessageSquare, LayoutTemplate } from "lucide-react";
+import { Menu, X, ChevronDown, Mic, MessageSquare, LayoutTemplate, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const LOGO_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663082761896/MdwAgqKbQdEbcBVJ.png";
@@ -23,6 +23,12 @@ const aiToolsLinks = [
     href: "/ai-tools/funnel-builder",
     desc: "Build funnels & websites with AI",
     icon: LayoutTemplate,
+  },
+  {
+    label: "Content AI",
+    href: "/ai-tools/content-ai",
+    desc: "Write emails, posts & blogs with AI",
+    icon: FileText,
   },
   // Future AI tools can be added here
 ];
