@@ -41,7 +41,7 @@ const growthStackItems = [
     tagline: "Never miss another lead",
     description:
       "Automatically capture every lead the moment they reach out. Voice AI Agent, 2-Way Texting, and Consolidated Social Chat ensure every prospect gets an instant, personalized response — even when you're on the job.",
-    features: ["Never Miss a Call - Even When You are Closed", "Consolidated Social Chat", "Smart Webchat Widget"],
+    features: ["Never Miss a Call - Even When You are Closed", "Never Miss a Call - Even When You are Closed", "Consolidated Social Chat", "Smart Webchat Widget"],
     color: "from-orange-500 to-orange-600",
     bgColor: "bg-orange-50",
     iconColor: "text-orange-500",
@@ -469,8 +469,8 @@ export default function Home() {
 
                     {/* Features */}
                     <ul className="space-y-2">
-                      {item.features.map((feature) => (
-                        <li key={feature} className="flex items-center gap-2 text-sm text-gray-700">
+                      {item.features.map((feature, i) => (
+                        <li key={`${feature}-${i}`} className="flex items-center gap-2 text-sm text-gray-700">
                           <CheckCircle2 size={15} className={item.iconColor} />
                           {feature}
                         </li>
