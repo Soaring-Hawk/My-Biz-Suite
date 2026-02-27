@@ -9,6 +9,7 @@ import Features from "./pages/Features";
 import Pricing from "./pages/Pricing";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import GrowthStack from "./pages/GrowthStack";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/pricing" component={Pricing} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
+      <Route path="/growth-stack" component={GrowthStack} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

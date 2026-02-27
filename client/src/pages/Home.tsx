@@ -489,9 +489,9 @@ export default function Home() {
               className="text-white font-700 px-10 py-4 rounded-xl text-base shadow-lg hover:shadow-xl transition-all duration-200 hover:-translate-y-1"
               style={{ background: "linear-gradient(135deg, oklch(0.38 0.19 300) 0%, oklch(0.28 0.17 300) 100%)" }}
             >
-              <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
+              <Link href="/growth-stack">
                 Get The Full Growth Stack <ArrowRight size={18} className="ml-2" />
-              </a>
+              </Link>
             </Button>
           </div>
         </div>
