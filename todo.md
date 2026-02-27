@@ -92,3 +92,8 @@
 - [x] Build /ai-tools/content-ai page (no pricing, no GHL mentions)
 - [x] Add Content AI to AI Tools dropdown in Navbar
 - [x] Wire up route in App.tsx
+
+## Workflow AI Page
+- [x] Build /ai-tools/workflow-ai page (no pricing, no GHL mentions)
+- [x] Add Workflow AI to AI Tools dropdown in Navbar
+- [x] Wire up route in App.tsx
