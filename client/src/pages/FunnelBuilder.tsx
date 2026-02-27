@@ -1,6 +1,24 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "wouter";
+import {
+  ArrowRight,
+  Zap,
+  Globe,
+  MessageSquare,
+  Search,
+  Layers,
+  Link2,
+  MousePointer,
+  Sparkles,
+  CheckCircle2,
+  Monitor,
+  PenTool,
+  Image,
+  LayoutTemplate,
+  RefreshCw,
+  Target,
+} from "lucide-react";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -21,24 +39,6 @@ function AnimatedSection({ children, className = "" }: { children: React.ReactNo
     </motion.div>
   );
 }
-import {
-  ArrowRight,
-  Zap,
-  Globe,
-  MessageSquare,
-  Search,
-  Layers,
-  Link2,
-  MousePointer,
-  Sparkles,
-  CheckCircle2,
-  Monitor,
-  PenTool,
-  Image,
-  LayoutTemplate,
-  RefreshCw,
-  Target,
-} from "lucide-react";
 
 const BOOKING_URL = "https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW";
 

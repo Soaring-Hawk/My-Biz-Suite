@@ -130,3 +130,8 @@
 
 ## Content Cleanup
 - [x] Remove all references to "500+ businesses" or number of businesses served site-wide
+
+## Real Google Reviews
+- [x] Replace fake testimonials in Home.tsx with all 6 real Google reviews
+- [x] Replace fake testimonials in WorkflowAI.tsx with real Google reviews
+- [x] Fix FunnelBuilder.tsx misplaced import error

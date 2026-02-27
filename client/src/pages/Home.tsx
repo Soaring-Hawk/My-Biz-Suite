@@ -117,57 +117,57 @@ const howItWorksSteps = [
 
 const testimonials = [
   {
-    name: "Sarah Mitchell",
-    role: "Owner, Mitchell HVAC Services",
-    avatar: "SM",
+    name: "Bradley N. Meyer",
+    role: "My Biz Suite Client",
+    avatar: "BM",
     avatarBg: "bg-orange-100 text-orange-600",
     quote:
-      "Since switching to My Biz Suite, we've recovered over $12,000 in missed-call revenue in the first 90 days. The Missed-Call Text-Back feature alone paid for the entire year.",
+      "Thank you Patrick. Honestly, I could not have done the amount of work that you helped me automate for my business. The other things you taught me above and beyond setting up the system were invaluable.",
     stars: 5,
   },
   {
-    name: "Dr. James Okafor",
-    role: "Founder, Okafor Dental Group",
-    avatar: "JO",
+    name: "Michelle Calloway",
+    role: "My Biz Suite Client",
+    avatar: "MC",
     avatarBg: "bg-purple-100 text-purple-600",
     quote:
-      "Our Google reviews went from 3.8 to 4.9 stars in four months. The automated review system is incredible — patients actually love getting the follow-up texts.",
+      "I have experienced many benefits from using the all-inclusive My Biz Suite from Patrick Smith. My team operates more efficiently while automating and tracking various marketing campaigns.",
     stars: 5,
   },
   {
-    name: "Maria Gonzalez",
-    role: "CEO, Gonzalez Real Estate",
-    avatar: "MG",
+    name: "Bradley Meyer",
+    role: "Transactional Realty",
+    avatar: "BM",
     avatarBg: "bg-orange-100 text-orange-600",
     quote:
-      "I was paying for 6 different tools before My Biz Suite. Now I have everything in one place for less money, and my team actually uses it because it's so easy.",
+      "Patrick's My Biz Suite program is making it fast and easy to accomplish everything I need to get my new business running. I spent days looking for a system that could do what My Biz Suite does.",
     stars: 5,
   },
   {
-    name: "Tom Harrington",
-    role: "Owner, Harrington Plumbing",
-    avatar: "TH",
+    name: "Jennifer Jourdain",
+    role: "My Biz Suite Client",
+    avatar: "JJ",
     avatarBg: "bg-purple-100 text-purple-600",
     quote:
-      "The Voice AI books appointments while I'm under a sink. I've added two new crew members just from the extra business it brings in. This platform is a game-changer.",
+      "I was amazed at how helpful and thorough Patrick was in bringing many advertising issues to my attention. He helped me set up many important areas in a short time.",
     stars: 5,
   },
   {
-    name: "Lisa Chen",
-    role: "Director, Bright Smiles Medspa",
-    avatar: "LC",
+    name: "Precious Fuller",
+    role: "My Biz Suite Client",
+    avatar: "PF",
     avatarBg: "bg-orange-100 text-orange-600",
     quote:
-      "The Growth Plan's AI tools are phenomenal. Our Conversation AI handles 70% of initial inquiries, freeing my staff to focus on the clients who are ready to book.",
+      "This has been a perfect CRM for me! I have received great customer service and this CRM has everything I need plus more. I love its 24/7 assistance feature! My Biz Suite comes highly recommended...by me!",
     stars: 5,
   },
   {
-    name: "Derek Williams",
-    role: "Owner, Williams Auto Detailing",
-    avatar: "DW",
+    name: "Bridget Hahn",
+    role: "My Biz Suite Client",
+    avatar: "BH",
     avatarBg: "bg-purple-100 text-purple-600",
     quote:
-      "I manage my entire business from my phone now. The mobile app is fantastic — I can see every conversation, review, and lead in real time. Absolutely love it.",
+      "Patrick, I wanted to send a big thank you for your help and your creative approach to this site. We're really grateful for your input in setting us up for future growth.",
     stars: 5,
   },
 ];

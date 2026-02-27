@@ -136,21 +136,21 @@ export default function WorkflowAI() {
 
   const testimonials = [
     {
-      quote: "We went from spending 3+ hours daily on manual CRM updates to zero. The AI workflow handles everything, and our team finally has time to focus on client strategy.",
-      name: "Business Owner",
-      role: "Professional Services",
+      quote: "Thank you Patrick. Honestly, I could not have done the amount of work that you helped me automate for my business. The other things you taught me above and beyond setting up the system were invaluable.",
+      name: "Bradley N. Meyer",
+      role: "My Biz Suite Client",
       stars: 5,
     },
     {
-      quote: "Before, our onboarding took 45 minutes per client. Now it takes 3 minutes. The AI Builder created our entire process perfectly on day one — I couldn't believe how easy it was.",
-      name: "Agency Owner",
-      role: "Marketing Agency",
+      quote: "I have experienced many benefits from using the all-inclusive My Biz Suite from Patrick Smith. My team operates more efficiently while automating and tracking various marketing campaigns.",
+      name: "Michelle Calloway",
+      role: "My Biz Suite Client",
       stars: 5,
     },
     {
-      quote: "I'm not technical at all, but I built a complete 12-step lead nurturing sequence in one afternoon. It's been running for 6 months without me touching it.",
-      name: "Small Business Owner",
-      role: "Home Services",
+      quote: "Patrick's My Biz Suite program is making it fast and easy to accomplish everything I need to get my new business running. I spent days looking for a system that could do what My Biz Suite does.",
+      name: "Bradley Meyer",
+      role: "Transactional Realty",
       stars: 5,
     },
   ];
