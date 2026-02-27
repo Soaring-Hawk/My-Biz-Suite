@@ -97,7 +97,7 @@ export default function Blog() {
             transition={{ duration: 0.6, delay: 0.28 }}
             className="text-white/50 mb-10 max-w-xl mx-auto"
           >
-            No fluff. No jargon. Just real-world knowledge from the team that helps hundreds of businesses grow with the power of automation and AI.
+            No fluff. No jargon. Just real-world knowledge from the team behind My Biz Suite — built to help local businesses grow with the power of automation and AI.
           </motion.p>
 
           {/* Topic pills */}

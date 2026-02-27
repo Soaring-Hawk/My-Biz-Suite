@@ -298,7 +298,7 @@ export default function Home() {
                       <Star key={i} size={12} className="fill-orange-400 text-orange-400" />
                     ))}
                   </div>
-                  <p className="text-white/60 text-xs mt-0.5">Trusted by 500+ businesses</p>
+                  <p className="text-white/60 text-xs mt-0.5">Trusted by local businesses nationwide</p>
                 </div>
               </div>
             </motion.div>
@@ -632,7 +632,6 @@ export default function Home() {
             style={{ background: "linear-gradient(135deg, oklch(0.20 0.12 300) 0%, oklch(0.14 0.08 300) 100%)" }}
           >
             {[
-              { value: "500+", label: "Businesses Served" },
               { value: "70+", label: "Platform Tools" },
               { value: "$2M+", label: "Revenue Recovered" },
               { value: "4.9★", label: "Average Rating" },
@@ -730,7 +729,7 @@ export default function Home() {
               </h2>
 
               <p className="text-white/65 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
-                Join hundreds of businesses that have replaced their fragmented software stack with one powerful platform. No contracts. No complexity. Just results.
+                Replace your fragmented software stack with one powerful platform. No contracts. No complexity. Just results.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

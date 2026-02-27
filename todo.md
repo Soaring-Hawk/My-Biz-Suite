@@ -127,3 +127,6 @@
 
 ## Content AI Explainer Video
 - [x] Replace Content AI demo video placeholder with explainer video section
+
+## Content Cleanup
+- [x] Remove all references to "500+ businesses" or number of businesses served site-wide

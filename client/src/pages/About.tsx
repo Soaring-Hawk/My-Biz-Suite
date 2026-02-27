@@ -66,14 +66,13 @@ const milestones = [
   },
   {
     year: "Today",
-    title: "Serving 500+ Businesses",
+    title: "Growing Every Day",
     description:
-      "Today, hundreds of businesses across the country rely on My Biz Suite to capture leads, build their reputation, and automate their revenue. And we're just getting started.",
+      "Today, businesses across the country rely on My Biz Suite to capture leads, build their reputation, and automate their revenue. And we're just getting started.",
   },
 ];
 
 const stats = [
-  { value: "500+", label: "Businesses Served" },
   { value: "40", label: "Years of Marketing Experience" },
   { value: "70+", label: "Platform Tools" },
   { value: "4.9★", label: "Average Customer Rating" },
