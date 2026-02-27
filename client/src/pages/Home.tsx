@@ -42,7 +42,6 @@ const growthStackItems = [
     description:
       "Automatically capture every lead the moment they reach out. Voice AI Agent, 2-Way Texting, and Consolidated Social Chat ensure every prospect gets an instant, personalized response — even when you're on the job.",
     features: ["2-Way Text Messaging", "Consolidated Social Chat", "Smart Webchat Widget"],
-    highlight: "Never Miss a Lead or Sales Call ... Even After Hours",
     color: "from-orange-500 to-orange-600",
     bgColor: "bg-orange-50",
     iconColor: "text-orange-500",
@@ -467,14 +466,6 @@ export default function Home() {
 
                     {/* Description */}
                     <p className="text-gray-600 text-sm leading-relaxed mb-5">{item.description}</p>
-
-                    {/* Highlight line */}
-                    {item.highlight && (
-                      <div className="flex items-center gap-2 mb-4 px-3 py-2 rounded-lg bg-orange-50 border border-orange-200">
-                        <CheckCircle2 size={16} className="text-orange-500 shrink-0" />
-                        <span className="text-sm font-700 text-orange-700">{item.highlight}</span>
-                      </div>
-                    )}
 
                     {/* Features */}
                     <ul className="space-y-2">
