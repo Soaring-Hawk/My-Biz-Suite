@@ -41,7 +41,7 @@ const growthStackItems = [
     tagline: "Never miss another lead",
     description:
       "Automatically capture every lead the moment they reach out. Voice AI Agent, 2-Way Texting, and Consolidated Social Chat ensure every prospect gets an instant, personalized response — even when you're on the job.",
-    features: ["Voice AI Agent", "2-Way Text Messaging", "Consolidated Social Chat", "Smart Webchat Widget"],
+    features: ["2-Way Text Messaging", "Consolidated Social Chat", "Smart Webchat Widget"],
     color: "from-orange-500 to-orange-600",
     bgColor: "bg-orange-50",
     iconColor: "text-orange-500",
@@ -67,7 +67,7 @@ const growthStackItems = [
     tagline: "Your 24/7 digital workforce",
     description:
       "Deploy Voice AI and Conversation AI assistants that handle inquiries, qualify leads, and book appointments around the clock. Workflow AI builds the automations that run your business while you focus on growth.",
-    features: ["Voice AI Assistant", "Conversation AI Bot", "Workflow AI Builder", "Funnel AI Access"],
+    features: ["Never Miss a Call or Lead", "Conversation AI Bot", "Workflow AI Builder", "Funnel AI Access"],
     color: "from-orange-500 to-purple-600",
     bgColor: "bg-gradient-to-br from-orange-50 to-purple-50",
     iconColor: "text-orange-500",
