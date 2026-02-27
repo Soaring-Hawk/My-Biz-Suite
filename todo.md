@@ -72,3 +72,6 @@
 - [x] Build /blog page with hero, GHL embed zone, and footer
 - [x] Add Blog link to main navbar
 - [x] Wire up route in App.tsx
+
+## Bug Fixes
+- [x] Fix scroll-to-top on all page navigations

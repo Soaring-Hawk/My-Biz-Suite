@@ -13,10 +13,13 @@ import GrowthStack from "./pages/GrowthStack";
 import VoiceAI from "./pages/VoiceAI";
 import ConversationAI from "./pages/ConversationAI";
 import Blog from "./pages/Blog";
+import ScrollToTop from "./components/ScrollToTop";
 
 function Router() {
   return (
-    <Switch>
+    <>
+      <ScrollToTop />
+      <Switch>
       <Route path="/" component={Home} />
       <Route path="/features" component={Features} />
       <Route path="/pricing" component={Pricing} />
@@ -29,6 +32,7 @@ function Router() {
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
+    </>
   );
 }
 
