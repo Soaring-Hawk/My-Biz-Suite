@@ -157,7 +157,7 @@ const ecosystemPoints = [
     icon: <Layers size={22} className="text-green-500" />,
     title: "One Platform, No Duct Tape",
     description:
-      "Stop paying for and managing separate tools for landing pages, email, CRM, booking, and follow-up. Your AI Funnel Builder is part of the same platform that handles everything else — so your entire sales process works together seamlessly.",
+      "Stop paying for and managing separate tools for landing pages, email, CRM, booking, and follow-up. Your Funnel AI is part of the same platform that handles everything else — so your entire sales process works together seamlessly.",
   },
 ];
 
@@ -334,7 +334,7 @@ export default function FunnelBuilder() {
               Example (YouTube):
                 <iframe
                   src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-                  title="AI Funnel Builder Demo"
+                  title="Funnel AI Demo"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                   className="w-full h-full"
@@ -342,7 +342,7 @@ export default function FunnelBuilder() {
               Example (Vimeo):
                 <iframe
                   src="https://player.vimeo.com/video/YOUR_VIDEO_ID"
-                  title="AI Funnel Builder Demo"
+                  title="Funnel AI Demo"
                   allow="autoplay; fullscreen; picture-in-picture"
                   allowFullScreen
                   className="w-full h-full"
@@ -649,7 +649,7 @@ export default function FunnelBuilder() {
                 Built for Every Type of Business
               </h2>
               <p className="text-gray-600 max-w-xl mx-auto">
-                From local service businesses to professional practices, the AI Funnel Builder adapts to your industry and goals.
+                From local service businesses to professional practices, Funnel AI adapts to your industry and goals.
               </p>
             </motion.div>
           </motion.div>

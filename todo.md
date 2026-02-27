@@ -84,3 +84,6 @@
 - [x] Build /ai-tools/funnel-builder page (no pricing, no GHL mentions)
 - [x] Add Funnel Builder to AI Tools dropdown in Navbar
 - [x] Wire up route in App.tsx
+
+## Rename AI Funnel Builder → Funnel AI
+- [x] Replace all "AI Funnel Builder" text with "Funnel AI" across all pages and components

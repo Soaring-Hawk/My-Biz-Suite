@@ -19,7 +19,7 @@ const aiToolsLinks = [
     icon: MessageSquare,
   },
   {
-    label: "AI Funnel Builder",
+    label: "Funnel AI",
     href: "/ai-tools/funnel-builder",
     desc: "Build funnels & websites with AI",
     icon: LayoutTemplate,
