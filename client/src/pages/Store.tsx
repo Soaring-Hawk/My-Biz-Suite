@@ -136,7 +136,7 @@ const products: Product[] = [
     description: "Everything in Standard plus advanced AI features, priority content generation, and expanded platform integrations — includes a 30-day free trial.",
     type: "subscription",
     trialDays: 30,
-    buyUrl: BOOKING_URL,
+    buyUrl: "https://links.mybizsuite.com/payment-link/69471b65b17a074d2bfd149c",
     icon: Wand2,
     iconColor: "text-orange-500",
   },
