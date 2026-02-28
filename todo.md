@@ -164,3 +164,9 @@
 - [x] Temporarily hide Blog link from navbar (commented out, easy to restore)
 - [x] Update Social Post Wizard DIY ($37) buy link on Store page
 - [x] Update Privacy Policy, Cookie Policy, and Terms of Service footer links to real URLs
+
+## Wallet & Communication Fees Page
+- [x] Research GHL wallet system for accurate language
+- [x] Build standalone Wallet & Fees page (no navbar link)
+- [x] Upload fee image to CDN
+- [x] Add /wallet-fees route to App.tsx

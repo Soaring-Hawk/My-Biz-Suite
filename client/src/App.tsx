@@ -19,6 +19,7 @@ import ContentAI from "./pages/ContentAI";
 import WorkflowAI from "./pages/WorkflowAI";
 import ReviewsAI from "./pages/ReviewsAI";
 import Store from "./pages/Store";
+import WalletFees from "./pages/WalletFees";
 
 function Router() {
   return (
@@ -39,6 +40,7 @@ function Router() {
       <Route path="/ai-tools/reviews-ai" component={ReviewsAI} />
       <Route path="/blog" component={Blog} />
       <Route path="/store" component={Store} />
+      <Route path="/wallet-fees" component={WalletFees} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
