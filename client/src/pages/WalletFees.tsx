@@ -1,8 +1,6 @@
 import { Wallet, MessageSquare, Phone, Mail, Bot, Zap, Star, Globe, CheckCircle2, Info, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 
-const FEES_IMAGE_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/CommunicationandAddOnFees260227_ca4be763.jpg";
-
 const communicationFees = [
   {
     category: "Phone System",
@@ -127,6 +125,10 @@ export default function WalletFees() {
           <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
             My Biz Suite is built on a pay-for-what-you-use model. Your monthly plan covers the platform — communication services like texting, calling, and AI features are charged only when you use them, drawn from your pre-funded Business Wallet.
           </p>
+          <div className="inline-flex items-center gap-2 mt-6 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-gray-400 text-sm">
+            <Info className="w-3.5 h-3.5 text-gray-500" />
+            Pricing current as of February 27, 2026. Rates are subject to change.
+          </div>
         </div>
       </section>
 
@@ -222,20 +224,7 @@ export default function WalletFees() {
             })}
           </div>
 
-          {/* Fee Reference Image */}
-          <div className="mt-10 bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-            <div className="px-6 py-4 border-b border-white/10 flex items-center gap-2">
-              <Info className="w-4 h-4 text-gray-400" />
-              <span className="text-sm text-gray-400">Current fee schedule — as of February 2026</span>
-            </div>
-            <div className="p-4">
-              <img
-                src={FEES_IMAGE_URL}
-                alt="My Biz Suite Communication and Add-On Fees Schedule — February 2026"
-                className="w-full rounded-lg"
-              />
-            </div>
-          </div>
+
         </div>
       </section>
 
