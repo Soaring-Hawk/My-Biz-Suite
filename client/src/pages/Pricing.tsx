@@ -19,6 +19,7 @@ const plans = [
     headerBg: "bg-gray-50",
     badge: null,
     ctaUrl: "https://links.mybizsuite.com/payment-link/69a24d7fe005be72c87f25be",
+    annualCtaUrl: "https://links.mybizsuite.com/payment-link/69a24e983413b530ebfab14b",
     icon: MessageSquare,
     iconBg: "bg-orange-100",
     iconColor: "text-orange-500",
@@ -285,7 +286,7 @@ export default function Pricing() {
                       className="w-full text-white font-700 py-3 rounded-xl mb-6 shadow-md hover:shadow-lg transition-shadow"
                       style={plan.ctaStyle}
                     >
-                      <a href={plan.ctaUrl} target="_blank" rel="noopener noreferrer">
+                      <a href={annual && plan.annualCtaUrl ? plan.annualCtaUrl : plan.ctaUrl} target="_blank" rel="noopener noreferrer">
                         {plan.name === "Starter" ? "Get Started" : "Learn More"} <ArrowRight size={16} className="ml-2" />
                       </a>
                     </Button>
