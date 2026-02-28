@@ -154,3 +154,4 @@
 - [x] Update Starter Plan ($97) buy link on Store page and Pricing page
 - [x] Add annual Starter Plan ($970) payment link to Pricing page (annual toggle)
 - [x] Add annual Starter Plan ($970) product card to Store page
+- [x] Update Growth Stack monthly ($397) buy link on Pricing page and Store page

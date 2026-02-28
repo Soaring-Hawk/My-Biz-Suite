@@ -70,7 +70,7 @@ const products: Product[] = [
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/growth-stack_d864b2f7.webp",
     description: "The full Growth Stack with AI-powered tools, advanced automations, and everything in the Starter Plan — built for businesses ready to scale.",
     type: "subscription",
-    buyUrl: BOOKING_URL,
+    buyUrl: "https://links.mybizsuite.com/payment-link/69a24f5784b2d71d31579a67",
     icon: ShoppingCart,
     iconColor: "text-purple-600",
     featured: true,
