@@ -163,3 +163,4 @@
 - [x] Update A Guide to Relationship Marketing ($14.97) buy link on Store page
 - [x] Temporarily hide Blog link from navbar (commented out, easy to restore)
 - [x] Update Social Post Wizard DIY ($37) buy link on Store page
+- [x] Update Privacy Policy, Cookie Policy, and Terms of Service footer links to real URLs
