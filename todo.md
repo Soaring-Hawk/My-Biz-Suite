@@ -162,3 +162,4 @@
 - [x] Update Social Post Wizard Pro ($297) buy link on Store page
 - [x] Update A Guide to Relationship Marketing ($14.97) buy link on Store page
 - [x] Temporarily hide Blog link from navbar (commented out, easy to restore)
+- [x] Update Social Post Wizard DIY ($37) buy link on Store page

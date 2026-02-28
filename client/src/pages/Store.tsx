@@ -178,7 +178,7 @@ const products: Product[] = [
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/wizard-diy_9423b370.webp",
     description: "The self-serve entry point to Social Post Wizard. Create AI-powered social content on your own schedule at an unbeatable price.",
     type: "subscription",
-    buyUrl: BOOKING_URL,
+    buyUrl: "https://links.mybizsuite.com/payment-link/699698a3e6b91134ffea5797",
     icon: Wand2,
     iconColor: "text-orange-500",
   },
