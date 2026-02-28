@@ -18,6 +18,7 @@ import FunnelBuilder from "./pages/FunnelBuilder";
 import ContentAI from "./pages/ContentAI";
 import WorkflowAI from "./pages/WorkflowAI";
 import ReviewsAI from "./pages/ReviewsAI";
+import Store from "./pages/Store";
 
 function Router() {
   return (
@@ -37,6 +38,7 @@ function Router() {
       <Route path="/ai-tools/workflow-ai" component={WorkflowAI} />
       <Route path="/ai-tools/reviews-ai" component={ReviewsAI} />
       <Route path="/blog" component={Blog} />
+      <Route path="/store" component={Store} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

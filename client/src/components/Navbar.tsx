@@ -52,6 +52,7 @@ const navLinks = [
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
+  { label: "Store", href: "/store" },
   { label: "Contact", href: "/contact" },
 ];
 

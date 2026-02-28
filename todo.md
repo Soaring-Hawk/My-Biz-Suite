@@ -142,3 +142,10 @@
 
 ## Pricing Page Update
 - [x] Rename center pricing block from "Growth" to "Growth Stack"
+
+## Store Page
+- [x] Scrape products and images from mybizsuite.com/store
+- [x] Build /store page with product cards
+- [x] Upload product images to CDN
+- [x] Add Store link to main navbar
+- [x] Wire up route in App.tsx
