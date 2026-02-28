@@ -178,3 +178,6 @@
 ## Wallet & Fees Page Cleanup
 - [x] Remove fee schedule image block from WalletFees page
 - [x] Add "current as of February 27, 2026" notice to WalletFees page
+
+## Favicon
+- [x] Replace favicon with My Biz Suite branded icon
