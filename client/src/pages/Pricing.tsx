@@ -61,6 +61,7 @@ const plans = [
     headerBg: "bg-gradient-brand",
     badge: "Most Popular",
     ctaUrl: "https://links.mybizsuite.com/payment-link/69a24f5784b2d71d31579a67",
+    annualCtaUrl: "https://links.mybizsuite.com/payment-link/69a24ffd3413b51459fab2c8",
     icon: Zap,
     iconBg: "bg-white/20",
     iconColor: "text-white",
