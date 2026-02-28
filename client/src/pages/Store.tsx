@@ -102,7 +102,7 @@ const products: Product[] = [
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/consulting_2b42afc8.webp",
     description: "One-on-one strategy session with Patrick Smith. Get personalized guidance on automating your business, setting up My Biz Suite, or growing your revenue.",
     type: "service",
-    buyUrl: BOOKING_URL,
+    buyUrl: "https://links.mybizsuite.com/payment-link/69a2526684b2d73dce579d71",
     icon: Users,
     iconColor: "text-orange-500",
   },
