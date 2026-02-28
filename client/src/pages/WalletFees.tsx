@@ -296,12 +296,12 @@ export default function WalletFees() {
               Our team is happy to walk you through exactly what fees apply to your use case before you commit to anything.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact">
+              <a href="https://meetpatricksmith.com/" target="_blank" rel="noopener noreferrer">
                 <button className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors">
-                  Talk to Our Team
+                  Talk to Patrick
                   <ChevronRight className="w-4 h-4" />
                 </button>
-              </Link>
+              </a>
               <Link href="/pricing">
                 <button className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold px-6 py-3 rounded-xl transition-colors border border-white/20">
                   View Pricing Plans
