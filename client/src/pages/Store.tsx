@@ -119,7 +119,7 @@ const products: Product[] = [
     description: "AI-powered social media content creation. Generate weeks of on-brand posts in minutes — includes a 30-day free trial.",
     type: "subscription",
     trialDays: 30,
-    buyUrl: "https://links.mybizsuite.com/payment-link/6976938562e9f93a38ce2993",
+    buyUrl: "https://links.mybizsuite.com/payment-link/69471b65b17a074d2bfd149c",
     icon: Wand2,
     iconColor: "text-purple-600",
   },
