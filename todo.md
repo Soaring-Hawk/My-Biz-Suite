@@ -170,3 +170,7 @@
 - [x] Build standalone Wallet & Fees page (no navbar link)
 - [x] Upload fee image to CDN
 - [x] Add /wallet-fees route to App.tsx
+
+## Wallet Callout & FAQ
+- [x] Add Business Wallet & Fees callout section to Pricing page below plan tables
+- [x] Add FAQ entry about additional fees linking to /wallet-fees

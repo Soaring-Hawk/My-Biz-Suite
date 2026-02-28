@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
   CheckCircle2, X, ArrowRight, Star, Zap, Shield, ChevronDown, ChevronUp,
-  MessageSquare, Bot, TrendingUp, Award, Users, Phone
+  MessageSquare, Bot, TrendingUp, Award, Users, Phone, Wallet, ChevronRight
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -159,6 +159,11 @@ const faqs = [
   {
     q: "Is My Biz Suite built on GoHighLevel?",
     a: "Yes, My Biz Suite is a white-label version of GoHighLevel, enhanced with our team's 40 years of marketing experience, custom onboarding, and done-for-you services that you won't find anywhere else.",
+  },
+  {
+    q: "Are there any fees beyond my monthly plan?",
+    a: "Yes — communication services like text messaging, outbound calls, emails, and AI features are billed on a pay-as-you-go basis through your Business Wallet. You only pay for what you use. Optional add-ons (such as Unlimited AI Employee or Listings by Yext) are only charged when you explicitly agree to purchase them. Some plans include a monthly wallet credit. See our full fee schedule for exact per-use rates.",
+    link: { label: "View Full Fee Schedule →", href: "/wallet-fees" },
   },
 ];
 
@@ -359,6 +364,38 @@ export default function Pricing() {
         </div>
       </section>
 
+      {/* Wallet & Communication Fees Callout */}
+      <section className="py-12 lg:py-16 bg-gray-50 border-t border-gray-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-br from-purple-900 to-[#1a0a2e] rounded-2xl p-8 md:p-10 text-white flex flex-col md:flex-row items-start gap-8">
+            <div className="flex-shrink-0">
+              <div className="w-14 h-14 rounded-2xl bg-orange-500/20 flex items-center justify-center">
+                <Wallet size={28} className="text-orange-400" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <div className="inline-flex items-center gap-2 bg-orange-500/20 text-orange-300 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                Transparent Pricing
+              </div>
+              <h3 className="text-xl font-bold mb-3">Your plan covers the platform. Communication fees are pay-as-you-go.</h3>
+              <p className="text-gray-300 text-sm leading-relaxed mb-4">
+                My Biz Suite uses a <strong className="text-white">Business Wallet</strong> for communication services like text messaging, outbound calling, email sends, and AI features. These are charged on a per-use basis — you only pay for what you actually use. Your wallet auto-reloads from your card on file when the balance runs low, so service is never interrupted.
+              </p>
+              <p className="text-gray-300 text-sm leading-relaxed mb-6">
+                Optional add-ons — such as the Unlimited AI Employee package, Listings by Yext, or a Dedicated IP for email — are only charged when you explicitly agree to purchase them. Some plans include a monthly wallet credit to help offset your communication costs.
+              </p>
+              <a
+                href="/wallet-fees"
+                className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors"
+              >
+                View Full Fee Schedule
+                <ChevronRight size={16} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -390,6 +427,11 @@ export default function Pricing() {
                 {openFaq === index && (
                   <div className="px-5 pb-4">
                     <p className="text-gray-500 text-sm leading-relaxed">{faq.a}</p>
+                    {faq.link && (
+                      <a href={faq.link.href} className="inline-flex items-center gap-1 text-purple-600 hover:text-purple-700 text-sm font-semibold mt-2">
+                        {faq.link.label}
+                      </a>
+                    )}
                   </div>
                 )}
               </motion.div>
