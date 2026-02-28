@@ -158,3 +158,4 @@
 - [x] Add annual Growth Stack ($3,970) payment link to Pricing page annual toggle
 - [x] Add annual Growth Stack ($3,970) product card to Store page with updated image showing $3,970
 - [x] Update Business Consulting with Patrick buy link on Store page
+- [x] Update Social Post Wizard Standard ($197) buy link on Store page
