@@ -38,7 +38,7 @@ const products: Product[] = [
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/starter-plan_33c89f80.webp",
     description: "Everything you need to capture leads, manage conversations, and automate your business — all in one platform.",
     type: "subscription",
-    buyUrl: BOOKING_URL,
+    buyUrl: "https://links.mybizsuite.com/payment-link/69a24d7fe005be72c87f25be",
     icon: ShoppingCart,
     iconColor: "text-orange-500",
   },

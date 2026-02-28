@@ -149,3 +149,6 @@
 - [x] Upload product images to CDN
 - [x] Add Store link to main navbar
 - [x] Wire up route in App.tsx
+
+## Store & Pricing Product Links
+- [x] Update Starter Plan ($97) buy link on Store page and Pricing page

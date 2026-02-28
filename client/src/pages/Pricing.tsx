@@ -18,6 +18,7 @@ const plans = [
     color: "border-gray-200",
     headerBg: "bg-gray-50",
     badge: null,
+    ctaUrl: "https://links.mybizsuite.com/payment-link/69a24d7fe005be72c87f25be",
     icon: MessageSquare,
     iconBg: "bg-orange-100",
     iconColor: "text-orange-500",
@@ -58,6 +59,7 @@ const plans = [
     color: "border-purple-400",
     headerBg: "bg-gradient-brand",
     badge: "Most Popular",
+    ctaUrl: "https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW",
     icon: Zap,
     iconBg: "bg-white/20",
     iconColor: "text-white",
@@ -98,6 +100,7 @@ const plans = [
     color: "border-orange-300",
     headerBg: "bg-gradient-orange",
     badge: "High-Touch",
+    ctaUrl: "https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW",
     icon: Award,
     iconBg: "bg-white/20",
     iconColor: "text-white",
@@ -282,8 +285,8 @@ export default function Pricing() {
                       className="w-full text-white font-700 py-3 rounded-xl mb-6 shadow-md hover:shadow-lg transition-shadow"
                       style={plan.ctaStyle}
                     >
-                      <a href="https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW" target="_blank" rel="noopener noreferrer">
-                        Learn More <ArrowRight size={16} className="ml-2" />
+                      <a href={plan.ctaUrl} target="_blank" rel="noopener noreferrer">
+                        {plan.name === "Starter" ? "Get Started" : "Learn More"} <ArrowRight size={16} className="ml-2" />
                       </a>
                     </Button>
 
