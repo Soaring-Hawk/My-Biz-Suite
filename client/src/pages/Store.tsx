@@ -149,7 +149,7 @@ const products: Product[] = [
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/relationship-marketing_26037374.webp",
     description: "A practical guide to building lasting customer relationships that drive repeat business, referrals, and long-term revenue growth.",
     type: "digital",
-    buyUrl: BOOKING_URL,
+    buyUrl: "https://links.mybizsuite.com/payment-link/6685aed1253991c75c831ed7",
     icon: BookOpen,
     iconColor: "text-green-600",
   },
