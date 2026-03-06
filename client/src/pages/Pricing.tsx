@@ -74,7 +74,7 @@ const plans = [
       "Everything in Starter Plan",
       "1 Voice AI Assistant Built and Managed",
       "1 Conversation AI Assistant Built and Managed",
-      "Funnel AI - Builds Websites and Funnels by Voice",
+      "Funnel AI - Builds Websites and Funnels by chat",
       "Reviews AI for SEO & Reputation",
       "Workflow AI for Building Automations",
       "Content AI (Text & Image Creation)",
