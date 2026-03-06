@@ -44,7 +44,7 @@ const plans = [
       "Free Business Audit",
       "24/7 Support (AI, KB, Email, Office Hours)",
       "2 Months Free with Annual Plan",
-      "A complete AI staff",
+      "A Complete AI Staff",
     ],
     notIncluded: [
       "Tech Setup & Training Calls",
