@@ -69,12 +69,12 @@ const plans = [
       background: "linear-gradient(135deg, oklch(0.38 0.19 300) 0%, oklch(0.28 0.17 300) 100%)",
     },
     description:
-      "Everything in Starter, plus AI assistants, done-for-you setup, and advanced automation tools to accelerate your growth.",
+      "Everything in Starter, plus AI assistants built and managed, done-for-you setup, and advanced automation tools to accelerate your growth.",
     features: [
       "Everything in Starter Plan",
-      "1 Voice AI Assistant Build",
-      "1 Conversation AI Assistant Build",
-      "Funnel AI Access",
+      "1 Voice AI Assistant Built and Managed",
+      "1 Conversation AI Assistant Built and Managed",
+      "Funnel AI - Builds Websites and Funnels by Voice",
       "Reviews AI for SEO & Reputation",
       "Workflow AI for Building Automations",
       "Content AI (Text & Image Creation)",
