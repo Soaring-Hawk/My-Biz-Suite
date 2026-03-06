@@ -181,3 +181,6 @@
 
 ## Favicon
 - [x] Replace favicon with My Biz Suite branded icon
+
+## Pricing Page Feature Update
+- [x] Change "AI Voice & Conversation Assistants" on Starter plan to included with green checkmark, text "A complete AI staff"
