@@ -119,7 +119,7 @@ const whatsIncluded = [
   "Custom data fields to capture the information that matters",
   "Automations & Workflow Builder for intelligent follow-up sequences",
   "SMS and Email Templates for effortless lead nurturing",
-  "24/7 Support — knowledge base, AI chat, office hours, and email",
+  "24/7 Support — talk to our highly trained AI assistants any time",
 ];
 
 // Simulated conversation for the hero visual

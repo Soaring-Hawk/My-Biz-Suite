@@ -91,7 +91,7 @@ export default function WorkflowAI() {
     {
       icon: ThumbsUp,
       title: "AI Intent Detection",
-      desc: "The system reads incoming replies and categorizes them as positive or negative. Positive replies automatically get a booking link; negative replies route to a human team member for a personal touch.",
+      desc: "The system reads incoming replies and categorizes them as positive or negative. Positive replies automatically get a booking link; negative replies are flagged and routed for follow-up.",
     },
     {
       icon: FileText,

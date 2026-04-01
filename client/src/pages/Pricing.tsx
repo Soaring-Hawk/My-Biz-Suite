@@ -42,7 +42,7 @@ const plans = [
       "Learn Your CRM™ (60+ Lessons)",
       "My Biz Suite Community",
       "Free Business Audit",
-      "24/7 Support (AI, KB, Email, Office Hours)",
+      "24/7 AI Assistant Support",
       "2 Months Free with Annual Plan",
       "A Complete AI Staff",
     ],
@@ -154,7 +154,7 @@ const faqs = [
   },
   {
     q: "What kind of support is included?",
-    a: "All plans include 24/7 AI chat support, a comprehensive knowledge base, weekly office hours, and email support. Growth and Enterprise plans include dedicated setup and training calls.",
+    a: "All plans include 24/7 access to our highly trained AI assistants, a comprehensive knowledge base, and weekly office hours with our team. Growth and Enterprise plans also include dedicated setup and training calls.",
   },
   {
     q: "Is My Biz Suite built on GoHighLevel?",
@@ -350,7 +350,7 @@ export default function Pricing() {
               { icon: MessageSquare, title: "All Communication Tools", desc: "Text, email, social chat, webchat, and calling." },
               { icon: Star, title: "Reputation Management", desc: "Review requests, responses, and monitoring." },
               { icon: TrendingUp, title: "Sales & Marketing", desc: "Funnels, email builder, pipelines, and payments." },
-              { icon: Shield, title: "Support & Training", desc: "24/7 support, knowledge base, and community." },
+              { icon: Shield, title: "Support & Training", desc: "24/7 AI assistant support, knowledge base, and community." },
             ].map(({ icon: Icon, title, desc }) => (
               <div key={title} className="bg-white rounded-xl border border-gray-100 p-5 text-center">
                 <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center mx-auto mb-3">

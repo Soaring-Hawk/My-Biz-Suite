@@ -436,7 +436,7 @@ export default function VoiceAI() {
               "Automations & Workflow Builder for intelligent follow-up sequences",
               "SMS and Email Templates for effortless lead nurturing",
               "Calendar Integration — book appointments directly from calls",
-              "24/7 Support — knowledge base, AI chat, office hours, and email",
+              "24/7 Support — talk to our highly trained AI assistants any time",
             ].map((item, i) => (
               <motion.div
                 key={i}

@@ -147,10 +147,10 @@ const featureCategories = [
     iconColor: "text-purple-600",
     description: "You're never alone — our team is here to ensure your success.",
     features: [
-      { name: "24/7 AI Chat Support", desc: "Get instant answers to your questions any time of day or night." },
+      { name: "24/7 AI Assistants", desc: "Talk to our highly trained AI assistants any time — instant answers around the clock." },
       { name: "Knowledge Base", desc: "Access hundreds of tutorials, guides, and how-to articles." },
-      { name: "Office Hours", desc: "Join live weekly sessions with our team to get your questions answered." },
-      { name: "Email Support", desc: "Dedicated email support with fast response times from real humans." },
+      { name: "Office Hours", desc: "Join weekly sessions with our team to get your questions answered." },
+      { name: "Email Support", desc: "Reach our team by email and get a response during business hours." },
       { name: "Learn Your CRM™ Course", desc: "60+ lessons to help you master every feature of the platform." },
       { name: "Free Business Audit", desc: "Get a personalized audit of your current marketing and tech stack." },
       { name: "Tech Setup Call", desc: "Work with our team to configure your account correctly from day one." },

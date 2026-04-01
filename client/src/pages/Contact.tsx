@@ -23,7 +23,7 @@ const contactMethods = [
   {
     icon: Phone,
     title: "Phone Support",
-    description: "Talk to a real human on our team during business hours.",
+    description: "Reach our team during business hours — M–F, 9am–5pm PST.",
     value: "+1 (916) 963-9292",
     href: "tel:+19169639292",
     color: "bg-purple-100",
@@ -31,8 +31,8 @@ const contactMethods = [
   },
   {
     icon: MessageSquare,
-    title: "Live Chat",
-    description: "Chat with our AI support bot 24/7 or a human during business hours.",
+    title: "AI Chat Support",
+    description: "Talk to our highly trained AI assistants 24/7 — instant answers, any time.",
     value: "Start a Chat",
     href: "#",
     color: "bg-orange-100",
@@ -50,9 +50,9 @@ const contactMethods = [
 ];
 
 const supportOptions = [
-  { icon: Headphones, title: "24/7 AI Chat Support", desc: "Instant answers around the clock." },
+  { icon: Headphones, title: "24/7 AI Assistants", desc: "Our highly trained AI assistants are available around the clock." },
   { icon: BookOpen, title: "Knowledge Base", desc: "Hundreds of tutorials and guides." },
-  { icon: Clock, title: "Office Hours", desc: "Live weekly Q&A with our team." },
+  { icon: Clock, title: "Office Hours", desc: "Weekly sessions with our team for questions and strategy." },
   { icon: CheckCircle2, title: "Free Business Audit", desc: "Personalized review of your tech stack." },
 ];
 
@@ -203,7 +203,7 @@ export default function Contact() {
                       <span className="font-600 text-gray-700">Closed</span>
                     </div>
                     <div className="pt-2 border-t border-gray-200 text-xs text-gray-400">
-                      AI chat support available 24/7
+                      AI assistant support available 24/7
                     </div>
                   </div>
                 </div>
