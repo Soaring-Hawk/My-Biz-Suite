@@ -44,9 +44,9 @@ export default function Footer() {
                 <Mail size={15} className="shrink-0" />
                 support@mybizsuite.com
               </a>
-              <a href="tel:+18005551234" className="flex items-center gap-2.5 text-gray-400 hover:text-orange-400 transition-colors text-sm">
+              <a href="tel:+19169639292" className="flex items-center gap-2.5 text-gray-400 hover:text-orange-400 transition-colors text-sm">
                 <Phone size={15} className="shrink-0" />
-                1-800-MY-BIZ-SUITE
+                +1 (916) 963-9292
               </a>
             </div>
             {/* Social Links */}

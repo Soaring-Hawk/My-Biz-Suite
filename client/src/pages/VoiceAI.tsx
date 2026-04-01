@@ -192,7 +192,7 @@ export default function VoiceAI() {
                     </div>
                     <div>
                       <p className="text-white font-bold text-sm">Incoming Call</p>
-                      <p className="text-white/50 text-xs">+1 (555) 234-5678 · Unknown Caller</p>
+                      <p className="text-white/50 text-xs">+1 (916) 963-9292 · My Biz Suite</p>
                     </div>
                     <div className="ml-auto">
                       <span className="text-xs bg-green-500/20 text-green-400 border border-green-500/30 px-2 py-1 rounded-full font-semibold">Answered</span>
@@ -281,11 +281,11 @@ export default function VoiceAI() {
                 </div>
               </div>
               <a
-                href="tel:+19169570997"
+                href="tel:+19169639292"
                 className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-colors duration-200 shadow-md"
               >
                 <Phone size={15} />
-                Call (916) 957-0997
+                Call (916) 963-9292
               </a>
             </div>
             <p className="text-gray-500 text-xs mt-3">
