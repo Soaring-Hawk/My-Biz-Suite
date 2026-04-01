@@ -196,14 +196,10 @@ export default function Contact() {
                   <div className="space-y-1.5 text-sm text-gray-500">
                     <div className="flex justify-between">
                       <span>Monday – Friday</span>
-                      <span className="font-600 text-gray-700">9am – 6pm EST</span>
+                      <span className="font-600 text-gray-700">9am – 5pm PST</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Saturday</span>
-                      <span className="font-600 text-gray-700">10am – 3pm EST</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Sunday</span>
+                      <span>Saturday – Sunday</span>
                       <span className="font-600 text-gray-700">Closed</span>
                     </div>
                     <div className="pt-2 border-t border-gray-200 text-xs text-gray-400">

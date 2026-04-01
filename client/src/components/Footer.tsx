@@ -14,11 +14,10 @@ const footerLinks = {
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
     { label: "Blog", href: "#" },
-    { label: "Careers", href: "#" },
   ],
   Support: [
     { label: "Help Center", href: "#" },
-    { label: "24/7 Support", href: "/contact" },
+    { label: "24/7 Support", href: "tel:+19169639292" },
     { label: "Community", href: "#" },
     { label: "Training", href: "#" },
   ],
@@ -48,6 +47,7 @@ export default function Footer() {
                 <Phone size={15} className="shrink-0" />
                 +1 (916) 963-9292
               </a>
+              <p className="text-gray-500 text-xs pl-6">M–F, 9am–5pm PST</p>
             </div>
             {/* Social Links */}
             <div className="flex items-center gap-3 mt-6">
