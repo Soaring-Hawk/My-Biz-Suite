@@ -1,13 +1,20 @@
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
-import { BookOpen, Lightbulb, TrendingUp, Users, ArrowRight, Rss } from "lucide-react";
+import {
+  BookOpen, Lightbulb, TrendingUp, Users, ArrowRight, Rss,
+  Calendar, Tag, ExternalLink, Search, Loader2
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { trpc } from "@/lib/trpc";
 
 const BOOKING_URL = "https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW";
+const SITE_URL = "https://mybizsuite.com";
 
-function AnimatedSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+function AnimatedSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   return (
@@ -15,7 +22,7 @@ function AnimatedSection({ children, className = "" }: { children: React.ReactNo
       ref={ref}
       initial={{ opacity: 0, y: 28 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, ease: "easeOut" }}
+      transition={{ duration: 0.55, ease: "easeOut", delay }}
       className={className}
     >
       {children}
@@ -23,124 +30,228 @@ function AnimatedSection({ children, className = "" }: { children: React.ReactNo
   );
 }
 
-const topics = [
-  { icon: TrendingUp, label: "Growth Strategy", color: "from-orange-500 to-orange-600" },
-  { icon: Lightbulb, label: "AI & Automation", color: "from-purple-600 to-purple-700" },
-  { icon: Users, label: "Lead Generation", color: "from-orange-500 to-purple-600" },
-  { icon: BookOpen, label: "Business Tips", color: "from-purple-600 to-orange-500" },
+function SEOMeta({ posts }: { posts: Array<{ title: string; urlSlug: string; description: string; publishedAt: string; imageUrl: string }> }) {
+  useEffect(() => {
+    // Page title & meta description
+    document.title = "Blog | My Biz Suite — AI & Automation Insights for Small Business";
+    let desc = document.querySelector('meta[name="description"]');
+    if (!desc) { desc = document.createElement("meta"); desc.setAttribute("name", "description"); document.head.appendChild(desc); }
+    desc.setAttribute("content", "Practical AI, automation, and growth strategies for small business owners. Insights from the My Biz Suite team.");
+
+    // Open Graph
+    const og: Record<string, string> = {
+      "og:title": "Blog | My Biz Suite",
+      "og:description": "Practical AI, automation, and growth strategies for small business owners.",
+      "og:url": `${SITE_URL}/blog`,
+      "og:type": "website",
+    };
+    for (const [prop, content] of Object.entries(og)) {
+      let el = document.querySelector(`meta[property="${prop}"]`);
+      if (!el) { el = document.createElement("meta"); el.setAttribute("property", prop); document.head.appendChild(el); }
+      el.setAttribute("content", content);
+    }
+
+    // JSON-LD ItemList schema for AEO
+    const existing = document.getElementById("blog-jsonld");
+    if (existing) existing.remove();
+    const script = document.createElement("script");
+    script.id = "blog-jsonld";
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "My Biz Suite Blog",
+      url: `${SITE_URL}/blog`,
+      itemListElement: posts.slice(0, 10).map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `${SITE_URL}/blog/${p.urlSlug}`,
+        name: p.title,
+      })),
+    });
+    document.head.appendChild(script);
+
+    return () => {
+      document.getElementById("blog-jsonld")?.remove();
+    };
+  }, [posts]);
+  return null;
+}
+
+function PostCard({ post, index }: { post: {
+  _id: string; title: string; description: string; urlSlug: string;
+  imageUrl: string; imageAltText: string; publishedAt: string;
+  categories: Array<{ _id: string; label: string; urlSlug: string }>;
+  blogName: string;
+}; index: number }) {
+  const postUrl = `${SITE_URL}/blog/${post.urlSlug}`;
+  const date = new Date(post.publishedAt).toLocaleDateString("en-US", {
+    year: "numeric", month: "long", day: "numeric",
+  });
+
+  return (
+    <AnimatedSection delay={index * 0.05} className="group">
+      <a
+        href={postUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block h-full rounded-2xl overflow-hidden border border-gray-100 bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+        aria-label={`Read: ${post.title}`}
+      >
+        {/* Cover image */}
+        <div className="relative overflow-hidden aspect-[16/9] bg-gray-100">
+          {post.imageUrl ? (
+            <img
+              src={post.imageUrl}
+              alt={post.imageAltText || post.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-purple-100 to-orange-100">
+              <BookOpen size={40} className="text-purple-300" />
+            </div>
+          )}
+          {/* Category badge overlay */}
+          {post.categories[0] && (
+            <div className="absolute top-3 left-3">
+              <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-white/90 text-purple-700 shadow-sm">
+                {post.categories[0].label}
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Content */}
+        <div className="p-5 flex flex-col gap-3">
+          <div className="flex items-center gap-2 text-xs text-gray-400">
+            <Calendar size={12} />
+            <time dateTime={post.publishedAt}>{date}</time>
+          </div>
+
+          <h2 className="text-base font-bold text-gray-900 leading-snug line-clamp-2 group-hover:text-purple-700 transition-colors">
+            {post.title}
+          </h2>
+
+          <p className="text-sm text-gray-500 leading-relaxed line-clamp-3">
+            {post.description}
+          </p>
+
+          <div className="flex items-center justify-between mt-auto pt-2 border-t border-gray-50">
+            <div className="flex flex-wrap gap-1">
+              {post.categories.slice(0, 2).map((c) => (
+                <Badge key={c._id} variant="secondary" className="text-xs px-2 py-0.5 bg-purple-50 text-purple-600 border-0">
+                  {c.label}
+                </Badge>
+              ))}
+            </div>
+            <span className="flex items-center gap-1 text-xs font-semibold text-orange-500 group-hover:text-orange-600">
+              Read <ExternalLink size={11} />
+            </span>
+          </div>
+        </div>
+      </a>
+    </AnimatedSection>
+  );
+}
+
+const CATEGORY_FILTERS = [
+  { label: "All", value: "" },
+  { label: "AI Marketing", value: "ai-marketing" },
+  { label: "Automation", value: "automation" },
+  { label: "Marketing", value: "marketing" },
+  { label: "Advertising", value: "advertising" },
 ];
 
 export default function Blog() {
+  const [search, setSearch] = useState("");
+  const [activeCategory, setActiveCategory] = useState("");
+
+  const { data: posts = [], isLoading, error } = trpc.blog.list.useQuery(
+    activeCategory ? { category: activeCategory } : undefined
+  );
+
+  const filtered = posts.filter((p) =>
+    search.trim() === "" ||
+    p.title.toLowerCase().includes(search.toLowerCase()) ||
+    p.description.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const featured = filtered[0];
+  const rest = filtered.slice(1);
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
+      {posts.length > 0 && <SEOMeta posts={posts} />}
 
       {/* ── Hero ── */}
       <section
-        className="relative pt-32 pb-20 px-4 overflow-hidden"
+        className="relative pt-32 pb-24 px-4 overflow-hidden"
         style={{
           background:
             "linear-gradient(160deg, oklch(0.18 0.08 300) 0%, oklch(0.12 0.06 280) 50%, oklch(0.22 0.10 25) 100%)",
         }}
       >
-        {/* Background glows */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div
-            className="absolute top-1/3 right-1/4 w-96 h-96 rounded-full opacity-20 blur-3xl"
-            style={{ background: "radial-gradient(circle, oklch(0.65 0.22 42) 0%, transparent 70%)" }}
-          />
-          <div
-            className="absolute bottom-1/4 left-1/4 w-80 h-80 rounded-full opacity-15 blur-3xl"
-            style={{ background: "radial-gradient(circle, oklch(0.50 0.22 300) 0%, transparent 70%)" }}
-          />
+          <div className="absolute top-1/3 right-1/4 w-96 h-96 rounded-full opacity-20 blur-3xl"
+            style={{ background: "radial-gradient(circle, oklch(0.65 0.22 42) 0%, transparent 70%)" }} />
+          <div className="absolute bottom-1/4 left-1/4 w-80 h-80 rounded-full opacity-15 blur-3xl"
+            style={{ background: "radial-gradient(circle, oklch(0.50 0.22 300) 0%, transparent 70%)" }} />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-orange-400/40 bg-orange-500/10 text-orange-300 text-sm font-semibold mb-6">
               <Rss size={14} />
               The My Biz Suite Blog
             </div>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-5 leading-tight"
-          >
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-5 leading-tight">
             Grow Smarter.{" "}
-            <span
-              className="text-transparent bg-clip-text"
-              style={{ backgroundImage: "linear-gradient(90deg, #F97316, #FB923C)" }}
-            >
+            <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #F97316, #FB923C)" }}>
               Scale Faster.
             </span>
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl text-white/70 mb-6 leading-relaxed max-w-2xl mx-auto"
-          >
-            Practical strategies, AI insights, and actionable advice to help business owners like you capture more leads, automate your operations, and build a business that runs — even when you're not there.
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-xl text-white/70 mb-8 leading-relaxed max-w-2xl mx-auto">
+            Practical AI, automation, and growth strategies for small business owners — straight from the My Biz Suite team.
           </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.28 }}
-            className="text-white/50 mb-10 max-w-xl mx-auto"
-          >
-            No fluff. No jargon. Just real-world knowledge from the team behind My Biz Suite — built to help local businesses grow with the power of automation and AI.
-          </motion.p>
-
-          {/* Topic pills */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-            className="flex flex-wrap justify-center gap-3 mb-10"
-          >
-            {topics.map((t) => (
-              <div
-                key={t.label}
-                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white/80 text-sm font-semibold"
-              >
-                <div
-                  className={`w-5 h-5 rounded-full bg-gradient-to-br ${t.color} flex items-center justify-center`}
-                >
-                  <t.icon size={11} className="text-white" />
-                </div>
-                {t.label}
-              </div>
-            ))}
+          {/* Search */}
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
+            className="relative max-w-md mx-auto mb-8">
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
+            <Input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search articles…"
+              className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:bg-white/15 focus:border-orange-400/60"
+            />
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.42 }}
-          >
-            <Button
-              size="lg"
-              className="text-white font-bold px-8 py-4 rounded-xl text-base shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
-              style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
-              asChild
-            >
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                Book a Free Strategy Call <ArrowRight size={18} className="ml-2" />
-              </a>
-            </Button>
+          {/* Category filter pills */}
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.38 }}
+            className="flex flex-wrap justify-center gap-2">
+            {CATEGORY_FILTERS.map((f) => (
+              <button
+                key={f.value}
+                onClick={() => setActiveCategory(f.value)}
+                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-200 ${
+                  activeCategory === f.value
+                    ? "bg-orange-500 text-white shadow-md"
+                    : "bg-white/10 text-white/70 border border-white/20 hover:bg-white/20"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
           </motion.div>
         </div>
 
-        {/* Wave divider */}
         <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none">
           <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
             <path d="M0 56L1440 56L1440 28C1200 56 960 0 720 14C480 28 240 56 0 28L0 56Z" fill="white" />
@@ -148,75 +259,114 @@ export default function Blog() {
         </div>
       </section>
 
-      {/* ── GHL Blog Embed Section ── */}
+      {/* ── Posts ── */}
       <section className="py-16 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
 
-          {/*
-            ════════════════════════════════════════════════════════════
-            GHL BLOG EMBED ZONE
-            ════════════════════════════════════════════════════════════
-
-            HOW TO EMBED YOUR GHL BLOG BLOCK:
-
-            Option A — GHL Embed Code (iframe):
-              Replace the placeholder div below with the iframe or
-              script tag provided by GoHighLevel for your blog widget.
-
-              Example:
-              <iframe
-                src="https://YOUR-GHL-SUBDOMAIN.com/blog-embed"
-                width="100%"
-                height="1200"
-                frameBorder="0"
-                scrolling="auto"
-                title="My Biz Suite Blog"
-              />
-
-            Option B — GHL Script Embed:
-              If GHL gives you a <script> tag, add it to the
-              client/index.html <head> section, then place a
-              <div id="ghl-blog-widget"></div> here instead.
-
-            Option C — GHL Funnel Page Redirect:
-              If you prefer to redirect visitors to your GHL blog
-              page, replace this section with a redirect button or
-              update the navbar Blog link to point to your GHL URL.
-
-            ════════════════════════════════════════════════════════════
-          */}
-
-          <AnimatedSection>
-            {/* ↓↓↓ REPLACE THIS ENTIRE DIV WITH YOUR GHL EMBED CODE ↓↓↓ */}
-            <div
-              className="w-full rounded-2xl border-2 border-dashed border-orange-300 bg-orange-50 flex flex-col items-center justify-center text-center p-16 min-h-[480px]"
-              style={{ minHeight: "480px" }}
-            >
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-lg mb-5">
-                <BookOpen size={28} className="text-white" />
-              </div>
-              <h3 className="text-2xl font-extrabold text-gray-900 mb-3">
-                GHL Blog Embed Goes Here
-              </h3>
-              <p className="text-gray-500 max-w-md mb-2 leading-relaxed">
-                Replace this placeholder with your GoHighLevel blog embed code (iframe, script tag, or widget snippet).
-              </p>
-              <p className="text-gray-400 text-sm max-w-sm leading-relaxed">
-                Open <code className="bg-gray-200 px-1.5 py-0.5 rounded text-xs font-mono text-gray-700">client/src/pages/Blog.tsx</code> and find the <strong>GHL BLOG EMBED ZONE</strong> comment block to add your embed.
-              </p>
+          {isLoading && (
+            <div className="flex flex-col items-center justify-center py-24 gap-4">
+              <Loader2 size={36} className="animate-spin text-purple-500" />
+              <p className="text-gray-400 text-sm">Loading articles…</p>
             </div>
-            {/* ↑↑↑ END OF GHL EMBED PLACEHOLDER ↑↑↑ */}
-          </AnimatedSection>
+          )}
+
+          {error && (
+            <div className="text-center py-20">
+              <p className="text-red-400 font-semibold">Could not load articles. Please try again shortly.</p>
+            </div>
+          )}
+
+          {!isLoading && !error && filtered.length === 0 && (
+            <div className="text-center py-20">
+              <BookOpen size={40} className="mx-auto text-gray-300 mb-4" />
+              <p className="text-gray-400 text-lg font-semibold">No articles found</p>
+              <p className="text-gray-400 text-sm mt-1">Try a different search term or category.</p>
+            </div>
+          )}
+
+          {!isLoading && featured && (
+            <>
+              {/* Featured post — large card */}
+              <AnimatedSection className="mb-10">
+                <a
+                  href={`${SITE_URL}/blog/${featured.urlSlug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block rounded-3xl overflow-hidden border border-gray-100 bg-white shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+                >
+                  <div className="grid md:grid-cols-2 gap-0">
+                    <div className="relative overflow-hidden aspect-[4/3] md:aspect-auto bg-gray-100">
+                      {featured.imageUrl ? (
+                        <img
+                          src={featured.imageUrl}
+                          alt={featured.imageAltText || featured.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-purple-100 to-orange-100 min-h-[280px]">
+                          <BookOpen size={56} className="text-purple-300" />
+                        </div>
+                      )}
+                      <div className="absolute top-4 left-4">
+                        <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-orange-500 text-white shadow">
+                          Latest Post
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-8 md:p-10 flex flex-col justify-center">
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {featured.categories.map((c) => (
+                          <Badge key={c._id} className="bg-purple-100 text-purple-700 border-0 text-xs">
+                            <Tag size={10} className="mr-1" />{c.label}
+                          </Badge>
+                        ))}
+                      </div>
+                      <h2 className="text-2xl md:text-3xl font-black text-gray-900 leading-tight mb-4 group-hover:text-purple-700 transition-colors">
+                        {featured.title}
+                      </h2>
+                      <p className="text-gray-500 leading-relaxed mb-6 line-clamp-4">
+                        {featured.description}
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <time className="text-xs text-gray-400 flex items-center gap-1.5">
+                          <Calendar size={12} />
+                          {new Date(featured.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                        </time>
+                        <span className="flex items-center gap-1.5 text-sm font-bold text-orange-500 group-hover:text-orange-600">
+                          Read Article <ExternalLink size={14} />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </AnimatedSection>
+
+              {/* Rest of posts grid */}
+              {rest.length > 0 && (
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {rest.map((post, i) => (
+                    <PostCard key={post._id} post={post} index={i} />
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+
+          {/* Post count */}
+          {!isLoading && filtered.length > 0 && (
+            <p className="text-center text-sm text-gray-400 mt-10">
+              Showing {filtered.length} article{filtered.length !== 1 ? "s" : ""}
+              {activeCategory ? ` in "${CATEGORY_FILTERS.find(f => f.value === activeCategory)?.label}"` : ""}
+              {search ? ` matching "${search}"` : ""}
+            </p>
+          )}
         </div>
       </section>
 
-      {/* ── Bottom CTA strip ── */}
+      {/* ── Bottom CTA ── */}
       <section
         className="py-16 px-4"
-        style={{
-          background:
-            "linear-gradient(135deg, oklch(0.18 0.08 300) 0%, oklch(0.22 0.10 25) 100%)",
-        }}
+        style={{ background: "linear-gradient(135deg, oklch(0.18 0.08 300) 0%, oklch(0.22 0.10 25) 100%)" }}
       >
         <div className="max-w-3xl mx-auto text-center">
           <AnimatedSection>
@@ -224,7 +374,7 @@ export default function Blog() {
               Ready to Put These Strategies to Work?
             </h2>
             <p className="text-white/60 mb-8 text-lg leading-relaxed max-w-xl mx-auto">
-              Reading is just the first step. Let's build a custom growth plan for your business — book a free strategy call with our team today.
+              Reading is just the first step. Let's build a custom growth plan for your business — book a free strategy call today.
             </p>
             <Button
               size="lg"

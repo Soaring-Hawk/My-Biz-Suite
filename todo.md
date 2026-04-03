@@ -184,3 +184,13 @@
 
 ## Pricing Page Feature Update
 - [x] Change "AI Voice & Conversation Assistants" on Starter plan to included with green checkmark, text "A complete AI staff"
+
+## Blog System (/blog)
+- [x] Store GHL Private Integration Token (GHL_PIT) as secret
+- [x] Build GHL blog API helper (ghlBlog.ts) — fetches all posts with pagination
+- [x] Add blog tRPC procedures (blog.list, blog.bySlug)
+- [x] Build /blog listing page with live GHL data, search, category filters
+- [x] Featured post hero card + post grid layout
+- [x] SEO meta tags + JSON-LD ItemList schema on /blog
+- [x] Restore Blog link in navbar
+- [x] Vitest tests for GHL API connectivity and data shape (5/5 passing)

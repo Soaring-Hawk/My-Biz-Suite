@@ -51,7 +51,7 @@ const navLinks = [
   { label: "Growth Stack", href: "/growth-stack" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
-  // { label: "Blog", href: "/blog" }, // temporarily hidden
+  { label: "Blog", href: "/blog" },
   { label: "Store", href: "/store" },
   { label: "Contact", href: "/contact" },
 ];
