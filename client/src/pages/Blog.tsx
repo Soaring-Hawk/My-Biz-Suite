@@ -13,6 +13,7 @@ import { trpc } from "@/lib/trpc";
 
 const BOOKING_URL = "https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW";
 const SITE_URL = "https://mybizsuite.com";
+const BLOG_BASE_URL = "https://blog.mybizsuite.com/post";
 
 function AnimatedSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef(null);
@@ -65,7 +66,7 @@ function SEOMeta({ posts }: { posts: Array<{ title: string; urlSlug: string; des
       itemListElement: posts.slice(0, 10).map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        url: `${SITE_URL}/blog/${p.urlSlug}`,
+        url: `${BLOG_BASE_URL}/${p.urlSlug}`,
         name: p.title,
       })),
     });
@@ -84,7 +85,7 @@ function PostCard({ post, index }: { post: {
   categories: Array<{ _id: string; label: string; urlSlug: string }>;
   blogName: string;
 }; index: number }) {
-  const postUrl = `${SITE_URL}/blog/${post.urlSlug}`;
+  const postUrl = `${BLOG_BASE_URL}/${post.urlSlug}`;
   const date = new Date(post.publishedAt).toLocaleDateString("en-US", {
     year: "numeric", month: "long", day: "numeric",
   });
@@ -289,7 +290,7 @@ export default function Blog() {
               {/* Featured post — large card */}
               <AnimatedSection className="mb-10">
                 <a
-                  href={`${SITE_URL}/blog/${featured.urlSlug}`}
+                  href={`${BLOG_BASE_URL}/${featured.urlSlug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block rounded-3xl overflow-hidden border border-gray-100 bg-white shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
