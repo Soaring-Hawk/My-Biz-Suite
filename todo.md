@@ -203,3 +203,8 @@
 - [x] Fix Blog link in Footer from # to /blog
 - [x] Add hourly sync via setInterval in server startup
 - [x] Update vitest tests for DB-backed blog procedures (7/7 passing)
+
+## About Us Page
+- [x] Upload Patrick K Smith photo to CDN
+- [x] Rebuild About page with Patrick's full profile, bio, philosophy, values, and CTA
+- [x] Verify /about route, Navbar "About" link, and Footer "About Us" link all correct
