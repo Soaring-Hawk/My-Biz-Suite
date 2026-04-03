@@ -194,3 +194,12 @@
 - [x] SEO meta tags + JSON-LD ItemList schema on /blog
 - [x] Restore Blog link in navbar
 - [x] Vitest tests for GHL API connectivity and data shape (5/5 passing)
+
+## Blog Cache System
+- [x] Add blog_posts table to drizzle/schema.ts and run migration
+- [x] Build GHL sync script to fetch all posts and upsert into DB
+- [x] Run initial seed to populate blog_posts table (30 posts)
+- [x] Update tRPC blog.list and blog.bySlug to read from DB
+- [x] Fix Blog link in Footer from # to /blog
+- [x] Add hourly sync via setInterval in server startup
+- [x] Update vitest tests for DB-backed blog procedures (7/7 passing)

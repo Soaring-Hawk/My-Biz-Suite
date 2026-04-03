@@ -7,6 +7,7 @@ import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import { syncGhlBlogPosts } from "../syncGhlBlog";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -59,6 +60,17 @@ async function startServer() {
 
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
+    // Initial blog sync on startup, then every hour
+    syncGhlBlogPosts().then(r => {
+      if (r.error) console.warn("[Blog Sync] Startup sync warning:", r.error);
+      else console.log(`[Blog Sync] Startup sync complete: ${r.synced} posts`);
+    });
+    setInterval(() => {
+      syncGhlBlogPosts().then(r => {
+        if (r.error) console.warn("[Blog Sync] Hourly sync warning:", r.error);
+        else console.log(`[Blog Sync] Hourly sync: ${r.synced} posts`);
+      });
+    }, 60 * 60 * 1000); // every 1 hour
   });
 }
 

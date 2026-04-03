@@ -31,7 +31,7 @@ function AnimatedSection({ children, className = "", delay = 0 }: { children: Re
   );
 }
 
-function SEOMeta({ posts }: { posts: Array<{ title: string; urlSlug: string; description: string; publishedAt: string; imageUrl: string }> }) {
+function SEOMeta({ posts }: { posts: Array<{ title: string; urlSlug: string; description: string; publishedAt: Date | string; imageUrl: string | null }> }) {
   useEffect(() => {
     // Page title & meta description
     document.title = "Blog | My Biz Suite — AI & Automation Insights for Small Business";
@@ -79,12 +79,14 @@ function SEOMeta({ posts }: { posts: Array<{ title: string; urlSlug: string; des
   return null;
 }
 
-function PostCard({ post, index }: { post: {
-  _id: string; title: string; description: string; urlSlug: string;
-  imageUrl: string; imageAltText: string; publishedAt: string;
+type BlogPostItem = {
+  id: string; title: string; description: string; urlSlug: string;
+  imageUrl: string | null; imageAltText: string | null; publishedAt: Date | string;
   categories: Array<{ _id: string; label: string; urlSlug: string }>;
   blogName: string;
-}; index: number }) {
+};
+
+function PostCard({ post, index }: { post: BlogPostItem; index: number }) {
   const postUrl = `${BLOG_BASE_URL}/${post.urlSlug}`;
   const date = new Date(post.publishedAt).toLocaleDateString("en-US", {
     year: "numeric", month: "long", day: "numeric",
@@ -127,7 +129,7 @@ function PostCard({ post, index }: { post: {
         <div className="p-5 flex flex-col gap-3">
           <div className="flex items-center gap-2 text-xs text-gray-400">
             <Calendar size={12} />
-            <time dateTime={post.publishedAt}>{date}</time>
+            <time dateTime={new Date(post.publishedAt).toISOString()}>{date}</time>
           </div>
 
           <h2 className="text-base font-bold text-gray-900 leading-snug line-clamp-2 group-hover:text-purple-700 transition-colors">
@@ -323,7 +325,7 @@ export default function Blog() {
                     </div>
                     <div className="p-8 md:p-10 flex flex-col justify-center">
                       <div className="flex flex-wrap gap-2 mb-4">
-                        {featured.categories.map((c) => (
+                        {featured.categories.map((c: { _id: string; label: string; urlSlug: string }) => (
                           <Badge key={c._id} className="bg-purple-100 text-purple-700 border-0 text-xs">
                             <Tag size={10} className="mr-1" />{c.label}
                           </Badge>
@@ -353,7 +355,7 @@ export default function Blog() {
               {visibleRest.length > 0 && (
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {visibleRest.map((post, i) => (
-                    <PostCard key={post._id} post={post} index={i} />
+                    <PostCard key={post.id} post={post} index={i} />
                   ))}
                 </div>
               )}

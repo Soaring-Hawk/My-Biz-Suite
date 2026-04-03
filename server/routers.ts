@@ -3,7 +3,9 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
-import { fetchAllPosts, fetchPostBySlug } from "./ghlBlog";
+import { getDb } from "./db";
+import { blogPosts } from "../drizzle/schema";
+import { desc, eq, like, or } from "drizzle-orm";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -20,24 +22,46 @@ export const appRouter = router({
   }),
 
   blog: router({
-    /** List all published posts, optionally filtered by category slug */
+    /** List all published posts from DB cache, optionally filtered by category slug */
     list: publicProcedure
       .input(z.object({ category: z.string().optional() }).optional())
       .query(async ({ input }) => {
-        const posts = await fetchAllPosts();
+        const db = await getDb();
+        if (!db) return [];
+        const rows = await db
+          .select()
+          .from(blogPosts)
+          .where(eq(blogPosts.status, "PUBLISHED"))
+          .orderBy(desc(blogPosts.publishedAt));
+        const parsed = rows.map((r) => ({
+          ...r,
+          categories: (() => { try { return JSON.parse(r.categories); } catch { return []; } })(),
+        }));
         if (input?.category) {
-          return posts.filter((p) =>
-            p.categories.some((c) => c.urlSlug === input.category)
+          return parsed.filter((p) =>
+            p.categories.some((c: { urlSlug: string }) => c.urlSlug === input.category)
           );
         }
-        return posts;
+        return parsed;
       }),
 
-    /** Get a single post by URL slug */
+    /** Get a single post by URL slug from DB cache */
     bySlug: publicProcedure
       .input(z.object({ slug: z.string() }))
       .query(async ({ input }) => {
-        return fetchPostBySlug(input.slug);
+        const db = await getDb();
+        if (!db) return null;
+        const rows = await db
+          .select()
+          .from(blogPosts)
+          .where(eq(blogPosts.urlSlug, input.slug))
+          .limit(1);
+        if (!rows.length) return null;
+        const r = rows[0];
+        return {
+          ...r,
+          categories: (() => { try { return JSON.parse(r.categories); } catch { return []; } })(),
+        };
       }),
   }),
 });

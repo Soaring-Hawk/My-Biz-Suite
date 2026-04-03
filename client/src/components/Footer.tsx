@@ -13,7 +13,7 @@ const footerLinks = {
   Company: [
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
-    { label: "Blog", href: "#" },
+    { label: "Blog", href: "/blog" },
   ],
   Support: [
     { label: "Help Center", href: "#" },

@@ -26,3 +26,26 @@ export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
 // TODO: Add your tables here
+
+/**
+ * Cached blog posts fetched from GoHighLevel.
+ * Synced hourly via the GHL Private Integration API.
+ */
+export const blogPosts = mysqlTable("blog_posts", {
+  id: varchar("id", { length: 64 }).primaryKey(), // GHL _id
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  urlSlug: varchar("urlSlug", { length: 255 }).notNull(),
+  imageUrl: text("imageUrl"),
+  imageAltText: text("imageAltText"),
+  categories: text("categories").notNull().default("[]"), // JSON array
+  blogId: varchar("blogId", { length: 64 }).notNull(),
+  blogName: varchar("blogName", { length: 255 }).notNull(),
+  status: varchar("status", { length: 32 }).notNull().default("PUBLISHED"),
+  publishedAt: timestamp("publishedAt").notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  syncedAt: timestamp("syncedAt").defaultNow().notNull(),
+});
+
+export type BlogPost = typeof blogPosts.$inferSelect;
+export type InsertBlogPost = typeof blogPosts.$inferInsert;

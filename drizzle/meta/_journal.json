@@ -8,6 +8,13 @@
       "when": 1772156649285,
       "tag": "0000_curly_kitty_pryde",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1775241719923,
+      "tag": "0001_many_johnny_storm",
+      "breakpoints": true
     }
   ]
 }
