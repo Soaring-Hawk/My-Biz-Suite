@@ -167,6 +167,10 @@ const CATEGORY_FILTERS = [
 export default function Blog() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("");
+  const [visibleCount, setVisibleCount] = useState(9);
+
+  // Reset pagination when filters change
+  useEffect(() => { setVisibleCount(9); }, [search, activeCategory]);
 
   const { data: posts = [], isLoading, error } = trpc.blog.list.useQuery(
     activeCategory ? { category: activeCategory } : undefined
@@ -178,8 +182,11 @@ export default function Blog() {
     p.description.toLowerCase().includes(search.toLowerCase())
   );
 
+  // Reset visible count when search or category changes
   const featured = filtered[0];
   const rest = filtered.slice(1);
+  const visibleRest = rest.slice(0, visibleCount);
+  const hasMore = visibleCount < rest.length;
 
   return (
     <div className="min-h-screen bg-white">
@@ -343,22 +350,37 @@ export default function Blog() {
               </AnimatedSection>
 
               {/* Rest of posts grid */}
-              {rest.length > 0 && (
+              {visibleRest.length > 0 && (
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {rest.map((post, i) => (
+                  {visibleRest.map((post, i) => (
                     <PostCard key={post._id} post={post} index={i} />
                   ))}
+                </div>
+              )}
+
+              {/* Load More */}
+              {hasMore && (
+                <div className="flex flex-col items-center gap-2 mt-10">
+                  <Button
+                    onClick={() => setVisibleCount((c) => c + 9)}
+                    variant="outline"
+                    size="lg"
+                    className="px-10 py-3 rounded-xl font-bold border-2 border-purple-200 text-purple-700 hover:bg-purple-50 hover:border-purple-400 transition-all duration-200"
+                  >
+                    Load More Articles
+                  </Button>
+                  <p className="text-xs text-gray-400">
+                    Showing {visibleRest.length + 1} of {filtered.length} articles
+                  </p>
                 </div>
               )}
             </>
           )}
 
-          {/* Post count */}
-          {!isLoading && filtered.length > 0 && (
-            <p className="text-center text-sm text-gray-400 mt-10">
-              Showing {filtered.length} article{filtered.length !== 1 ? "s" : ""}
-              {activeCategory ? ` in "${CATEGORY_FILTERS.find(f => f.value === activeCategory)?.label}"` : ""}
-              {search ? ` matching "${search}"` : ""}
+          {/* All loaded indicator */}
+          {!isLoading && !hasMore && filtered.length > 0 && (
+            <p className="text-center text-xs text-gray-400 mt-10">
+              All {filtered.length} article{filtered.length !== 1 ? "s" : ""} shown
             </p>
           )}
         </div>
