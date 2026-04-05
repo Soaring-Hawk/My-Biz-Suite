@@ -208,3 +208,9 @@
 - [x] Upload Patrick K Smith photo to CDN
 - [x] Rebuild About page with Patrick's full profile, bio, philosophy, values, and CTA
 - [x] Verify /about route, Navbar "About" link, and Footer "About Us" link all correct
+
+## Logo Update
+- [x] Compose new logo: MBS icon + "MY BIZ SUITE" + tagline "The All-In-One Platform for Automated Revenue"
+- [x] Upload to CDN
+- [x] Replace all 4 logo URL references site-wide (Navbar, Footer, About, Home)
+- [x] Remove brightness-0 invert filter from Footer and About page logo instances

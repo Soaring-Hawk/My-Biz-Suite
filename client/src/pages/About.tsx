@@ -8,7 +8,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const PATRICK_PHOTO = "https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/patrick-smith_a0e8b9bd.jpg";
-const LOGO_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663082761896/MdwAgqKbQdEbcBVJ.png";
+const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/mbs-logo-tagline_5df2aafd.png";
 
 const values = [
   {
@@ -257,7 +257,7 @@ export default function About() {
                 </div>
               </div>
               <div className="p-10 lg:p-14 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/10">
-                <img src={LOGO_URL} alt="My Biz Suite" className="h-12 w-auto object-contain brightness-0 invert mb-8 opacity-80" />
+                <img src={LOGO_URL} alt="My Biz Suite" className="h-12 w-auto object-contain mb-8 opacity-90" />
                 <blockquote className="text-white/90 text-xl font-500 leading-relaxed italic mb-6">
                   "A business should serve its owner, not the other way around."
                 </blockquote>
