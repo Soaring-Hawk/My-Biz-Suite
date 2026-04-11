@@ -151,7 +151,7 @@ export default function VoiceAI() {
                   className="text-white font-bold px-10 py-4 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
                   style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
                 >
-                  <a href="tel:+19169570997" className="flex flex-col items-center gap-0.5">
+                  <a href="tel:+19169570997" className="flex flex-col items-center gap-2">
                     <span className="flex items-center gap-2 text-base">
                       Try a Demo of an AI Assistant <ArrowRight size={18} />
                     </span>
