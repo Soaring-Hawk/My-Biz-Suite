@@ -245,3 +245,7 @@
 
 ## Voice AI Page — Pricing CTA Reframe
 - [x] Reframe two-path section from "build vs. built" to "optimize yourself vs. Growth Stack optimizes it"
+
+## Growth Stack — What's Included Section
+- [x] Update Voice AI feature line to say we build/optimize first AI assistant using website and business data
+- [x] Add Growth Stack Only badge to that feature line

@@ -528,18 +528,18 @@ export default function VoiceAI() {
           </AnimatedSection>
 
           <div className="grid sm:grid-cols-2 gap-3">
-            {[
-              "Build Unlimited AI Assistants — Sales, Service, Booking, HR, FAQs, and more",
-              "We build your first AI assistant using your website and business data",
-              "Lead Management CRM to track every prospect and client",
-              "Human Transfer Setup — seamlessly hand off calls to your team",
-              "Call Transcription emailed to you after every call",
-              "Custom Data Fields to capture the information that matters most",
-              "Automations & Workflow Builder for intelligent follow-up sequences",
-              "SMS and Email Templates for effortless lead nurturing",
-              "Calendar Integration — book appointments directly from calls",
-              "24/7 Support — talk to our highly trained AI assistants any time",
-            ].map((item, i) => (
+            {([
+              { text: "Build Unlimited AI Assistants — Sales, Service, Booking, HR, FAQs, and more" },
+              { text: "We build your first AI assistant using your website and business data", badge: "Growth Stack Only" },
+              { text: "Lead Management CRM to track every prospect and client" },
+              { text: "Human Transfer Setup — seamlessly hand off calls to your team" },
+              { text: "Call Transcription emailed to you after every call" },
+              { text: "Custom Data Fields to capture the information that matters most" },
+              { text: "Automations & Workflow Builder for intelligent follow-up sequences" },
+              { text: "SMS and Email Templates for effortless lead nurturing" },
+              { text: "Calendar Integration — book appointments directly from calls" },
+              { text: "24/7 Support — talk to our highly trained AI assistants any time" },
+            ] as { text: string; badge?: string }[]).map((item, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, x: -16 }}
@@ -549,7 +549,14 @@ export default function VoiceAI() {
                 className="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors duration-200"
               >
                 <CheckCircle2 size={16} className="text-orange-400 shrink-0 mt-0.5" />
-                <span className="text-white/80 text-sm leading-relaxed">{item}</span>
+                <span className="text-white/80 text-sm leading-relaxed flex-1">
+                  {item.text}
+                  {item.badge && (
+                    <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">
+                      {item.badge}
+                    </span>
+                  )}
+                </span>
               </motion.div>
             ))}
           </div>
