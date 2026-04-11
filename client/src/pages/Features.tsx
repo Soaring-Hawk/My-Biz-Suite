@@ -297,8 +297,11 @@ export default function Features() {
             <h2 className="text-3xl sm:text-4xl font-900 text-gray-900 mb-4">
               Ready to Unlock All 70+ Features?
             </h2>
-            <p className="text-gray-500 text-lg mb-8">
+            <p className="text-gray-500 text-lg mb-3">
               Start with the Starter Plan at $97/mo or explore our Growth and Enterprise options.
+            </p>
+            <p className="text-sm text-purple-700 font-600 mb-8">
+              Every plan includes the <a href="/support" className="underline underline-offset-2 hover:text-purple-900">Member Support Stack</a> — so you're never left to figure it out alone.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button

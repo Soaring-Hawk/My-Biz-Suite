@@ -1,10 +1,10 @@
 import { useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import {
-  CheckCircle2, ChevronDown, ChevronUp, ArrowRight, Zap, Star,
+  CheckCircle2, ChevronDown, ChevronUp, ChevronRight, ArrowRight, Zap, Star,
   Bot, TrendingUp, Search, MessageSquare, Phone, BarChart3,
   Shield, Users, Rocket, Target, Award, Brain, Sparkles,
-  Calendar, Mail, Globe, RefreshCw
+  Calendar, Mail, Globe, RefreshCw, BookOpen
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -526,6 +526,44 @@ export default function GrowthStack() {
         </div>
       </section>
 
+      {/* ── Member Support Stack ── */}
+      <section className="py-16 lg:py-20 bg-gray-50 border-t border-gray-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="inline-block bg-purple-100 text-purple-700 text-sm font-700 px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+              Member Support Stack
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-900 text-gray-900 mb-3">
+              The Platform Is Powerful. The Support Makes It Unstoppable.
+            </h2>
+            <p className="text-gray-500 max-w-2xl mx-auto leading-relaxed">
+              Growth Stack members don't just get a platform — they get a full <strong className="text-gray-800">Member Support Stack</strong> built to ensure your success at every stage. From day-one guided setup to Patrick's direct line, you're covered.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            {[
+              { icon: BookOpen, label: "Launch Pad", desc: "Structured onboarding across 4 tracks: setup, marketing, sales, and monetization." },
+              { icon: Bot, label: "Ask AI (Coming Soon)", desc: "24/7 AI assistant inside your dashboard for platform help and general business questions." },
+              { icon: Users, label: "VIP Community", desc: "Weekly live training, Ask Me Anything events, and a network of growth-focused business owners." },
+              { icon: Phone, label: "Patrick's Direct Line", desc: "Growth Stack members receive Patrick's personal contact number during onboarding." },
+            ].map(({ icon: Icon, label, desc }) => (
+              <div key={label} className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm hover:border-purple-200 hover:shadow-md transition-all duration-200">
+                <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center mb-3">
+                  <Icon size={20} className="text-purple-600" />
+                </div>
+                <p className="text-sm font-700 text-gray-900 mb-1.5">{label}</p>
+                <p className="text-xs text-gray-500 leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center">
+            <a href="/support" className="inline-flex items-center gap-2 text-purple-700 font-600 text-sm hover:text-purple-900 transition-colors">
+              View the full Member Support Stack <ChevronRight size={15} />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── Final CTA ── */}
       <section
         className="py-24 px-4 text-center"
@@ -534,7 +572,7 @@ export default function GrowthStack() {
         <div className="max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-orange-400/40 bg-orange-500/10 text-orange-300 text-sm font-semibold mb-6">
             <Award size={14} />
-            No Contracts · Free Onboarding · 24/7 Support
+            No Contracts · Free Onboarding · Member Support Stack Included
           </div>
           <h2 className="text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
             Ready to Build Your{" "}

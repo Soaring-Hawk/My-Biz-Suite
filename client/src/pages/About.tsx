@@ -334,8 +334,11 @@ export default function About() {
               <span className="text-gradient-orange">"Kitchen Table"</span>{" "}
               Conversation?
             </h2>
-            <p className="text-white/70 text-lg leading-relaxed mb-8 max-w-xl mx-auto">
+            <p className="text-white/70 text-lg leading-relaxed mb-4 max-w-xl mx-auto">
               No sales pitch. No pressure. Just a real conversation about your business, your goals, and whether My Biz Suite is the right fit for you.
+            </p>
+            <p className="text-white/50 text-sm mb-8 max-w-lg mx-auto">
+              Every member is backed by our <a href="/support" className="text-white/80 underline underline-offset-2 hover:text-white">Member Support Stack</a> — guided setup, AI-powered help, live community training with Patrick, and more.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">

@@ -344,13 +344,16 @@ export default function Pricing() {
               Every Plan Includes the Full Platform
             </h2>
             <p className="text-gray-500">No feature gating on the core tools — just more done-for-you services as you scale.</p>
+            <p className="text-sm text-purple-700 font-600 mt-2">
+              Every plan includes the full <a href="/support" className="underline underline-offset-2 hover:text-purple-900">Member Support Stack</a> — guided setup, AI-powered help, live community training, and more.
+            </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { icon: MessageSquare, title: "All Communication Tools", desc: "Text, email, social chat, webchat, and calling." },
               { icon: Star, title: "Reputation Management", desc: "Review requests, responses, and monitoring." },
               { icon: TrendingUp, title: "Sales & Marketing", desc: "Funnels, email builder, pipelines, and payments." },
-              { icon: Shield, title: "Support & Training", desc: "24/7 AI assistant support, knowledge base, and community." },
+              { icon: Shield, title: "Member Support Stack", desc: "Launch Pad, Ask AI, AI Studios, community training, and direct access to Patrick." },
             ].map(({ icon: Icon, title, desc }) => (
               <div key={title} className="bg-white rounded-xl border border-gray-100 p-5 text-center">
                 <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center mx-auto mb-3">

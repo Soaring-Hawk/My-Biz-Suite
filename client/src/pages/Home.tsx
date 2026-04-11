@@ -4,7 +4,7 @@ import { motion, useInView } from "framer-motion";
 import {
   MessageSquare, Star, Zap, BarChart3, ArrowRight, CheckCircle2,
   Phone, Globe, Bot, Mail, TrendingUp, Shield, Smartphone, Users,
-  ChevronRight, Play, Sparkles, Target, Rocket, Award
+  ChevronRight, Play, Sparkles, Target, Rocket, Award, BookOpen
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -696,6 +696,46 @@ export default function Home() {
                 View All 70+ Features <ArrowRight size={16} className="ml-2" />
               </Link>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── MEMBER SUPPORT STACK ───────────────────────────────────────── */}
+      <section className="py-16 lg:py-20 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+            <div className="flex-1 text-center lg:text-left">
+              <span className="inline-block bg-purple-50 text-purple-700 text-sm font-700 px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+                Member Support Stack
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-900 text-gray-900 mb-4">
+                You're Never Left to Figure It Out Alone
+              </h2>
+              <p className="text-gray-500 text-lg leading-relaxed mb-6 max-w-xl">
+                Every My Biz Suite member gets a full <strong className="text-gray-800">Member Support Stack</strong> — a layered system of guided setup, AI-powered help, live community training, and direct access to Patrick — so you always have a clear path forward.
+              </p>
+              <Link href="/support">
+                <Button size="lg" variant="outline" className="border-purple-200 text-purple-700 hover:bg-purple-50 font-700 px-8 rounded-xl">
+                  Explore the Member Support Stack <ArrowRight size={16} className="ml-2" />
+                </Button>
+              </Link>
+            </div>
+            <div className="flex-1 grid grid-cols-2 gap-4 w-full max-w-md">
+              {[
+                { icon: BookOpen, label: "Launch Pad", desc: "Step-by-step guided setup from day one" },
+                { icon: Bot, label: "Ask AI", desc: "24/7 AI assistant inside your dashboard" },
+                { icon: Users, label: "Community", desc: "Weekly live training with Patrick" },
+                { icon: Phone, label: "Direct Access", desc: "Growth Stack members get Patrick's direct line" },
+              ].map(({ icon: Icon, label, desc }) => (
+                <div key={label} className="bg-gray-50 rounded-xl border border-gray-100 p-4 hover:border-purple-200 hover:shadow-sm transition-all duration-200">
+                  <div className="w-9 h-9 rounded-lg bg-purple-100 flex items-center justify-center mb-3">
+                    <Icon size={18} className="text-purple-600" />
+                  </div>
+                  <p className="text-sm font-700 text-gray-900 mb-1">{label}</p>
+                  <p className="text-xs text-gray-500 leading-relaxed">{desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

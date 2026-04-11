@@ -672,8 +672,11 @@ export default function WorkflowAI() {
               Automated Business Engine?
             </span>
           </h2>
-          <p className="text-purple-200 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-purple-200 text-lg mb-4 max-w-2xl mx-auto leading-relaxed">
             Join hundreds of small business owners who have replaced manual follow-ups, broken tech stacks, and missed leads with a single, intelligent automation platform.
+          </p>
+          <p className="text-purple-300/60 text-sm mb-8">
+            Every member is backed by the <a href="/support" className="text-purple-200 underline underline-offset-2 hover:text-white">Member Support Stack</a> — guided setup, AI-powered help, and weekly live training with Patrick.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">

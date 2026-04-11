@@ -711,8 +711,11 @@ export default function FunnelBuilder() {
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-900 text-white mb-6">
                 Stop Staring at a Blank Canvas.
               </h2>
-              <p className="text-white/85 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+              <p className="text-white/85 text-lg max-w-2xl mx-auto mb-4 leading-relaxed">
                 Your first high-converting funnel is 60 seconds away. Ditch the disconnected tools, the expensive freelancers, and the endless revisions. The AI builds it — you grow your business.
+              </p>
+              <p className="text-white/55 text-sm mb-8">
+                Every member is backed by the <a href="/support" className="text-white/80 underline underline-offset-2 hover:text-white">Member Support Stack</a> — guided setup, live training, and AI-powered help from day one.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button

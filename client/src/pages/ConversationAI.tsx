@@ -469,8 +469,11 @@ export default function ConversationAI() {
                 Go Cold
               </span>
             </h2>
-            <p className="text-gray-600 text-lg mb-10 leading-relaxed max-w-xl mx-auto">
+            <p className="text-gray-600 text-lg mb-4 leading-relaxed max-w-xl mx-auto">
               Every unanswered message is a missed opportunity. Conversation AI ensures every lead gets an immediate, intelligent response — across every channel, around the clock.
+            </p>
+            <p className="text-sm text-purple-700 font-600 mb-8">
+              Backed by the <a href="/support" className="underline underline-offset-2 hover:text-purple-900">Member Support Stack</a> — guided setup, AI-powered help, and live training so you're converting faster from day one.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button

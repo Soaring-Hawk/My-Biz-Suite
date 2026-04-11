@@ -580,8 +580,11 @@ export default function VoiceAI() {
                 Voicemail
               </span>
             </h2>
-            <p className="text-gray-600 text-lg mb-10 leading-relaxed max-w-xl mx-auto">
+            <p className="text-gray-600 text-lg mb-4 leading-relaxed max-w-xl mx-auto">
               Every missed call is a missed customer. Voice AI ensures that never happens again — answering every call, capturing every lead, and keeping your business moving forward around the clock.
+            </p>
+            <p className="text-sm text-purple-700 font-600 mb-8">
+              Backed by the <a href="/support" className="underline underline-offset-2 hover:text-purple-900">Member Support Stack</a> — guided setup, AI-powered help, and live training so you're up and running fast.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mt-2">
               <Link href="/pricing" className="group flex items-center gap-2 text-orange-500 font-bold text-base hover:text-orange-600 transition-colors">

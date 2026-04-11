@@ -720,8 +720,11 @@ export default function ReviewsAI() {
                 Most Valuable Asset
               </span>
             </h2>
-            <p className="text-xl text-white/65 mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-white/65 mb-4 max-w-2xl mx-auto leading-relaxed">
               Every unanswered review is a missed opportunity. Every ignored complaint is a potential customer lost. Let Reviews AI protect and grow your reputation — automatically, every single day.
+            </p>
+            <p className="text-white/40 text-sm mb-8">
+              Backed by the <a href="/support" className="text-white/70 underline underline-offset-2 hover:text-white">Member Support Stack</a> — guided setup, AI-powered help, and live training to get your reputation engine running fast.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">

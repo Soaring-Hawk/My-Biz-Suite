@@ -504,8 +504,11 @@ export default function ContentAI() {
               <h2 className="text-3xl sm:text-4xl font-900 text-white mb-4">
                 Stop Writing. Start Growing.
               </h2>
-              <p className="text-orange-100 text-lg mb-8 max-w-2xl mx-auto">
+              <p className="text-orange-100 text-lg mb-3 max-w-2xl mx-auto">
                 Content AI is waiting inside your My Biz Suite platform. Let it handle the writing while you focus on running your business.
+              </p>
+              <p className="text-orange-200/70 text-sm mb-7">
+                Backed by the <a href="/support" className="text-white/90 underline underline-offset-2 hover:text-white">Member Support Stack</a> — guided setup and live training to get you creating content from day one.
               </p>
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="bg-white text-orange-600 hover:bg-orange-50 font-700 px-10 py-4 rounded-full text-base shadow-xl">

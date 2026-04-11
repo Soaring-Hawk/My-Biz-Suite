@@ -269,3 +269,11 @@
 - [x] Include pre-join section (live chat AI assistants)
 - [x] Add /support route to App.tsx
 - [x] Add Support link to Footer
+
+## Member Support Stack Messaging
+- [x] Homepage: add Member Support Stack section/callout (bold selling point)
+- [x] Growth Stack page: add Member Support Stack as a key benefit (bold selling point)
+- [x] Pricing page: add Member Support Stack mention in plan benefits or below pricing table
+- [x] Features page: add Member Support Stack reassurance mention
+- [x] AI Tools pages (VoiceAI, ConversationAI, FunnelBuilder, ContentAI, WorkflowAI, ReviewsAI): add brief reassurance mention
+- [x] About page: add Member Support Stack mention in context of Patrick's commitment
