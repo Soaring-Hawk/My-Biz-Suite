@@ -144,7 +144,7 @@ export default function VoiceAI() {
                 Imagine a customer calls at 6 PM when your team has gone home. Do they leave a voicemail and wait, or do they hang up and call your competitor? With Voice AI, that question disappears. Every call is answered. Every lead is captured. Every caller feels valued.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-10">
+              <div className="flex justify-center mb-10">
                 <Button
                   size="lg"
                   className="text-white font-bold px-10 py-5 rounded-xl text-base shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
