@@ -530,7 +530,7 @@ export default function VoiceAI() {
           <div className="grid sm:grid-cols-2 gap-3">
             {([
               { text: "Build Unlimited AI Assistants — Sales, Service, Booking, HR, FAQs, and more" },
-              { text: "We build your first AI assistant using your website and business data", badge: "Growth Stack Only" },
+              { text: "We optimize your first AI assistant using your website and business data", badge: "Growth Stack Only" },
               { text: "Lead Management CRM to track every prospect and client" },
               { text: "Human Transfer Setup — seamlessly hand off calls to your team" },
               { text: "Call Transcription emailed to you after every call" },
