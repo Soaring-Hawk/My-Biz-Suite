@@ -323,7 +323,7 @@ export default function VoiceAI() {
               </span>
             </h2>
             <p className="text-white/60 max-w-2xl mx-auto text-lg">
-              Every My Biz Suite plan includes a fully functional Voice AI assistant. Choose your path — build it yourself or have our team build it for you.
+              Voice AI is already included in every plan — ready to go from day one. The question is how you want to optimize it for your business: do it yourself with our guided tools, or let our Growth Stack team handle everything for you.
             </p>
           </AnimatedSection>
 
@@ -335,14 +335,14 @@ export default function VoiceAI() {
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "linear-gradient(135deg, #F97316, #EA580C)" }}>
                     <Zap size={20} className="text-white" />
                   </div>
-                  <span className="text-orange-300 text-sm font-bold uppercase tracking-wide">Build It Yourself</span>
+                  <span className="text-orange-300 text-sm font-bold uppercase tracking-wide">Optimize It Yourself</span>
                 </div>
-                <h3 className="text-2xl font-black text-white mb-3">Get Started for $97/mo</h3>
+                <h3 className="text-2xl font-black text-white mb-3">You're in Control — Starting at $97/mo</h3>
                 <p className="text-white/60 mb-6 leading-relaxed flex-1">
-                  Every plan includes Voice AI out of the box. Log in, configure your assistant with your business details, and go live — no technical skills required. Our guided onboarding walks you through every step.
+                  Your Voice AI is ready the moment you sign up. Use our guided setup tools to train it on your business, customize its responses, and fine-tune its performance — no technical skills required.
                 </p>
                 <ul className="space-y-2 mb-8">
-                  {["Voice AI included in all plans", "Step-by-step onboarding", "No contracts — cancel anytime", "Full platform access from day one"].map(item => (
+                  {["Voice AI included in all plans", "Guided optimization tools", "No contracts — cancel anytime", "Full platform access from day one"].map(item => (
                     <li key={item} className="flex items-center gap-2 text-white/70 text-sm">
                       <CheckCircle2 size={15} className="text-orange-400 shrink-0" />
                       {item}
@@ -370,12 +370,12 @@ export default function VoiceAI() {
                   </div>
                   <span className="text-purple-300 text-sm font-bold uppercase tracking-wide">Done For You</span>
                 </div>
-                <h3 className="text-2xl font-black text-white mb-3">We Build Your Custom Voice AI</h3>
+                <h3 className="text-2xl font-black text-white mb-3">We Optimize It For You — Growth Stack</h3>
                 <p className="text-white/60 mb-6 leading-relaxed flex-1">
-                  Our Growth Stack is a fully managed, done-for-you service. We interview you about your business, build a custom Voice AI trained on your brand, and handle everything from setup to optimization.
+                  Let our team do the heavy lifting. The Growth Stack includes a full done-for-you optimization of your Voice AI — trained on your brand, your services, and your customers — so it performs at the highest level from day one.
                 </p>
                 <ul className="space-y-2 mb-8">
-                  {["Custom AI built around your brand", "Professional onboarding &amp; setup", "Ongoing optimization included", "C-suite strategy from Patrick Smith"].map(item => (
+                  {["Custom optimization for your brand", "Professional onboarding &amp; setup", "Ongoing tuning &amp; refinement", "C-suite strategy from Patrick Smith"].map(item => (
                     <li key={item} className="flex items-center gap-2 text-white/70 text-sm">
                       <CheckCircle2 size={15} className="text-purple-400 shrink-0" />
                       <span dangerouslySetInnerHTML={{ __html: item }} />

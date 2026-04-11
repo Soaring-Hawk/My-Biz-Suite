@@ -242,3 +242,6 @@
 
 ## Voice AI Page — Why Voice AI Section
 - [x] Remove three-icon stats bar and simplify intro to focus on the video
+
+## Voice AI Page — Pricing CTA Reframe
+- [x] Reframe two-path section from "build vs. built" to "optimize yourself vs. Growth Stack optimizes it"
