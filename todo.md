@@ -249,3 +249,7 @@
 ## Growth Stack — What's Included Section
 - [x] Update Voice AI feature line to say we build/optimize first AI assistant using website and business data
 - [x] Add Growth Stack Only badge to that feature line
+
+## Navbar — AI Tools Position & Mobile Scroll
+- [x] Make mobile menu panel scrollable (max-height + overflow-y-auto)
+- [x] Move AI Tools dropdown between Features and Growth Stack in desktop and mobile nav

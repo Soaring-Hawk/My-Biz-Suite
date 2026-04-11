@@ -48,6 +48,19 @@ const aiToolsLinks = [
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Features", href: "/features" },
+  // AI Tools dropdown is inserted here in the JSX
+  { label: "Growth Stack", href: "/growth-stack" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
+  { label: "Store", href: "/store" },
+  { label: "Contact", href: "/contact" },
+];
+const navLinksBeforeAI = [
+  { label: "Home", href: "/" },
+  { label: "Features", href: "/features" },
+];
+const navLinksAfterAI = [
   { label: "Growth Stack", href: "/growth-stack" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
@@ -119,7 +132,7 @@ export default function Navbar() {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
+            {navLinksBeforeAI.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -131,7 +144,7 @@ export default function Navbar() {
               </Link>
             ))}
 
-            {/* AI Tools Dropdown */}
+            {/* AI Tools Dropdown — between Features and Growth Stack */}
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setAiDropdownOpen((v) => !v)}
@@ -174,6 +187,18 @@ export default function Navbar() {
                 </div>
               )}
             </div>
+
+            {navLinksAfterAI.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-4 py-2 rounded-lg text-sm font-600 transition-all duration-200 ${linkColor} ${
+                  location === link.href ? activeLinkClass : ""
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
 
           {/* CTA Button */}
@@ -206,9 +231,9 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 shadow-xl">
+        <div className="md:hidden bg-white border-t border-gray-100 shadow-xl max-h-[80vh] overflow-y-auto">
           <div className="px-4 py-4 space-y-1">
-            {navLinks.map((link) => (
+            {navLinksBeforeAI.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -222,7 +247,7 @@ export default function Navbar() {
               </Link>
             ))}
 
-            {/* Mobile AI Tools */}
+            {/* Mobile AI Tools — between Features and Growth Stack */}
             <div>
               <button
                 onClick={() => setMobileAiOpen((v) => !v)}
@@ -257,6 +282,20 @@ export default function Navbar() {
                 </div>
               )}
             </div>
+
+            {navLinksAfterAI.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`block px-4 py-3 rounded-xl text-sm font-600 transition-colors ${
+                  location === link.href
+                    ? "bg-purple-50 text-purple-700"
+                    : "text-gray-700 hover:bg-gray-50"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
 
             <div className="pt-2">
               <Button
