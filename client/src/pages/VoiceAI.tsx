@@ -316,11 +316,11 @@ export default function VoiceAI() {
                   <h3 className="text-white font-extrabold text-lg">Your Personalized Demo</h3>
                 </div>
                 <p className="text-white/70 leading-relaxed">
-                  The AI switches roles — now it's acting as if it's working for <em>your</em> business. Call back and experience exactly what your customers would hear: a professional, knowledgeable AI that knows your services, answers questions, and handles calls in your brand's voice.
+                  Still on the same call, the AI will announce that it's switching roles — and now you're the customer. Experience exactly what <em>your</em> customers would hear when they call your business: a knowledgeable, professional AI that already knows your services, answers their questions, and represents your brand perfectly.
                 </p>
                 <div className="mt-4 flex items-center gap-2 text-purple-300 text-sm font-semibold">
                   <Sparkles size={14} />
-                  Customized live — just for your business
+                  One call · Two phases · Zero setup needed
                 </div>
               </div>
             </div>
