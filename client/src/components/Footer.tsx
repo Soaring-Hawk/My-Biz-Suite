@@ -18,7 +18,6 @@ const footerLinks = {
   Support: [
     { label: "Support & Resources", href: "/support" },
     { label: "Community", href: "https://community.mybizsuite.com" },
-    { label: "24/7 AI Chat", href: "tel:+19169639292" },
     { label: "Contact Us", href: "/contact" },
   ],
 };
