@@ -224,3 +224,8 @@
 
 ## Voice AI Demo Number Fix
 - [x] Update demo number to (916) 957-0997 and personalize copy around Jenny
+
+## Voice AI Page Restructure
+- [x] Replace hero chat widget with explainer video + brief Why Voice AI teaser
+- [x] Wire hero CTA button to scroll to demo section
+- [x] Remove standalone Why Voice AI video section

@@ -149,11 +149,11 @@ export default function VoiceAI() {
                   size="lg"
                   className="text-white font-bold px-8 py-4 rounded-xl text-base shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
                   style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
-                  asChild
+                  onClick={() => {
+                    document.getElementById('voice-ai-demo')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
                 >
-                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                    Try a Demo of an Ai Assistant <ArrowRight size={18} className="ml-2" />
-                  </a>
+                  Try a Demo of an AI Assistant <ArrowRight size={18} className="ml-2" />
                 </Button>
                 <Button
                   size="lg"
@@ -176,96 +176,58 @@ export default function VoiceAI() {
               </div>
             </motion.div>
 
-            {/* Right: Visual card */}
+            {/* Right: Explainer Video + Why Voice AI teaser */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="relative"
+              className="relative flex flex-col gap-5"
             >
-              <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl" style={{ background: "oklch(0.22 0.06 300 / 0.6)", backdropFilter: "blur(12px)" }}>
-                {/* Fake phone UI */}
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-lg">
-                      <Phone size={18} className="text-white" />
+              {/* Why Voice AI teaser */}
+              <div className="flex flex-col gap-3">
+                <span className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full border border-orange-400/30 bg-orange-500/10 text-orange-300 text-xs font-bold uppercase tracking-wide">
+                  Why Voice AI?
+                </span>
+                <p className="text-white/80 text-base leading-relaxed">
+                  Every unanswered call is a missed customer. Voice AI ensures that never happens — answering instantly, capturing every lead, and keeping your business moving 24/7.
+                </p>
+                <div className="flex flex-wrap gap-4">
+                  {[
+                    { icon: Clock, label: "Always On — 24/7/365" },
+                    { icon: PhoneCall, label: "Every Call Answered" },
+                    { icon: Bot, label: "Unlimited AI Roles" },
+                  ].map(({ icon: Icon, label }) => (
+                    <div key={label} className="flex items-center gap-2 text-white/60 text-sm">
+                      <Icon size={14} className="text-orange-400 shrink-0" />
+                      {label}
                     </div>
-                    <div>
-                      <p className="text-white font-bold text-sm">Incoming Call</p>
-                      <p className="text-white/50 text-xs">+1 (916) 963-9292 · My Biz Suite</p>
-                    </div>
-                    <div className="ml-auto">
-                      <span className="text-xs bg-green-500/20 text-green-400 border border-green-500/30 px-2 py-1 rounded-full font-semibold">Answered</span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3 mb-5">
-                    {[
-                      { side: "ai", msg: "Thank you for calling Broomfield Med Spa! I'm your virtual assistant. How can I help you today?" },
-                      { side: "caller", msg: "Hi, I'd like to book a facial appointment for next Tuesday." },
-                      { side: "ai", msg: "Absolutely! I have Tuesday at 2 PM or 4 PM available. Which works best for you?" },
-                      { side: "caller", msg: "2 PM works great!" },
-                      { side: "ai", msg: "Perfect! I've booked you for Tuesday at 2 PM. You'll receive a confirmation text shortly. Is there anything else I can help with?" },
-                    ].map((m, i) => (
-                      <div key={i} className={`flex ${m.side === "ai" ? "justify-start" : "justify-end"}`}>
-                        <div className={`max-w-xs px-3 py-2 rounded-xl text-xs leading-relaxed ${m.side === "ai" ? "bg-orange-500/20 text-orange-200 border border-orange-500/20" : "bg-white/10 text-white/80"}`}>
-                          {m.side === "ai" && <span className="block text-orange-400 font-bold text-xs mb-0.5">Voice AI</span>}
-                          {m.msg}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center gap-2 p-3 rounded-xl bg-green-500/10 border border-green-500/20">
-                    <CheckCircle2 size={14} className="text-green-400 shrink-0" />
-                    <p className="text-green-300 text-xs font-semibold">Appointment booked · CRM updated · Confirmation text sent</p>
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Floating badge */}
-              <div className="absolute -top-4 -right-4 bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
-                Live 24/7
+              {/* Explainer Video */}
+              <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                <video
+                  className="w-full h-auto"
+                  controls
+                  playsInline
+                  preload="metadata"
+                >
+                  <source
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/VoiceAIIntroduction_7fba4701.mp4"
+                    type="video/mp4"
+                  />
+                  Your browser does not support the video tag.
+                </video>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── EXPLAINER VIDEO ── */}
-      <AnimatedSection className="py-20 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="inline-block bg-orange-50 text-orange-600 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
-              Why Voice AI?
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-4">
-              Every Call Answered.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-purple-600">Every Time.</span>
-            </h2>
-            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-              See how Voice AI answers calls, books appointments, and captures leads 24/7 — in your brand's voice, without a single human on the line.
-            </p>
-          </div>
-          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-black">
-            <video
-              className="w-full h-auto"
-              controls
-              playsInline
-              preload="metadata"
-            >
-              <source
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/VoiceAIIntroduction_7fba4701.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </div>
-      </AnimatedSection>
-
       {/* ── LIVE DEMO — Primary CTA ── */}
       <section
+        id="voice-ai-demo"
         className="py-20 px-4"
         style={{ background: "linear-gradient(160deg, oklch(0.18 0.08 300) 0%, oklch(0.12 0.06 280) 50%, oklch(0.22 0.10 25) 100%)" }}
       >
