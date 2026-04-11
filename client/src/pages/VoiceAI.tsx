@@ -153,7 +153,7 @@ export default function VoiceAI() {
                     document.getElementById('voice-ai-demo')?.scrollIntoView({ behavior: 'smooth' });
                   }}
                 >
-                  Try a Demo of an AI Assistant <ArrowRight size={18} className="ml-2" />
+                  Try a Demo of an AI Receptionist <ArrowRight size={18} className="ml-2" />
                 </Button>
               </div>
 
