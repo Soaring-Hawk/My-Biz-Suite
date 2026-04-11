@@ -106,7 +106,7 @@ export default function VoiceAI() {
 
       {/* ── Hero ── */}
       <section
-        className="relative pt-32 pb-24 px-4 overflow-hidden"
+        className="relative pt-40 pb-32 px-4 overflow-hidden"
         style={{ background: "linear-gradient(160deg, oklch(0.18 0.08 300) 0%, oklch(0.12 0.06 280) 50%, oklch(0.22 0.10 25) 100%)" }}
       >
         {/* Background glows */}
@@ -116,7 +116,7 @@ export default function VoiceAI() {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left: Copy */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -129,7 +129,7 @@ export default function VoiceAI() {
                 AI Tools — Voice AI
               </div>
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-5 leading-tight">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
                 Your Business{" "}
                 <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #F97316, #FB923C)" }}>
                   Never Misses
@@ -137,31 +137,23 @@ export default function VoiceAI() {
                 a Call Again
               </h1>
 
-              <p className="text-xl text-white/70 mb-4 leading-relaxed">
+              <p className="text-xl text-white/70 mb-5 leading-relaxed">
                 Meet your new 24/7 AI receptionist — a Voice AI Staff Member that answers every call instantly, professionally, and in your brand's voice.
               </p>
-              <p className="text-white/60 mb-8 leading-relaxed">
+              <p className="text-white/60 mb-10 leading-relaxed">
                 Imagine a customer calls at 6 PM when your team has gone home. Do they leave a voicemail and wait, or do they hang up and call your competitor? With Voice AI, that question disappears. Every call is answered. Every lead is captured. Every caller feels valued.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+              <div className="flex flex-col sm:flex-row gap-4 mb-10">
                 <Button
                   size="lg"
-                  className="text-white font-bold px-8 py-4 rounded-xl text-base shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
+                  className="text-white font-bold px-10 py-5 rounded-xl text-base shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
                   style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
                   onClick={() => {
                     document.getElementById('voice-ai-demo')?.scrollIntoView({ behavior: 'smooth' });
                   }}
                 >
                   Try a Demo of an AI Assistant <ArrowRight size={18} className="ml-2" />
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-white/30 text-white hover:bg-white/10 font-bold px-8 py-4 rounded-xl text-base"
-                  asChild
-                >
-                  <Link href="/contact">Talk to Our Team</Link>
                 </Button>
               </div>
 
@@ -184,7 +176,7 @@ export default function VoiceAI() {
               className="relative flex flex-col gap-5"
             >
               {/* Why Voice AI teaser */}
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-4">
                 <span className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full border border-orange-400/30 bg-orange-500/10 text-orange-300 text-xs font-bold uppercase tracking-wide">
                   Why Voice AI?
                 </span>

@@ -229,3 +229,7 @@
 - [x] Replace hero chat widget with explainer video + brief Why Voice AI teaser
 - [x] Wire hero CTA button to scroll to demo section
 - [x] Remove standalone Why Voice AI video section
+
+## Voice AI Hero Spacing
+- [x] Remove "Talk to Our Team" button from hero
+- [x] Open up hero section spacing on desktop
