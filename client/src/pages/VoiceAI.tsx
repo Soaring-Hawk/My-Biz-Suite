@@ -145,22 +145,19 @@ export default function VoiceAI() {
               </p>
 
               <div className="flex justify-center mb-10">
-                <Button
-                  size="lg"
-                  asChild
-                  className="text-white font-bold px-10 py-4 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
+                <a
+                  href="tel:+19169570997"
+                  className="inline-flex flex-col items-center gap-3 px-10 py-5 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
                   style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
                 >
-                  <a href="tel:+19169570997" className="flex flex-col items-center gap-2">
-                    <span className="flex items-center gap-2 text-base">
-                      Try a Demo of an AI Assistant <ArrowRight size={18} />
-                    </span>
-                    <span className="flex items-center gap-1.5 text-xs font-normal text-white/75">
-                      <Phone size={11} />
-                      Call Jenny — your AI demo receptionist
-                    </span>
-                  </a>
-                </Button>
+                  <span className="flex items-center gap-2 text-base font-bold text-white leading-none">
+                    Try a Demo of an AI Assistant <ArrowRight size={18} />
+                  </span>
+                  <span className="flex items-center gap-1.5 text-xs font-normal text-white/75 leading-none">
+                    <Phone size={11} />
+                    Call Jenny — your AI demo receptionist
+                  </span>
+                </a>
               </div>
 
               {/* Trust signals */}
