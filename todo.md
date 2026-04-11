@@ -258,3 +258,14 @@
 - [x] Change hero CTA button to tel:+19169570997 (Jenny's demo line)
 - [x] Update button text to "Try a Demo of an AI Assistant"
 - [x] Add subline under button: "Call Jenny — your AI demo receptionist"
+
+## Support Page (/support)
+- [x] Build /support page with all support tiers (pre-join, all members, community, Growth Stack)
+- [x] Include Launch Pad section with 4 categories
+- [x] Include Ask AI section (Coming Soon badge — GHL new tool, ~10 days)
+- [x] Include AI Studios section
+- [x] Include Help Widget section (knowledge base + AI chat; Growth Stack gets Patrick's direct line post-onboarding)
+- [x] Include Community section (free + VIP) linking to https://community.mybizsuite.com
+- [x] Include pre-join section (live chat AI assistants)
+- [x] Add /support route to App.tsx
+- [x] Add Support link to Footer
