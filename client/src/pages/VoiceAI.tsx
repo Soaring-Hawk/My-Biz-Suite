@@ -282,13 +282,13 @@ export default function VoiceAI() {
                 Live Interactive Demo — Available Right Now
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
-                Call Us and{" "}
+                Call Jenny and{" "}
                 <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #F97316, #FB923C)" }}>
                   Experience It Yourself
                 </span>
               </h2>
               <p className="text-white/70 text-xl max-w-2xl mx-auto leading-relaxed">
-                In just 5–10 minutes, you'll go from curious to completely amazed at what AI can do for your business.
+                Jenny is our AI assistant — and in just 5–10 minutes, she'll take you from curious to completely amazed at what AI can do for your business.
               </p>
             </div>
 
@@ -301,11 +301,11 @@ export default function VoiceAI() {
                   <h3 className="text-white font-extrabold text-lg">The Interview</h3>
                 </div>
                 <p className="text-white/70 leading-relaxed">
-                  When you call, our AI assistant will greet you and ask a few quick questions about your business — your name, what you do, and who your customers are. This takes just 2–3 minutes and is genuinely conversational.
+                  When you call, Jenny will greet you and ask a few quick questions about your business — your name, what you do, and who your customers are. This takes just 2–3 minutes and is genuinely conversational.
                 </p>
                 <div className="mt-4 flex items-center gap-2 text-orange-300 text-sm font-semibold">
                   <Mic size={14} />
-                  Speak naturally — the AI listens and adapts
+                  Speak naturally — Jenny listens and adapts
                 </div>
               </div>
 
@@ -316,7 +316,7 @@ export default function VoiceAI() {
                   <h3 className="text-white font-extrabold text-lg">Your Personalized Demo</h3>
                 </div>
                 <p className="text-white/70 leading-relaxed">
-                  Still on the same call, the AI will announce that it's switching roles — and now you're the customer. Experience exactly what <em>your</em> customers would hear when they call your business: a knowledgeable, professional AI that already knows your services, answers their questions, and represents your brand perfectly.
+                  Still on the same call, Jenny will announce that she's switching roles — and now you're the customer. Experience exactly what <em>your</em> customers would hear when they call your business: Jenny, now trained on your business, answering questions and representing your brand perfectly.
                 </p>
                 <div className="mt-4 flex items-center gap-2 text-purple-300 text-sm font-semibold">
                   <Sparkles size={14} />
@@ -349,16 +349,17 @@ export default function VoiceAI() {
 
             {/* The big CTA */}
             <div className="text-center">
-              <p className="text-white/60 text-sm mb-4 uppercase tracking-widest font-semibold">Ready? Pick up the phone.</p>
+              <p className="text-white/60 text-sm mb-4 uppercase tracking-widest font-semibold">Ready? Call Jenny now.</p>
               <a
-                href="tel:+19169639292"
+                href="tel:+19169570997"
                 className="inline-flex items-center gap-4 px-10 py-5 rounded-2xl text-white font-black text-2xl shadow-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-orange-500/40"
                 style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)", boxShadow: "0 8px 40px oklch(0.65 0.22 42 / 0.45)" }}
               >
                 <Phone size={28} />
-                (916) 963-9292
+                (916) 957-0997
               </a>
-              <p className="text-white/40 text-sm mt-4">
+              <p className="text-white/50 text-sm mt-3 font-semibold">Ask for Jenny — your AI demo assistant</p>
+              <p className="text-white/40 text-sm mt-1">
                 Free · No commitment · Works on any phone · Available 24/7
               </p>
             </div>

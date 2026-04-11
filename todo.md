@@ -221,3 +221,6 @@
 
 ## Voice AI Page — Demo CTA Redesign
 - [x] Redesign demo section as dominant hero-style CTA with two-phase explanation and prominent phone number
+
+## Voice AI Demo Number Fix
+- [x] Update demo number to (916) 957-0997 and personalize copy around Jenny
