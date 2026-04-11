@@ -214,3 +214,7 @@
 - [x] Upload to CDN
 - [x] Replace all 4 logo URL references site-wide (Navbar, Footer, About, Home)
 - [x] Remove brightness-0 invert filter from Footer and About page logo instances
+
+## Logo Revert
+- [x] Revert all 4 logo URL references back to original logo
+- [x] Restore brightness-0 invert filter on Footer and About page logo instances

@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/mbs-logo-tagline_5df2aafd.png";
+const LOGO_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663082761896/MdwAgqKbQdEbcBVJ.png";
 
 /* ─── Animation Variants ──────────────────────────────────────────────────── */
 const fadeUp = {

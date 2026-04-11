@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
 
-const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663082761896/bCQmYZAZoFJJDBdCQv7LiE/mbs-logo-tagline_5df2aafd.png";
+const LOGO_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663082761896/MdwAgqKbQdEbcBVJ.png";
 
 const footerLinks = {
   Platform: [
@@ -32,7 +32,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Link href="/" className="inline-block mb-5">
-              <img src={LOGO_URL} alt="My Biz Suite" className="h-12 w-auto object-contain" />
+              <img src={LOGO_URL} alt="My Biz Suite" className="h-12 w-auto object-contain brightness-0 invert" />
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
               The All-In-One Platform for Automated Revenue. Capture leads, convert customers, and scale your business — all from one powerful platform.
