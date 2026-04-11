@@ -253,3 +253,8 @@
 ## Navbar — AI Tools Position & Mobile Scroll
 - [x] Make mobile menu panel scrollable (max-height + overflow-y-auto)
 - [x] Move AI Tools dropdown between Features and Growth Stack in desktop and mobile nav
+
+## Voice AI Hero CTA — Direct Call Link
+- [x] Change hero CTA button to tel:+19169570997 (Jenny's demo line)
+- [x] Update button text to "Try a Demo of an AI Assistant"
+- [x] Add subline under button: "Call Jenny — your AI demo receptionist"

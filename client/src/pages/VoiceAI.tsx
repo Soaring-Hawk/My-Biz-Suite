@@ -144,17 +144,21 @@ export default function VoiceAI() {
                 Imagine a customer calls at 6 PM when your team has gone home. Do they leave a voicemail and wait, or do they hang up and call your competitor? With Voice AI, that question disappears. Every call is answered. Every lead is captured. Every caller feels valued.
               </p>
 
-              <div className="flex justify-center mb-10">
+              <div className="flex flex-col items-center gap-2 mb-10">
                 <Button
                   size="lg"
+                  asChild
                   className="text-white font-bold px-10 py-5 rounded-xl text-base shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
                   style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
-                  onClick={() => {
-                    document.getElementById('voice-ai-demo')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
                 >
-                  Try a Demo of an AI Receptionist <ArrowRight size={18} className="ml-2" />
+                  <a href="tel:+19169570997">
+                    Try a Demo of an AI Assistant <ArrowRight size={18} className="ml-2" />
+                  </a>
                 </Button>
+                <p className="text-white/60 text-sm flex items-center gap-1.5">
+                  <Phone size={13} className="text-orange-400" />
+                  Call Jenny — your AI demo receptionist
+                </p>
               </div>
 
               {/* Trust signals */}
