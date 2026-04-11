@@ -321,6 +321,94 @@ export default function VoiceAI() {
         </div>
       </section>
 
+      {/* ── Pricing CTA — Two Paths ── */}
+      <section className="py-20 px-4" style={{ background: "linear-gradient(135deg, oklch(0.13 0.05 280) 0%, oklch(0.10 0.04 260) 100%)" }}>
+        <div className="max-w-5xl mx-auto">
+          <AnimatedSection className="text-center mb-12">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-orange-400/30 bg-orange-500/10 text-orange-300 text-xs font-bold uppercase tracking-wide mb-5">
+              Included in Every Plan
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-white mb-4">
+              Voice AI Comes Standard —{" "}
+              <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #F97316, #FB923C)" }}>
+                Starting at $97/mo
+              </span>
+            </h2>
+            <p className="text-white/60 max-w-2xl mx-auto text-lg">
+              Every My Biz Suite plan includes a fully functional Voice AI assistant. Choose your path — build it yourself or have our team build it for you.
+            </p>
+          </AnimatedSection>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* DIY Path */}
+            <AnimatedSection>
+              <div className="relative rounded-2xl border border-white/10 bg-white/5 p-8 flex flex-col h-full hover:border-orange-400/40 hover:bg-white/8 transition-all duration-300">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "linear-gradient(135deg, #F97316, #EA580C)" }}>
+                    <Zap size={20} className="text-white" />
+                  </div>
+                  <span className="text-orange-300 text-sm font-bold uppercase tracking-wide">Build It Yourself</span>
+                </div>
+                <h3 className="text-2xl font-black text-white mb-3">Get Started for $97/mo</h3>
+                <p className="text-white/60 mb-6 leading-relaxed flex-1">
+                  Every plan includes Voice AI out of the box. Log in, configure your assistant with your business details, and go live — no technical skills required. Our guided onboarding walks you through every step.
+                </p>
+                <ul className="space-y-2 mb-8">
+                  {["Voice AI included in all plans", "Step-by-step onboarding", "No contracts — cancel anytime", "Full platform access from day one"].map(item => (
+                    <li key={item} className="flex items-center gap-2 text-white/70 text-sm">
+                      <CheckCircle2 size={15} className="text-orange-400 shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/pricing">
+                  <Button
+                    size="lg"
+                    className="w-full text-white font-bold rounded-xl"
+                    style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
+                  >
+                    View Plans &amp; Pricing <ArrowRight size={16} className="ml-2" />
+                  </Button>
+                </Link>
+              </div>
+            </AnimatedSection>
+
+            {/* DFY Path */}
+            <AnimatedSection>
+              <div className="relative rounded-2xl border border-purple-400/30 bg-purple-500/5 p-8 flex flex-col h-full hover:border-purple-400/50 hover:bg-purple-500/10 transition-all duration-300">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-purple-600">
+                    <Sparkles size={20} className="text-white" />
+                  </div>
+                  <span className="text-purple-300 text-sm font-bold uppercase tracking-wide">Done For You</span>
+                </div>
+                <h3 className="text-2xl font-black text-white mb-3">We Build Your Custom Voice AI</h3>
+                <p className="text-white/60 mb-6 leading-relaxed flex-1">
+                  Our Growth Stack is a fully managed, done-for-you service. We interview you about your business, build a custom Voice AI trained on your brand, and handle everything from setup to optimization.
+                </p>
+                <ul className="space-y-2 mb-8">
+                  {["Custom AI built around your brand", "Professional onboarding &amp; setup", "Ongoing optimization included", "C-suite strategy from Patrick Smith"].map(item => (
+                    <li key={item} className="flex items-center gap-2 text-white/70 text-sm">
+                      <CheckCircle2 size={15} className="text-purple-400 shrink-0" />
+                      <span dangerouslySetInnerHTML={{ __html: item }} />
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/growth-stack">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="w-full font-bold rounded-xl border-purple-400/50 text-purple-200 hover:bg-purple-500/20"
+                  >
+                    Explore the Growth Stack <ArrowRight size={16} className="ml-2" />
+                  </Button>
+                </Link>
+              </div>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
       {/* ── How It Makes a Difference ── */}
       <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
