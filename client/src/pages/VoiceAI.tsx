@@ -585,25 +585,22 @@ export default function VoiceAI() {
             <p className="text-gray-600 text-lg mb-10 leading-relaxed max-w-xl mx-auto">
               Every missed call is a missed customer. Voice AI ensures that never happens again — answering every call, capturing every lead, and keeping your business moving forward around the clock.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="text-white font-bold px-10 py-4 rounded-xl text-base shadow-xl hover:shadow-2xl transition-all duration-200 hover:-translate-y-1"
-                style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
-                asChild
-              >
-                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                  Learn More <ArrowRight size={18} className="ml-2" />
-                </a>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-gray-300 text-gray-700 hover:bg-gray-50 font-bold px-10 py-4 rounded-xl text-base"
-                asChild
-              >
-                <Link href="/contact">Talk to Our Team</Link>
-              </Button>
+            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mt-2">
+              <Link href="/pricing" className="group flex items-center gap-2 text-orange-500 font-bold text-base hover:text-orange-600 transition-colors">
+                <span className="w-8 h-8 rounded-full flex items-center justify-center bg-orange-100 group-hover:bg-orange-200 transition-colors">
+                  <Zap size={15} className="text-orange-500" />
+                </span>
+                Start for $97/mo — Voice AI included in every plan
+                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <span className="hidden sm:block text-gray-300 text-lg">|</span>
+              <Link href="/growth-stack" className="group flex items-center gap-2 text-purple-600 font-bold text-base hover:text-purple-700 transition-colors">
+                <span className="w-8 h-8 rounded-full flex items-center justify-center bg-purple-100 group-hover:bg-purple-200 transition-colors">
+                  <Sparkles size={15} className="text-purple-500" />
+                </span>
+                Want it built for you? Explore the Growth Stack
+                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
           </AnimatedSection>
         </div>

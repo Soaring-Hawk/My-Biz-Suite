@@ -236,3 +236,6 @@
 
 ## Voice AI Page — Pricing CTA Section
 - [x] Add two-path conversion section below demo: DIY ($97/mo → Pricing) and Done-For-You (Growth Stack)
+
+## Voice AI Page — Bottom CTA
+- [x] Replace Learn More / Talk to Our Team buttons with lighter two-path inline CTA
