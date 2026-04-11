@@ -152,7 +152,7 @@ export default function VoiceAI() {
                   asChild
                 >
                   <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                    Learn More <ArrowRight size={18} className="ml-2" />
+                    Try a Demo of an Ai Assistant <ArrowRight size={18} className="ml-2" />
                   </a>
                 </Button>
                 <Button
