@@ -218,3 +218,6 @@
 ## Logo Revert
 - [x] Revert all 4 logo URL references back to original logo
 - [x] Restore brightness-0 invert filter on Footer and About page logo instances
+
+## Voice AI Page — Demo CTA Redesign
+- [x] Redesign demo section as dominant hero-style CTA with two-phase explanation and prominent phone number

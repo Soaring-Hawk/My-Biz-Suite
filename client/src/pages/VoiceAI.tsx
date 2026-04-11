@@ -264,33 +264,104 @@ export default function VoiceAI() {
         </div>
       </AnimatedSection>
 
-      {/* ── Demo CTA (kept) ── */}
-      <section className="py-0 px-4 bg-white">
-        <div className="max-w-4xl mx-auto">
+      {/* ── LIVE DEMO — Primary CTA ── */}
+      <section
+        className="py-20 px-4"
+        style={{ background: "linear-gradient(160deg, oklch(0.18 0.08 300) 0%, oklch(0.12 0.06 280) 50%, oklch(0.22 0.10 25) 100%)" }}
+      >
+        {/* Background glows */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-1/2 left-1/3 w-96 h-96 rounded-full opacity-15 blur-3xl" style={{ background: "radial-gradient(circle, oklch(0.65 0.22 42) 0%, transparent 70%)" }} />
+        </div>
+        <div className="relative z-10 max-w-4xl mx-auto">
+          <AnimatedSection>
+            {/* Section label */}
+            <div className="text-center mb-10">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-orange-400/40 bg-orange-500/10 text-orange-300 text-sm font-semibold mb-5">
+                <PhoneCall size={14} />
+                Live Interactive Demo — Available Right Now
+              </div>
+              <h2 className="text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
+                Call Us and{" "}
+                <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #F97316, #FB923C)" }}>
+                  Experience It Yourself
+                </span>
+              </h2>
+              <p className="text-white/70 text-xl max-w-2xl mx-auto leading-relaxed">
+                In just 5–10 minutes, you'll go from curious to completely amazed at what AI can do for your business.
+              </p>
+            </div>
 
-          {/* Demo CTA */}
-          <AnimatedSection className="mt-8 text-center">
-            <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-5 rounded-2xl bg-orange-50 border border-orange-200">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center shadow">
-                  <Phone size={18} className="text-white" />
+            {/* Two-phase cards */}
+            <div className="grid md:grid-cols-2 gap-5 mb-10">
+              {/* Phase 1 */}
+              <div className="rounded-2xl p-7 border border-orange-400/30" style={{ background: "oklch(0.22 0.06 300 / 0.5)", backdropFilter: "blur(12px)" }}>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center text-white font-black text-lg shadow-lg shrink-0">1</div>
+                  <h3 className="text-white font-extrabold text-lg">The Interview</h3>
                 </div>
-                <div className="text-left">
-                  <p className="font-extrabold text-gray-900 text-sm">Try a Live Demo</p>
-                  <p className="text-gray-600 text-xs">Call Jenny and experience Voice AI firsthand</p>
+                <p className="text-white/70 leading-relaxed">
+                  When you call, our AI assistant will greet you and ask a few quick questions about your business — your name, what you do, and who your customers are. This takes just 2–3 minutes and is genuinely conversational.
+                </p>
+                <div className="mt-4 flex items-center gap-2 text-orange-300 text-sm font-semibold">
+                  <Mic size={14} />
+                  Speak naturally — the AI listens and adapts
                 </div>
               </div>
+
+              {/* Phase 2 */}
+              <div className="rounded-2xl p-7 border border-purple-400/30" style={{ background: "oklch(0.22 0.06 300 / 0.5)", backdropFilter: "blur(12px)" }}>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center text-white font-black text-lg shadow-lg shrink-0">2</div>
+                  <h3 className="text-white font-extrabold text-lg">Your Personalized Demo</h3>
+                </div>
+                <p className="text-white/70 leading-relaxed">
+                  The AI switches roles — now it's acting as if it's working for <em>your</em> business. Call back and experience exactly what your customers would hear: a professional, knowledgeable AI that knows your services, answers questions, and handles calls in your brand's voice.
+                </p>
+                <div className="mt-4 flex items-center gap-2 text-purple-300 text-sm font-semibold">
+                  <Sparkles size={14} />
+                  Customized live — just for your business
+                </div>
+              </div>
+            </div>
+
+            {/* What to expect strip */}
+            <div className="rounded-2xl p-6 mb-10 border border-white/10" style={{ background: "oklch(0.20 0.05 290 / 0.5)" }}>
+              <p className="text-white/50 text-xs font-bold uppercase tracking-widest mb-4">What to Expect</p>
+              <div className="grid sm:grid-cols-3 gap-4">
+                {[
+                  { icon: Clock, label: "5–10 Minutes", desc: "The entire demo from start to finish" },
+                  { icon: Bot, label: "Fully Customized", desc: "Built around your actual business in real time" },
+                  { icon: Zap, label: "Instant Amazement", desc: "Most callers can't believe how fast it learns" },
+                ].map(({ icon: Icon, label, desc }) => (
+                  <div key={label} className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-orange-500/20 border border-orange-400/30 flex items-center justify-center shrink-0">
+                      <Icon size={15} className="text-orange-400" />
+                    </div>
+                    <div>
+                      <p className="text-white font-bold text-sm">{label}</p>
+                      <p className="text-white/50 text-xs">{desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* The big CTA */}
+            <div className="text-center">
+              <p className="text-white/60 text-sm mb-4 uppercase tracking-widest font-semibold">Ready? Pick up the phone.</p>
               <a
                 href="tel:+19169639292"
-                className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-colors duration-200 shadow-md"
+                className="inline-flex items-center gap-4 px-10 py-5 rounded-2xl text-white font-black text-2xl shadow-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-orange-500/40"
+                style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)", boxShadow: "0 8px 40px oklch(0.65 0.22 42 / 0.45)" }}
               >
-                <Phone size={15} />
-                Call (916) 963-9292
+                <Phone size={28} />
+                (916) 963-9292
               </a>
+              <p className="text-white/40 text-sm mt-4">
+                Free · No commitment · Works on any phone · Available 24/7
+              </p>
             </div>
-            <p className="text-gray-500 text-xs mt-3">
-              Jenny will ask a few questions about your business, then role-play as your personalized Voice AI assistant.
-            </p>
           </AnimatedSection>
         </div>
       </section>
