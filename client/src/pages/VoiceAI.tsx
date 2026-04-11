@@ -158,7 +158,7 @@ export default function VoiceAI() {
               </div>
 
               {/* Trust signals */}
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-4 justify-center">
                 {["Answers calls 24/7", "Built around your brand", "No contracts"].map((item) => (
                   <div key={item} className="flex items-center gap-2 text-white/70 text-sm">
                     <CheckCircle2 size={15} className="text-orange-400 shrink-0" />
