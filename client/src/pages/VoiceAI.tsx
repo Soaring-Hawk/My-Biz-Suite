@@ -176,25 +176,13 @@ export default function VoiceAI() {
               className="relative flex flex-col gap-5"
             >
               {/* Why Voice AI teaser */}
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-3">
                 <span className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full border border-orange-400/30 bg-orange-500/10 text-orange-300 text-xs font-bold uppercase tracking-wide">
                   Why Voice AI?
                 </span>
                 <p className="text-white/80 text-base leading-relaxed">
-                  Every unanswered call is a missed customer. Voice AI ensures that never happens — answering instantly, capturing every lead, and keeping your business moving 24/7.
+                  Do you know what a missed call actually costs your business? Watch the short video below to find out — and why having every call answered is one of the highest-ROI decisions you can make.
                 </p>
-                <div className="flex flex-wrap gap-4">
-                  {[
-                    { icon: Clock, label: "Always On — 24/7/365" },
-                    { icon: PhoneCall, label: "Every Call Answered" },
-                    { icon: Bot, label: "Unlimited AI Roles" },
-                  ].map(({ icon: Icon, label }) => (
-                    <div key={label} className="flex items-center gap-2 text-white/60 text-sm">
-                      <Icon size={14} className="text-orange-400 shrink-0" />
-                      {label}
-                    </div>
-                  ))}
-                </div>
               </div>
 
               {/* Explainer Video */}

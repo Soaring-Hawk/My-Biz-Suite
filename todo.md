@@ -239,3 +239,6 @@
 
 ## Voice AI Page — Bottom CTA
 - [x] Replace Learn More / Talk to Our Team buttons with lighter two-path inline CTA
+
+## Voice AI Page — Why Voice AI Section
+- [x] Remove three-icon stats bar and simplify intro to focus on the video
