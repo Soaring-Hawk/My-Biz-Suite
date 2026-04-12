@@ -296,3 +296,6 @@
 
 ## About Page — Let's Connect Button
 - [x] Update "Let's Connect" button to link to https://meetpatricksmith.com/
+
+## Blog Page — Category Filter
+- [x] Make category filter buttons dynamic (auto-built from actual post categories in DB)

@@ -45,6 +45,26 @@ export const appRouter = router({
         return parsed;
       }),
 
+    /** Return all unique categories from published posts */
+    categories: publicProcedure
+      .query(async () => {
+        const db = await getDb();
+        if (!db) return [];
+        const rows = await db
+          .select({ categories: blogPosts.categories })
+          .from(blogPosts)
+          .where(eq(blogPosts.status, "PUBLISHED"));
+        const seen = new Map<string, string>();
+        for (const row of rows) {
+          let cats: Array<{ name: string; urlSlug: string }> = [];
+          try { cats = JSON.parse(row.categories); } catch { /* skip */ }
+          for (const c of cats) {
+            if (c.urlSlug && !seen.has(c.urlSlug)) seen.set(c.urlSlug, c.name);
+          }
+        }
+        return Array.from(seen.entries()).map(([urlSlug, name]) => ({ urlSlug, name }));
+      }),
+
     /** Get a single post by URL slug from DB cache */
     bySlug: publicProcedure
       .input(z.object({ slug: z.string() }))

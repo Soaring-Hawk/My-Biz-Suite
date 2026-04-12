@@ -158,13 +158,7 @@ function PostCard({ post, index }: { post: BlogPostItem; index: number }) {
   );
 }
 
-const CATEGORY_FILTERS = [
-  { label: "All", value: "" },
-  { label: "AI Marketing", value: "ai-marketing" },
-  { label: "Automation", value: "automation" },
-  { label: "Marketing", value: "marketing" },
-  { label: "Advertising", value: "advertising" },
-];
+// Category filters are built dynamically from DB — see trpc.blog.categories below
 
 export default function Blog() {
   const [search, setSearch] = useState("");
@@ -177,6 +171,13 @@ export default function Blog() {
   const { data: posts = [], isLoading, error } = trpc.blog.list.useQuery(
     activeCategory ? { category: activeCategory } : undefined
   );
+
+  // Dynamic category list built from actual published posts
+  const { data: rawCategories = [] } = trpc.blog.categories.useQuery();
+  const categoryFilters = [
+    { label: "All", value: "" },
+    ...rawCategories.map((c) => ({ label: c.name, value: c.urlSlug })),
+  ];
 
   const filtered = posts.filter((p) =>
     search.trim() === "" ||
@@ -246,7 +247,7 @@ export default function Blog() {
           {/* Category filter pills */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.38 }}
             className="flex flex-wrap justify-center gap-2">
-            {CATEGORY_FILTERS.map((f) => (
+            {categoryFilters.map((f) => (
               <button
                 key={f.value}
                 onClick={() => setActiveCategory(f.value)}
