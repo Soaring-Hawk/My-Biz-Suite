@@ -154,7 +154,8 @@ const faqs = [
   },
   {
     q: "What kind of support is included?",
-    a: "All plans include 24/7 access to our highly trained AI assistants, a comprehensive knowledge base, and weekly office hours with our team. Growth and Enterprise plans also include dedicated setup and training calls.",
+    a: "Every member gets the full Member Support Stack — a layered system designed so you're never left to figure things out alone. It includes: the Launch Pad (guided setup across 4 tracks: foundational setup, marketing & lead generation, sales & conversions, and website monetization); Ask AI (a 24/7 AI assistant inside your dashboard that can help with platform questions and general business topics — coming soon); AI Studios (build automations by simply describing what you need); a Help Widget with a knowledge base and AI chat; and access to our Community, where Patrick hosts weekly live training sessions and Ask Me Anything events covering marketing, lead generation, and business growth. Growth Stack members also receive Patrick's direct contact number during onboarding for one-on-one guidance.",
+    link: { label: "Explore the Member Support Stack →", href: "/support" },
   },
   {
     q: "Is My Biz Suite built on GoHighLevel?",

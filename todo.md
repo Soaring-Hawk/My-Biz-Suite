@@ -287,3 +287,6 @@
 ## Growth Stack Page — Additional Purchase Buttons
 - [x] Update "Get the Full Growth Stack" button to purchase URL
 - [x] Update remaining "Get Started Today" button near bottom to purchase URL (already updated in previous checkpoint)
+
+## Pricing Page — FAQ Support Answer
+- [x] Rewrite FAQ support answer to reflect the full Member Support Stack
