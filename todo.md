@@ -293,3 +293,6 @@
 
 ## Pricing Page — Billing Toggle Fix
 - [x] Fix monthly/annual toggle: active label clearly highlighted, indicator never overlaps text
+
+## About Page — Let's Connect Button
+- [x] Update "Let's Connect" button to link to https://meetpatricksmith.com/

@@ -341,14 +341,14 @@ export default function About() {
               Every member is backed by our <a href="/support" className="text-white/80 underline underline-offset-2 hover:text-white">Member Support Stack</a> — guided setup, AI-powered help, live community training with Patrick, and more.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact">
+              <a href="https://meetpatricksmith.com/" target="_blank" rel="noopener noreferrer">
                 <Button
                   size="lg"
                   className="bg-orange-500 hover:bg-orange-600 text-white font-700 px-8 py-3 rounded-xl shadow-lg hover:shadow-orange-500/30 transition-all duration-200"
                 >
                   Let's Connect <ArrowRight size={16} className="ml-2" />
                 </Button>
-              </Link>
+              </a>
               <Link href="/pricing">
                 <Button
                   size="lg"
