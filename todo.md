@@ -290,3 +290,6 @@
 
 ## Pricing Page — FAQ Support Answer
 - [x] Rewrite FAQ support answer to reflect the full Member Support Stack
+
+## Pricing Page — Billing Toggle Fix
+- [x] Fix monthly/annual toggle: active label clearly highlighted, indicator never overlaps text

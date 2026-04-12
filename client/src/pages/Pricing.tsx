@@ -197,25 +197,27 @@ export default function Pricing() {
             </p>
 
             {/* Billing Toggle */}
-            <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-5 py-3">
+            <div className="inline-flex items-center bg-white/10 backdrop-blur-sm border border-white/20 rounded-full p-1">
               <button
                 onClick={() => setAnnual(false)}
-                className={`text-sm font-600 transition-colors ${!annual ? "text-white" : "text-white/50"}`}
+                className={`px-5 py-2 rounded-full text-sm font-700 transition-all duration-200 ${
+                  !annual
+                    ? "bg-white text-purple-900 shadow-sm"
+                    : "text-white/60 hover:text-white/90"
+                }`}
               >
                 Monthly
               </button>
               <button
-                onClick={() => setAnnual(!annual)}
-                className={`relative w-12 h-6 rounded-full transition-colors ${annual ? "bg-orange-500" : "bg-white/20"}`}
-              >
-                <span className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-transform ${annual ? "translate-x-7" : "translate-x-1"}`} />
-              </button>
-              <button
                 onClick={() => setAnnual(true)}
-                className={`text-sm font-600 transition-colors ${annual ? "text-white" : "text-white/50"}`}
+                className={`px-5 py-2 rounded-full text-sm font-700 transition-all duration-200 flex items-center gap-2 ${
+                  annual
+                    ? "bg-white text-purple-900 shadow-sm"
+                    : "text-white/60 hover:text-white/90"
+                }`}
               >
                 Annual
-                <span className="ml-1.5 bg-orange-500 text-white text-xs px-2 py-0.5 rounded-full font-700">Save 17%</span>
+                <span className="bg-orange-500 text-white text-xs px-2 py-0.5 rounded-full font-700">Save 17%</span>
               </button>
             </div>
           </motion.div>
