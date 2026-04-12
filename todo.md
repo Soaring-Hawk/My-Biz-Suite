@@ -280,3 +280,6 @@
 
 ## Features Page — Category Filter Buttons
 - [x] Restyle category nav buttons to look clearly clickable (active/hover states, pill shape, color contrast)
+
+## Growth Stack Page — Purchase Button
+- [x] Update hero "Get Started Today" button to link to Growth Stack purchase URL
