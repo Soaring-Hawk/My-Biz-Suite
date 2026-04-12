@@ -303,3 +303,6 @@
 ## Contact Page — Book a Demo & AI Chat Updates
 - [x] Update "Book a Demo" link to https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW
 - [x] Rewrite AI Chat Support section to direct users to the chat widget in the lower right corner
+
+## Blog Page — Category Dropdown
+- [x] Replace category pill row with "All" button + "Filter by Category" dropdown

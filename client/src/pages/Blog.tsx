@@ -244,22 +244,39 @@ export default function Blog() {
             />
           </motion.div>
 
-          {/* Category filter pills */}
+          {/* Category filter: All button + dropdown */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.38 }}
-            className="flex flex-wrap justify-center gap-2">
-            {categoryFilters.map((f) => (
-              <button
-                key={f.value}
-                onClick={() => setActiveCategory(f.value)}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-200 ${
-                  activeCategory === f.value
-                    ? "bg-orange-500 text-white shadow-md"
-                    : "bg-white/10 text-white/70 border border-white/20 hover:bg-white/20"
-                }`}
+            className="flex items-center justify-center gap-3">
+            {/* All button */}
+            <button
+              onClick={() => setActiveCategory("")}
+              className={`px-5 py-2 rounded-full text-sm font-700 transition-all duration-200 ${
+                activeCategory === ""
+                  ? "bg-orange-500 text-white shadow-md"
+                  : "bg-white/10 text-white/70 border border-white/20 hover:bg-white/20"
+              }`}
+            >
+              All
+            </button>
+            {/* Category dropdown */}
+            <div className="relative">
+              <select
+                value={activeCategory}
+                onChange={(e) => setActiveCategory(e.target.value)}
+                className="appearance-none bg-white/10 border border-white/20 text-white text-sm font-600 rounded-full px-5 py-2 pr-9 cursor-pointer hover:bg-white/20 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-orange-400/60"
+                style={{ colorScheme: "dark" }}
               >
-                {f.label}
-              </button>
-            ))}
+                <option value="" className="bg-gray-900 text-white">Filter by Category</option>
+                {rawCategories.map((c) => (
+                  <option key={c.urlSlug} value={c.urlSlug} className="bg-gray-900 text-white">
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+              <svg className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
           </motion.div>
         </div>
 
