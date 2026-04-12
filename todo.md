@@ -306,3 +306,6 @@
 
 ## Blog Page — Category Dropdown
 - [x] Replace category pill row with "All" button + "Filter by Category" dropdown
+
+## Blog Page — Category Dropdown Debug
+- [x] Fix empty category dropdown (categories use 'label' field not 'name' — fixed parser)

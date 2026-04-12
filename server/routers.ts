@@ -56,10 +56,11 @@ export const appRouter = router({
           .where(eq(blogPosts.status, "PUBLISHED"));
         const seen = new Map<string, string>();
         for (const row of rows) {
-          let cats: Array<{ name: string; urlSlug: string }> = [];
+          let cats: Array<{ label?: string; name?: string; urlSlug: string }> = [];
           try { cats = JSON.parse(row.categories); } catch { /* skip */ }
           for (const c of cats) {
-            if (c.urlSlug && !seen.has(c.urlSlug)) seen.set(c.urlSlug, c.name);
+            const displayName = c.label ?? c.name ?? c.urlSlug;
+            if (c.urlSlug && !seen.has(c.urlSlug)) seen.set(c.urlSlug, displayName);
           }
         }
         return Array.from(seen.entries()).map(([urlSlug, name]) => ({ urlSlug, name }));
