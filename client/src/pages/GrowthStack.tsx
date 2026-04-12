@@ -479,7 +479,7 @@ export default function GrowthStack() {
             style={{ background: "linear-gradient(135deg, oklch(0.38 0.19 300) 0%, oklch(0.28 0.17 300) 100%)" }}
             asChild
           >
-            <a href="https://app.mybizsuite.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://links.mybizsuite.com/payment-link/69a24f5784b2d71d31579a67" target="_blank" rel="noopener noreferrer">
               Get the Full Growth Stack <ArrowRight size={18} className="ml-2" />
             </a>
           </Button>

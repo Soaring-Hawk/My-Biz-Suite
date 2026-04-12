@@ -283,3 +283,7 @@
 
 ## Growth Stack Page — Purchase Button
 - [x] Update hero "Get Started Today" button to link to Growth Stack purchase URL
+
+## Growth Stack Page — Additional Purchase Buttons
+- [x] Update "Get the Full Growth Stack" button to purchase URL
+- [x] Update remaining "Get Started Today" button near bottom to purchase URL (already updated in previous checkpoint)
