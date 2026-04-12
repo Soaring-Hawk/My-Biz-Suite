@@ -205,12 +205,12 @@ export default function Features() {
       {/* Category Nav */}
       <section className="py-6 bg-white border-b border-gray-100 sticky top-16 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
             {featureCategories.map((cat) => (
               <a
                 key={cat.id}
                 href={`#${cat.id}`}
-                className="shrink-0 px-4 py-2 rounded-full text-sm font-600 text-gray-600 hover:text-purple-700 hover:bg-purple-50 transition-colors whitespace-nowrap"
+                className="shrink-0 px-4 py-2 rounded-full text-sm font-700 border border-gray-200 bg-gray-50 text-gray-700 hover:border-purple-400 hover:bg-purple-600 hover:text-white active:bg-purple-700 transition-all duration-150 whitespace-nowrap shadow-sm hover:shadow-md"
               >
                 {cat.title}
               </a>

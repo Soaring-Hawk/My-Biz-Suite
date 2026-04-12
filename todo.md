@@ -277,3 +277,6 @@
 - [x] Features page: add Member Support Stack reassurance mention
 - [x] AI Tools pages (VoiceAI, ConversationAI, FunnelBuilder, ContentAI, WorkflowAI, ReviewsAI): add brief reassurance mention
 - [x] About page: add Member Support Stack mention in context of Patrick's commitment
+
+## Features Page — Category Filter Buttons
+- [x] Restyle category nav buttons to look clearly clickable (active/hover states, pill shape, color contrast)
