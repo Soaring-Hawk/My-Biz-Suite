@@ -299,3 +299,7 @@
 
 ## Blog Page — Category Filter
 - [x] Make category filter buttons dynamic (auto-built from actual post categories in DB)
+
+## Contact Page — Book a Demo & AI Chat Updates
+- [x] Update "Book a Demo" link to https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW
+- [x] Rewrite AI Chat Support section to direct users to the chat widget in the lower right corner
