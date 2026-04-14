@@ -1,9 +1,9 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import {
   Phone, CheckCircle2, ArrowRight, Mic, Clock, Shield,
   MessageSquare, Users, Zap, Star, PhoneCall, Bot,
-  PhoneForwarded, FileText, Bell, Sparkles, ChevronRight
+  PhoneForwarded, FileText, Bell, Sparkles, ChevronRight, Calculator, TrendingUp, DollarSign
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -98,6 +98,123 @@ const useCases = [
     icon: "🌙",
   },
 ];
+
+const JENNY_MONTHLY_COST = 397;
+const CONVERSION_RATE = 0.25;
+
+function ROICalculator() {
+  const [missedCalls, setMissedCalls] = useState<number | "">(30);
+  const [lifetimeValue, setLifetimeValue] = useState<number | "">(1500);
+
+  const mc = typeof missedCalls === "number" ? missedCalls : 0;
+  const ltv = typeof lifetimeValue === "number" ? lifetimeValue : 0;
+
+  const convertedCalls = Math.round(mc * CONVERSION_RATE);
+  const revenueAtRiskMonthly = mc * ltv * CONVERSION_RATE;
+  const revenueAtRiskAnnual = revenueAtRiskMonthly * 12;
+  const netROIMonthly = revenueAtRiskMonthly - JENNY_MONTHLY_COST;
+  const callsToBreakEven = JENNY_MONTHLY_COST / (ltv * CONVERSION_RATE);
+  const hasData = mc > 0 && ltv > 0;
+
+  const fmt = (n: number) =>
+    new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+      {/* Inputs */}
+      <div className="grid sm:grid-cols-2 gap-6 mb-8">
+        <div>
+          <label className="block text-white/70 text-sm font-semibold mb-2">Missed calls per month</label>
+          <input
+            type="number"
+            min={0}
+            value={missedCalls}
+            onChange={(e) => setMissedCalls(e.target.value === "" ? "" : Number(e.target.value))}
+            placeholder="e.g. 30"
+            className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white text-lg font-bold placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-orange-400/60 focus:border-orange-400/60"
+          />
+          <p className="text-white/40 text-xs mt-1.5">Calls that go to voicemail or ring out unanswered</p>
+        </div>
+        <div>
+          <label className="block text-white/70 text-sm font-semibold mb-2">Lifetime value of one client ($)</label>
+          <input
+            type="number"
+            min={0}
+            value={lifetimeValue}
+            onChange={(e) => setLifetimeValue(e.target.value === "" ? "" : Number(e.target.value))}
+            placeholder="e.g. 1500"
+            className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white text-lg font-bold placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-orange-400/60 focus:border-orange-400/60"
+          />
+          <p className="text-white/40 text-xs mt-1.5">Total revenue a typical client brings over their lifetime</p>
+        </div>
+      </div>
+
+      {/* Assumption note */}
+      <div className="flex items-start gap-2 bg-orange-500/10 border border-orange-400/20 rounded-xl px-4 py-3 mb-8">
+        <TrendingUp size={15} className="text-orange-400 shrink-0 mt-0.5" />
+        <p className="text-orange-200/80 text-xs leading-relaxed">
+          <strong className="text-orange-300">We assume a 25% conversion rate</strong> — that's the conservative end. Most businesses convert higher. If your conversions are better, you'll save even more.
+        </p>
+      </div>
+
+      {/* Results */}
+      {hasData ? (
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+          {/* Big headline */}
+          <div className="text-center mb-8 p-6 rounded-2xl" style={{ background: "linear-gradient(135deg, rgba(249,115,22,0.15) 0%, rgba(234,88,12,0.10) 100%)", border: "1px solid rgba(249,115,22,0.3)" }}>
+            <p className="text-orange-300 text-sm font-bold uppercase tracking-wide mb-2">You're currently leaving on the table</p>
+            <p className="text-5xl md:text-6xl font-black text-white mb-1">{fmt(revenueAtRiskMonthly)}</p>
+            <p className="text-white/50 text-sm">every single month</p>
+            {netROIMonthly > 0 && (
+              <p className="mt-3 text-green-400 font-bold text-lg">
+                Net gain with Jenny: <span className="text-green-300">{fmt(netROIMonthly)}/mo</span>
+              </p>
+            )}
+          </div>
+
+          {/* Breakdown */}
+          <div className="grid sm:grid-cols-2 gap-4">
+            {[
+              { icon: Phone, label: "Missed calls / month", value: mc.toLocaleString(), color: "text-orange-400" },
+              { icon: TrendingUp, label: "Calls that could convert (25%)", value: convertedCalls.toLocaleString(), color: "text-orange-400" },
+              { icon: DollarSign, label: "Revenue at risk / month", value: fmt(revenueAtRiskMonthly), color: "text-orange-300" },
+              { icon: DollarSign, label: "Revenue at risk / year", value: fmt(revenueAtRiskAnnual), color: "text-red-400" },
+              { icon: Calculator, label: "Jenny's monthly cost", value: fmt(JENNY_MONTHLY_COST), color: "text-purple-400" },
+              { icon: CheckCircle2, label: "Calls to break even", value: `${Math.ceil(callsToBreakEven)} call${Math.ceil(callsToBreakEven) === 1 ? "" : "s"}`, color: "text-green-400" },
+            ].map(({ icon: Icon, label, value, color }) => (
+              <div key={label} className="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
+                <Icon size={16} className={`${color} shrink-0`} />
+                <div className="min-w-0">
+                  <p className="text-white/50 text-xs">{label}</p>
+                  <p className={`font-bold text-sm ${color}`}>{value}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA */}
+          <div className="mt-8 text-center">
+            <a
+              href="https://links.mybizsuite.com/payment-link/69a24f5784b2d71d31579a67"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-black text-white text-lg shadow-xl transition-transform hover:scale-105"
+              style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
+            >
+              Get Jenny for {fmt(JENNY_MONTHLY_COST)}/mo <ArrowRight size={18} />
+            </a>
+            <p className="text-white/40 text-xs mt-3">No contracts. Cancel anytime.</p>
+          </div>
+        </motion.div>
+      ) : (
+        <div className="text-center py-8 text-white/30">
+          <Calculator size={40} className="mx-auto mb-3 opacity-40" />
+          <p className="text-sm">Enter your numbers above to see your results.</p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function VoiceAI() {
   return (
@@ -400,6 +517,24 @@ export default function VoiceAI() {
         </div>
       </section>
 
+      {/* ── ROI Calculator Teaser Button ── */}
+      <section className="py-10 px-4 bg-white">
+        <div className="max-w-2xl mx-auto text-center">
+          <AnimatedSection>
+            <p className="text-gray-500 text-sm mb-4">Wondering if Voice AI is worth it for your business?</p>
+            <a
+              href="#roi-calculator"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-white shadow-lg transition-transform hover:scale-105"
+              style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
+            >
+              <Calculator size={18} />
+              Calculate Your ROI — See What Missed Calls Are Costing You
+              <ChevronRight size={16} />
+            </a>
+          </AnimatedSection>
+        </div>
+      </section>
+
       {/* ── How It Makes a Difference ── */}
       <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
@@ -563,6 +698,25 @@ export default function VoiceAI() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── ROI Calculator ── */}
+      <section id="roi-calculator" className="py-20 px-4" style={{ background: "linear-gradient(160deg, oklch(0.11 0.04 260) 0%, oklch(0.15 0.07 290) 100%)" }}>
+        <div className="max-w-3xl mx-auto">
+          <AnimatedSection className="text-center mb-10">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-orange-400/30 bg-orange-500/10 text-orange-300 text-xs font-bold uppercase tracking-wide mb-5">
+              <Calculator size={12} /> ROI Calculator
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-white mb-3">
+              What Are Missed Calls <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #F97316, #FB923C)" }}>Really Costing You?</span>
+            </h2>
+            <p className="text-white/60 max-w-xl mx-auto">
+              Enter two numbers below and see the real dollar impact of unanswered calls — and how quickly Jenny pays for herself.
+            </p>
+          </AnimatedSection>
+
+          <ROICalculator />
         </div>
       </section>
 

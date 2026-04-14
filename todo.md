@@ -309,3 +309,10 @@
 
 ## Blog Page — Category Dropdown Debug
 - [x] Fix empty category dropdown (categories use 'label' field not 'name' — fixed parser)
+
+## Voice AI Page — ROI Calculator
+- [x] Build ROI calculator section (2 inputs: missed calls/month, lifetime client value)
+- [x] Hardcode 25% conversion rate with "conservative estimate" note
+- [x] Bold "you're leaving $X on the table" headline with breakdown
+- [x] Embed calculator between What's Included and final CTA sections
+- [x] Add "Calculate Your ROI" scroll-to button after "Included in Every Plan" section
