@@ -316,3 +316,6 @@
 - [x] Bold "you're leaving $X on the table" headline with breakdown
 - [x] Embed calculator between What's Included and final CTA sections
 - [x] Add "Calculate Your ROI" scroll-to button after "Included in Every Plan" section
+
+## Voice AI ROI Calculator — Rename Jenny
+- [x] Replace "Jenny" with "Your Voice AI" in all calculator text

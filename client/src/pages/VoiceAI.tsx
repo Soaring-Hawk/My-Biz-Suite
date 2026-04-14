@@ -99,7 +99,7 @@ const useCases = [
   },
 ];
 
-const JENNY_MONTHLY_COST = 397;
+const VOICE_AI_MONTHLY_COST = 397;
 const CONVERSION_RATE = 0.25;
 
 function ROICalculator() {
@@ -112,8 +112,8 @@ function ROICalculator() {
   const convertedCalls = Math.round(mc * CONVERSION_RATE);
   const revenueAtRiskMonthly = mc * ltv * CONVERSION_RATE;
   const revenueAtRiskAnnual = revenueAtRiskMonthly * 12;
-  const netROIMonthly = revenueAtRiskMonthly - JENNY_MONTHLY_COST;
-  const callsToBreakEven = JENNY_MONTHLY_COST / (ltv * CONVERSION_RATE);
+  const netROIMonthly = revenueAtRiskMonthly - VOICE_AI_MONTHLY_COST;
+  const callsToBreakEven = VOICE_AI_MONTHLY_COST / (ltv * CONVERSION_RATE);
   const hasData = mc > 0 && ltv > 0;
 
   const fmt = (n: number) =>
@@ -167,7 +167,7 @@ function ROICalculator() {
             <p className="text-white/50 text-sm">every single month</p>
             {netROIMonthly > 0 && (
               <p className="mt-3 text-green-400 font-bold text-lg">
-                Net gain with Jenny: <span className="text-green-300">{fmt(netROIMonthly)}/mo</span>
+                Net gain with your Voice AI: <span className="text-green-300">{fmt(netROIMonthly)}/mo</span>
               </p>
             )}
           </div>
@@ -179,7 +179,7 @@ function ROICalculator() {
               { icon: TrendingUp, label: "Calls that could convert (25%)", value: convertedCalls.toLocaleString(), color: "text-orange-400" },
               { icon: DollarSign, label: "Revenue at risk / month", value: fmt(revenueAtRiskMonthly), color: "text-orange-300" },
               { icon: DollarSign, label: "Revenue at risk / year", value: fmt(revenueAtRiskAnnual), color: "text-red-400" },
-              { icon: Calculator, label: "Jenny's monthly cost", value: fmt(JENNY_MONTHLY_COST), color: "text-purple-400" },
+              { icon: Calculator, label: "Your Voice AI monthly cost", value: fmt(VOICE_AI_MONTHLY_COST), color: "text-purple-400" },
               { icon: CheckCircle2, label: "Calls to break even", value: `${Math.ceil(callsToBreakEven)} call${Math.ceil(callsToBreakEven) === 1 ? "" : "s"}`, color: "text-green-400" },
             ].map(({ icon: Icon, label, value, color }) => (
               <div key={label} className="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
@@ -201,7 +201,7 @@ function ROICalculator() {
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-black text-white text-lg shadow-xl transition-transform hover:scale-105"
               style={{ background: "linear-gradient(135deg, #F97316 0%, #EA580C 100%)" }}
             >
-              Get Jenny for {fmt(JENNY_MONTHLY_COST)}/mo <ArrowRight size={18} />
+              Get Your Voice AI for {fmt(VOICE_AI_MONTHLY_COST)}/mo <ArrowRight size={18} />
             </a>
             <p className="text-white/40 text-xs mt-3">No contracts. Cancel anytime.</p>
           </div>
