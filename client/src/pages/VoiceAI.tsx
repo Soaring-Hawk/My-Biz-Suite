@@ -180,7 +180,7 @@ function ROICalculator() {
               { icon: DollarSign, label: "Revenue at risk / month", value: fmt(revenueAtRiskMonthly), color: "text-orange-300" },
               { icon: DollarSign, label: "Revenue at risk / year", value: fmt(revenueAtRiskAnnual), color: "text-red-400" },
               { icon: Calculator, label: "Your Voice AI monthly cost", value: fmt(VOICE_AI_MONTHLY_COST), color: "text-purple-400" },
-              { icon: CheckCircle2, label: "Calls to break even", value: `${Math.ceil(callsToBreakEven)} call${Math.ceil(callsToBreakEven) === 1 ? "" : "s"}`, color: "text-green-400" },
+              { icon: CheckCircle2, label: "Pays for itself after", value: `${Math.ceil(callsToBreakEven)} answered call${Math.ceil(callsToBreakEven) === 1 ? "" : "s"}`, color: "text-green-400" },
             ].map(({ icon: Icon, label, value, color }) => (
               <div key={label} className="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
                 <Icon size={16} className={`${color} shrink-0`} />

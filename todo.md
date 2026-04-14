@@ -319,3 +319,6 @@
 
 ## Voice AI ROI Calculator — Rename Jenny
 - [x] Replace "Jenny" with "Your Voice AI" in all calculator text
+
+## Voice AI ROI Calculator — Break-Even Label
+- [x] Update "Calls to break even" label to "Pays for itself after X answered calls"
