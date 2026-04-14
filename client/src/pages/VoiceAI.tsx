@@ -712,7 +712,7 @@ export default function VoiceAI() {
               What Are Missed Calls <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #F97316, #FB923C)" }}>Really Costing You?</span>
             </h2>
             <p className="text-white/60 max-w-xl mx-auto">
-              Enter two numbers below and see the real dollar impact of unanswered calls — and how quickly Jenny pays for herself.
+              Enter two numbers below and see the real dollar impact of unanswered calls — and how quickly your new Voice AI pays for itself.
             </p>
           </AnimatedSection>
 
