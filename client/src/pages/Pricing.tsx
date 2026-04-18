@@ -31,7 +31,6 @@ const plans = [
     features: [
       "All 70+ My Biz Suite Platform Features",
       "2-Way Text Messaging",
-      "Missed-Call Text-Back",
       "Consolidated Social Chat",
       "Smart Webchat Widget",
       "Facebook & Google Reviews",
@@ -266,17 +265,24 @@ export default function Pricing() {
                     </p>
 
                     {/* Price */}
-                    <div className="flex items-end gap-1">
-                      <span className={`text-4xl font-900 ${isPopular || plan.name === "Enterprise" ? "text-white" : "text-gray-900"}`}>
-                        ${annual ? plan.annualPrice : plan.price}
-                      </span>
-                      <span className={`text-sm mb-1.5 ${isPopular || plan.name === "Enterprise" ? "text-white/60" : "text-gray-400"}`}>
-                        /month
-                      </span>
+                    <div className="flex items-end gap-2">
+                      <div className="flex items-end gap-1">
+                        <span className={`text-4xl font-900 ${isPopular || plan.name === "Enterprise" ? "text-white" : "text-gray-900"}`}>
+                          ${annual ? plan.annualPrice : plan.price}
+                        </span>
+                        <span className={`text-sm mb-1.5 ${isPopular || plan.name === "Enterprise" ? "text-white/60" : "text-gray-400"}`}>
+                          /month
+                        </span>
+                      </div>
+                      {annual && (
+                        <span className="mb-1.5 inline-block bg-green-500 text-white text-xs font-700 px-2 py-0.5 rounded-full">
+                          Save ${(plan.price - plan.annualPrice) * 12}/yr
+                        </span>
+                      )}
                     </div>
                     {annual && (
                       <p className={`text-xs mt-1 ${isPopular || plan.name === "Enterprise" ? "text-white/60" : "text-gray-400"}`}>
-                        Billed annually · Save ${(plan.price - plan.annualPrice) * 12}/yr
+                        Billed annually · 2 months free
                       </p>
                     )}
                     {plan.setupFee && (

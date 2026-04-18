@@ -20,7 +20,6 @@ const featureCategories = [
     description: "Centralize every customer conversation into one powerful inbox.",
     features: [
       { name: "2-Way Text Messaging", desc: "Have real, two-way SMS conversations with customers directly from the platform." },
-      { name: "Missed-Call Text-Back", desc: "Automatically send a personalized text to anyone who calls and doesn't reach you." },
       { name: "Consolidated Social Chat", desc: "Manage Facebook Messenger, Instagram DMs, and Google Business Chat in one stream." },
       { name: "Smart Webchat Widget", desc: "Convert website visitors into leads with an intelligent, customizable chat widget." },
       { name: "Text Snippets", desc: "Save time with pre-written replies to your most frequently asked questions." },

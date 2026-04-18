@@ -322,3 +322,27 @@
 
 ## Voice AI ROI Calculator — Break-Even Label
 - [x] Update "Calls to break even" label to "Pays for itself after X answered calls"
+
+## GHL Header & Footer HTML Export
+- [x] Build standalone HTML header file with inline styles for GHL
+- [x] Build standalone HTML footer file with inline styles for GHL
+- [x] Upload both files and provide public URLs
+
+## Site Optimization Brief — Priority 1
+- [ ] Fix hero badge text: "Your 24/7 AI Voice Receptionist — Plus Every Tool to Capture, Convert, and Scale."
+- [ ] Fix hero subheadline
+- [ ] Change primary CTA from "Learn More" to "Book a Free Demo"
+- [ ] Add trust microcopy line below hero CTAs
+- [ ] Reorder features grid (Voice AI first)
+- [ ] Fix footer legal links to mybizsuite.com/privacy, /terms, /cookies
+
+## Site Optimization Brief — Priority 2
+- [ ] Add Bradley Meyer testimonial below trust line in hero
+- [ ] Update Pillar 01 heading, subheading, and body copy
+- [ ] Add FAQ section to homepage with JSON-LD schema
+- [ ] Add annual savings badges to pricing cards
+
+## Site Optimization Brief — Priority 3
+- [ ] Add "From the Blog" 3-post grid section to homepage
+- [ ] Add Google Reviews badge near testimonials section
+- [ ] Add "Wallet Fees" link to footer legal section

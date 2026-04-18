@@ -1,14 +1,15 @@
-import { useEffect, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 import {
   MessageSquare, Star, Zap, BarChart3, ArrowRight, CheckCircle2,
   Phone, Globe, Bot, Mail, TrendingUp, Shield, Smartphone, Users,
-  ChevronRight, Play, Sparkles, Target, Rocket, Award, BookOpen
+  ChevronRight, Play, Sparkles, Target, Rocket, Award, BookOpen, ChevronDown, Calendar
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { trpc } from "@/lib/trpc";
 
 const LOGO_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663082761896/MdwAgqKbQdEbcBVJ.png";
 
@@ -21,6 +22,72 @@ const stagger = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.12 } },
 };
+
+function HomeFaqItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border border-gray-200 rounded-xl overflow-hidden">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between px-5 py-4 text-left bg-white hover:bg-gray-50 transition-colors"
+      >
+        <span className="font-700 text-gray-900 text-sm pr-4">{q}</span>
+        <ChevronDown size={16} className={`text-gray-400 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <div className="px-5 pb-4 bg-white">
+          <p className="text-gray-500 text-sm leading-relaxed">{a}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function HomeBlogPreview() {
+  const { data } = trpc.blog.list.useQuery({});
+  const posts = Array.isArray(data) ? data.slice(0, 3) : [];
+  if (posts.length === 0) return null;
+  return (
+    <section className="py-16 lg:py-20 bg-white border-t border-gray-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-end justify-between mb-10">
+          <div>
+            <span className="inline-block bg-purple-50 text-purple-700 text-sm font-700 px-4 py-1.5 rounded-full mb-3 uppercase tracking-wide">From the Blog</span>
+            <h2 className="text-3xl sm:text-4xl font-900 text-gray-900">Latest Insights</h2>
+          </div>
+          <Link href="/blog" className="hidden sm:flex items-center gap-1 text-purple-700 font-600 text-sm hover:underline">
+            View All Articles <ArrowRight size={14} />
+          </Link>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {posts.map((post: any) => (
+            <Link key={post.id} href={`/blog/${post.slug}`} className="group block bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300">
+              {post.featuredImage && (
+                <div className="aspect-video overflow-hidden bg-gray-100">
+                  <img src={post.featuredImage} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                </div>
+              )}
+              <div className="p-5">
+                {post.categories?.[0] && (
+                  <span className="text-xs font-700 text-orange-500 uppercase tracking-wide mb-2 block">{post.categories[0].label ?? post.categories[0].name}</span>
+                )}
+                <h3 className="font-800 text-gray-900 text-sm leading-snug mb-2 group-hover:text-purple-700 transition-colors line-clamp-2">{post.title}</h3>
+                {post.excerpt && <p className="text-gray-400 text-xs leading-relaxed line-clamp-2">{post.excerpt}</p>}
+                <div className="flex items-center gap-1 mt-3 text-gray-400 text-xs">
+                  <Calendar size={11} />
+                  <span>{new Date(post.publishedAt ?? post.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="text-center mt-8 sm:hidden">
+          <Link href="/blog" className="text-purple-700 font-600 text-sm hover:underline">View All Articles →</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function AnimatedSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef(null);
@@ -36,12 +103,12 @@ function AnimatedSection({ children, className = "" }: { children: React.ReactNo
 const growthStackItems = [
   {
     number: "01",
-    icon: MessageSquare,
-    title: "Lead Capture & Conversion Engine",
-    tagline: "Never miss another lead",
+    icon: Bot,
+    title: "Voice AI & Lead Capture Engine",
+    tagline: "Your 24/7 AI receptionist",
     description:
-      "Automatically capture every lead the moment they reach out. Voice AI Agent, 2-Way Texting, and Consolidated Social Chat ensure every prospect gets an instant, personalized response — even when you're on the job.",
-    features: ["Capture Leads and Get Appointments 24/7", "Instant Responses to Social Media Post Inquiries", "Consolidated Social Chat", "Smart Webchat Widget"],
+      "Your Voice AI answers every call, qualifies every lead, and books appointments around the clock — so you never lose revenue to a missed call again. 2-Way Texting and Consolidated Social Chat ensure every prospect gets an instant, personalized response.",
+    features: ["Voice AI Answers Calls 24/7", "Instant Responses to Social Media Post Inquiries", "Smart Webchat Widget", "2-Way Text Messaging"],
     color: "from-orange-500 to-orange-600",
     bgColor: "bg-orange-50",
     iconColor: "text-orange-500",
@@ -190,10 +257,10 @@ const clientLogos = [
 ];
 
 const keyFeatures = [
-  { icon: Phone, title: "Missed-Call Text-Back", desc: "Instantly text every missed caller so no lead slips away." },
+  { icon: Bot, title: "Voice AI Assistant", desc: "AI answers calls, qualifies leads, and books appointments 24/7." },
+  { icon: MessageSquare, title: "Conversation AI Bot", desc: "Instant, intelligent responses to every inquiry." },
   { icon: MessageSquare, title: "2-Way Text Messaging", desc: "Have real conversations with customers via SMS from one inbox." },
   { icon: Star, title: "Review Automation", desc: "Automatically request and manage Google & Facebook reviews." },
-  { icon: Bot, title: "Voice AI Assistant", desc: "AI answers calls, qualifies leads, and books appointments 24/7." },
   { icon: Globe, title: "Smart Webchat Widget", desc: "Convert website visitors into leads with intelligent chat." },
   { icon: Mail, title: "Email Marketing", desc: "Beautiful drag-and-drop campaigns with AI-generated copy." },
   { icon: Smartphone, title: "Mobile App", desc: "Run your entire business from your pocket, anywhere." },
@@ -233,16 +300,16 @@ export default function Home() {
               {/* Badge */}
               <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6">
                 <Sparkles size={14} className="text-orange-400" />
-                <span className="text-white/90 text-sm font-500">Over 70 Tools. One Platform. Zero Duct Tape.</span>
+                <span className="text-white/90 text-sm font-500">Your 24/7 AI Voice Receptionist — Plus Every Tool to Capture, Convert, and Scale.</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-900 text-white leading-[1.1] mb-6">
-                The All-In-One Platform for{" "}
-                <span className="text-gradient-orange">Automated Revenue</span>
+                Your 24/7 AI Voice Receptionist —{" "}
+                <span className="text-gradient-orange">Plus Every Tool to Capture, Convert, and Scale.</span>
               </h1>
 
               <p className="text-lg sm:text-xl text-white/75 leading-relaxed mb-8 max-w-xl">
-                Capture leads, convert them into customers, and scale your reputation — all from one powerful platform. Say goodbye to duct-taped solutions forever.
+                My Biz Suite answers every call, captures every lead, and runs your business around the clock — starting at $97/month. No contracts. No duct tape.
               </p>
 
               {/* Key proof points */}
@@ -264,7 +331,7 @@ export default function Home() {
                   style={{ background: "linear-gradient(135deg, oklch(0.70 0.19 42) 0%, oklch(0.55 0.19 42) 100%)" }}
                 >
                   <a href="https://links.mybizsuite.com/widget/booking/ZAO9vhE9APGcpIUUDXYW" target="_blank" rel="noopener noreferrer">
-                    Learn More <ArrowRight size={18} className="ml-2" />
+                    Book a Free Demo <ArrowRight size={18} className="ml-2" />
                   </a>
                 </Button>
                 <Button
@@ -277,6 +344,19 @@ export default function Home() {
                     View Pricing
                   </Link>
                 </Button>
+              </div>
+
+              {/* Trust microcopy + hero testimonial */}
+              <div className="mt-5 space-y-3">
+                <p className="text-white/50 text-sm">
+                  Trusted by 70+ businesses nationwide · 4.9★ average rating · No contracts
+                </p>
+                <blockquote className="border-l-2 border-orange-400/60 pl-4">
+                  <p className="text-white/70 text-sm italic leading-relaxed">
+                    "I spent days looking for a system that could do what My Biz Suite does."
+                  </p>
+                  <cite className="text-white/45 text-xs not-italic mt-1 block">— Bradley Meyer, Transactional Realty</cite>
+                </blockquote>
               </div>
 
               {/* Social proof mini */}
@@ -739,6 +819,42 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── FAQ ──────────────────────────────────────────────────────────── */}
+      <section className="py-16 lg:py-20 bg-gradient-section">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What is My Biz Suite?", "acceptedAnswer": { "@type": "Answer", "text": "My Biz Suite is an all-in-one business platform that includes a Voice AI receptionist, Conversation AI, reputation management, email marketing, sales funnels, and 70+ tools — all in one subscription starting at $97/month." } },
+            { "@type": "Question", "name": "How much does My Biz Suite cost?", "acceptedAnswer": { "@type": "Answer", "text": "Plans start at $97/month for the Starter plan. The Growth Stack is $397/month and includes done-for-you AI setup. Enterprise is $1,497/month with a one-time setup fee. Annual plans save you 2 months." } },
+            { "@type": "Question", "name": "Is there a contract?", "acceptedAnswer": { "@type": "Answer", "text": "No contracts, ever. All plans are month-to-month and you can cancel at any time." } },
+            { "@type": "Question", "name": "What kind of support do I get?", "acceptedAnswer": { "@type": "Answer", "text": "Every member gets the full Member Support Stack: the Launch Pad guided setup, Ask AI (coming soon), AI Studios, a Help Widget with knowledge base and AI chat, and access to the community with weekly live training with Patrick. Growth Stack members also get Patrick's direct contact number." } },
+          ]
+        }) }} />
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="inline-block bg-orange-50 text-orange-600 text-sm font-700 px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">Common Questions</span>
+            <h2 className="text-3xl sm:text-4xl font-900 text-gray-900">Frequently Asked Questions</h2>
+          </div>
+          <div className="space-y-4">
+            {[
+              { q: "What is My Biz Suite?", a: "My Biz Suite is an all-in-one business platform that includes a Voice AI receptionist, Conversation AI, reputation management, email marketing, sales funnels, and 70+ tools — all in one subscription starting at $97/month." },
+              { q: "How much does My Biz Suite cost?", a: "Plans start at $97/month for the Starter plan. The Growth Stack is $397/month and includes done-for-you AI setup. Enterprise is $1,497/month with a one-time setup fee. Annual plans save you 2 months." },
+              { q: "Is there a contract?", a: "No contracts, ever. All plans are month-to-month and you can cancel at any time." },
+              { q: "What kind of support do I get?", a: "Every member gets the full Member Support Stack: the Launch Pad guided setup, Ask AI (coming soon), AI Studios, a Help Widget with knowledge base and AI chat, and access to the community with weekly live training with Patrick. Growth Stack members also get Patrick's direct contact number during onboarding." },
+            ].map(({ q, a }, i) => (
+              <HomeFaqItem key={i} q={q} a={a} />
+            ))}
+          </div>
+          <div className="text-center mt-8">
+            <Link href="/pricing#faq" className="text-purple-700 font-600 text-sm hover:underline">See all FAQs on the Pricing page →</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FROM THE BLOG ─────────────────────────────────────────────────── */}
+      <HomeBlogPreview />
 
       {/* ── FINAL CTA ────────────────────────────────────────────────────── */}
       <section className="py-20 lg:py-28">
