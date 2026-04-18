@@ -111,6 +111,7 @@ export default function Footer() {
             <a href="https://mybizsuite.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-gray-300 text-xs transition-colors">Privacy Policy</a>
             <a href="https://mybizsuite.com/terms" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-gray-300 text-xs transition-colors">Terms of Service</a>
             <a href="https://mybizsuite.com/cookies" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-gray-300 text-xs transition-colors">Cookie Policy</a>
+            <a href="/wallet-fees" className="text-gray-500 hover:text-gray-300 text-xs transition-colors">Wallet Fees</a>
           </div>
         </div>
       </div>

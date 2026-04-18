@@ -104,10 +104,10 @@ const growthStackItems = [
   {
     number: "01",
     icon: Bot,
-    title: "Voice AI & Lead Capture Engine",
-    tagline: "Your 24/7 AI receptionist",
+    title: "24/7 AI Voice Receptionist & Lead Capture",
+    tagline: "Your business answers every call — automatically",
     description:
-      "Your Voice AI answers every call, qualifies every lead, and books appointments around the clock — so you never lose revenue to a missed call again. 2-Way Texting and Consolidated Social Chat ensure every prospect gets an instant, personalized response.",
+      "My Biz Suite's Voice AI Receptionist answers every call, qualifies every lead, and books appointments — 24 hours a day, 7 days a week. Add 2-Way Texting and Consolidated Social Chat, and no inquiry ever falls through the cracks again.",
     features: ["Voice AI Answers Calls 24/7", "Instant Responses to Social Media Post Inquiries", "Smart Webchat Widget", "2-Way Text Messaging"],
     color: "from-orange-500 to-orange-600",
     bgColor: "bg-orange-50",
@@ -721,6 +721,31 @@ export default function Home() {
                 <div className="text-white/60 text-sm font-500">{stat.label}</div>
               </div>
             ))}
+          </motion.div>
+
+          {/* Google Reviews Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mt-8 flex justify-center"
+          >
+            <a
+              href="https://www.google.com/search?q=my+biz+suite"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-white border border-gray-200 rounded-full px-5 py-2.5 shadow-sm hover:shadow-md transition-shadow duration-200 group"
+            >
+              <div className="flex gap-0.5">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={14} className="fill-yellow-400 text-yellow-400" />
+                ))}
+              </div>
+              <span className="text-sm font-600 text-gray-800">4.9</span>
+              <span className="text-sm text-gray-500">— Verified by</span>
+              <span className="text-sm font-700 text-gray-700 group-hover:text-orange-500 transition-colors">Google Reviews</span>
+            </a>
           </motion.div>
         </div>
       </section>
