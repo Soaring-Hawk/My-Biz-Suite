@@ -22,6 +22,7 @@ import Store from "./pages/Store";
 import WalletFees from "./pages/WalletFees";
 import Support from "./pages/Support";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Terms from "./pages/Terms";
 
 function Router() {
   return (
@@ -45,6 +46,7 @@ function Router() {
       <Route path="/wallet-fees" component={WalletFees} />
       <Route path="/support" component={Support} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/terms" component={Terms} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

@@ -351,3 +351,8 @@
 - [x] Create /privacy-policy page with FTC doc script as main content
 - [x] Add route to App.tsx
 - [x] Update all privacy policy links across the site to /privacy-policy
+
+## Terms of Use Page (/terms)
+- [x] Create /terms page with FTC doc-21485 script as main content
+- [x] Add route to App.tsx
+- [x] Update all Terms of Service/Use links across the site to /terms
