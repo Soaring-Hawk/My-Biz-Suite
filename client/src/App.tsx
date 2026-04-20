@@ -23,6 +23,7 @@ import WalletFees from "./pages/WalletFees";
 import Support from "./pages/Support";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Terms from "./pages/Terms";
+import CookiePolicy from "./pages/CookiePolicy";
 
 function Router() {
   return (
@@ -47,6 +48,7 @@ function Router() {
       <Route path="/support" component={Support} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms" component={Terms} />
+      <Route path="/cookies" component={CookiePolicy} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

@@ -110,7 +110,7 @@ export default function Footer() {
           <div className="flex items-center gap-5">
             <a href="/privacy-policy" className="text-gray-500 hover:text-gray-300 text-xs transition-colors">Privacy Policy</a>
             <a href="/terms" className="text-gray-500 hover:text-gray-300 text-xs transition-colors">Terms of Service</a>
-            <a href="https://mybizsuite.com/cookies" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-gray-300 text-xs transition-colors">Cookie Policy</a>
+            <a href="/cookies" className="text-gray-500 hover:text-gray-300 text-xs transition-colors">Cookie Policy</a>
             <a href="/wallet-fees" className="text-gray-500 hover:text-gray-300 text-xs transition-colors">Wallet Fees</a>
           </div>
         </div>

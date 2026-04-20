@@ -356,3 +356,8 @@
 - [x] Create /terms page with FTC doc-21485 script as main content
 - [x] Add route to App.tsx
 - [x] Update all Terms of Service/Use links across the site to /terms
+
+## Cookie Policy Page (/cookies)
+- [x] Create standard Cookie Policy page (CookiePolicy.tsx)
+- [x] Add /cookies route to App.tsx
+- [x] Update Footer cookie policy link to internal /cookies route
