@@ -346,3 +346,8 @@
 - [ ] Add "From the Blog" 3-post grid section to homepage
 - [ ] Add Google Reviews badge near testimonials section
 - [ ] Add "Wallet Fees" link to footer legal section
+
+## Privacy Policy Page (/privacy-policy)
+- [x] Create /privacy-policy page with FTC doc script as main content
+- [x] Add route to App.tsx
+- [x] Update all privacy policy links across the site to /privacy-policy

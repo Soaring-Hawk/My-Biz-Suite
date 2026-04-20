@@ -379,7 +379,7 @@ export default function Contact() {
 
                       <p className="text-xs text-gray-400 text-center">
                         By submitting this form, you agree to our{" "}
-                        <a href="#" className="text-purple-600 hover:underline">Privacy Policy</a>.
+                        <a href="/privacy-policy" className="text-purple-600 hover:underline">Privacy Policy</a>.
                         We'll never share your information.
                       </p>
                     </form>
