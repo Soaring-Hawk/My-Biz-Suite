@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -170,6 +170,32 @@ const faqs = [
 export default function Pricing() {
   const [annual, setAnnual] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  useEffect(() => {
+    document.title = "Pricing | My Biz Suite — Plans Starting at $97/month";
+
+    let meta = document.querySelector<HTMLMetaElement>("meta[name='description']");
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      document.head.appendChild(meta);
+    }
+    meta.content =
+      "My Biz Suite pricing plans start at $97/month. No contracts, no hidden fees. Compare Starter, Growth Stack, and Enterprise plans for your business.";
+
+    let kw = document.querySelector<HTMLMetaElement>("meta[name='keywords']");
+    if (!kw) {
+      kw = document.createElement("meta");
+      kw.name = "keywords";
+      document.head.appendChild(kw);
+    }
+    kw.content =
+      "My Biz Suite pricing, business automation pricing, CRM pricing, AI tools pricing, small business software cost, $97 per month CRM";
+
+    return () => {
+      document.title = "My Biz Suite";
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-white">

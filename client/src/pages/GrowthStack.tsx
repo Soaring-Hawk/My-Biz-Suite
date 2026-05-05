@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import {
   CheckCircle2, ChevronDown, ChevronUp, ChevronRight, ArrowRight, Zap, Star,
@@ -131,6 +131,32 @@ function StepSection({
 
 /* ─── Main Page ─────────────────────────────────────────────────────────────── */
 export default function GrowthStack() {
+  useEffect(() => {
+    document.title = "My Biz Growth Stack™ | Done-With-You AI Revenue System";
+
+    let meta = document.querySelector<HTMLMetaElement>("meta[name='description']");
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      document.head.appendChild(meta);
+    }
+    meta.content =
+      "The My Biz Growth Stack is a done-with-you AI system that captures leads, builds your reputation, automates follow-up, and grows your revenue 24/7.";
+
+    let kw = document.querySelector<HTMLMetaElement>("meta[name='keywords']");
+    if (!kw) {
+      kw = document.createElement("meta");
+      kw.name = "keywords";
+      document.head.appendChild(kw);
+    }
+    kw.content =
+      "My Biz Growth Stack, done-with-you business system, AI revenue engine, lead capture automation, reputation management, business growth platform, GoHighLevel";
+
+    return () => {
+      document.title = "My Biz Suite";
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />

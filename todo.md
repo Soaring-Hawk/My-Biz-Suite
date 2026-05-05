@@ -367,3 +367,8 @@
 - [x] Set document.title to 30-60 characters via useEffect
 - [x] Add meta description (50-160 characters) via useEffect
 - [x] Ensure keyword-rich copy visible on page
+
+## SEO Audit & Fixes — Features, Pricing, Growth Stack
+- [x] Audit and fix SEO on /features (title, H1, description, keywords)
+- [x] Audit and fix SEO on /pricing (title, H1, description, keywords)
+- [x] Audit and fix SEO on /growth-stack (title, H1, description, keywords)

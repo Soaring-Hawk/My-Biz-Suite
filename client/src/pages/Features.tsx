@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -159,6 +160,32 @@ const featureCategories = [
 ];
 
 export default function Features() {
+  useEffect(() => {
+    document.title = "Features | My Biz Suite — 70+ Business Automation Tools";
+
+    let meta = document.querySelector<HTMLMetaElement>("meta[name='description']");
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      document.head.appendChild(meta);
+    }
+    meta.content =
+      "Explore 70+ tools in My Biz Suite: AI voice receptionist, reputation management, email marketing, CRM, workflow automation, and more — one platform.";
+
+    let kw = document.querySelector<HTMLMetaElement>("meta[name='keywords']");
+    if (!kw) {
+      kw = document.createElement("meta");
+      kw.name = "keywords";
+      document.head.appendChild(kw);
+    }
+    kw.content =
+      "business automation features, AI voice receptionist, CRM tools, reputation management, email marketing, workflow automation, My Biz Suite features";
+
+    return () => {
+      document.title = "My Biz Suite";
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
