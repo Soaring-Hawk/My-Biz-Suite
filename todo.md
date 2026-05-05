@@ -361,3 +361,9 @@
 - [x] Create standard Cookie Policy page (CookiePolicy.tsx)
 - [x] Add /cookies route to App.tsx
 - [x] Update Footer cookie policy link to internal /cookies route
+
+## Homepage SEO Fixes (/)
+- [x] Shorten H1 to 80 characters or fewer
+- [x] Set document.title to 30-60 characters via useEffect
+- [x] Add meta description (50-160 characters) via useEffect
+- [x] Ensure keyword-rich copy visible on page

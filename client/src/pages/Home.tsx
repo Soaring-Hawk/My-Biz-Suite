@@ -269,6 +269,35 @@ const keyFeatures = [
 
 /* ─── Component ───────────────────────────────────────────────────────────── */
 export default function Home() {
+  useEffect(() => {
+    // SEO: page title
+    document.title = "My Biz Suite | AI Business Automation Platform";
+
+    // SEO: meta description
+    let meta = document.querySelector<HTMLMetaElement>("meta[name='description']");
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      document.head.appendChild(meta);
+    }
+    meta.content =
+      "My Biz Suite gives your business a 24/7 AI voice receptionist, automated follow-up, and reputation management — starting at $97/month.";
+
+    // SEO: keywords
+    let kw = document.querySelector<HTMLMetaElement>("meta[name='keywords']");
+    if (!kw) {
+      kw = document.createElement("meta");
+      kw.name = "keywords";
+      document.head.appendChild(kw);
+    }
+    kw.content =
+      "AI voice receptionist, business automation, CRM, reputation management, lead capture, GoHighLevel, My Biz Suite, AI tools for small business";
+
+    return () => {
+      document.title = "My Biz Suite";
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
@@ -305,7 +334,7 @@ export default function Home() {
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-900 text-white leading-[1.1] mb-6">
                 Your 24/7 AI Voice Receptionist —{" "}
-                <span className="text-gradient-orange">Plus Every Tool to Capture, Convert, and Scale.</span>
+                <span className="text-gradient-orange">Capture, Convert &amp; Scale.</span>
               </h1>
 
               <p className="text-lg sm:text-xl text-white/75 leading-relaxed mb-8 max-w-xl">
