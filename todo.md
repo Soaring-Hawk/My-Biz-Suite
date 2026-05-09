@@ -372,3 +372,7 @@
 - [x] Audit and fix SEO on /features (title, H1, description, keywords)
 - [x] Audit and fix SEO on /pricing (title, H1, description, keywords)
 - [x] Audit and fix SEO on /growth-stack (title, H1, description, keywords)
+
+## ROI Calculator Direct Link
+- [x] Add /ai-tools/voice-ai/roi-calculator route to App.tsx
+- [x] Update VoiceAI page to auto-scroll to #roi-calculator when hash is present on mount

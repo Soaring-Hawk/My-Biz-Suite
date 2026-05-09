@@ -11,6 +11,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import GrowthStack from "./pages/GrowthStack";
 import VoiceAI from "./pages/VoiceAI";
+import VoiceAIROI from "./pages/VoiceAIROI";
 import ConversationAI from "./pages/ConversationAI";
 import Blog from "./pages/Blog";
 import ScrollToTop from "./components/ScrollToTop";
@@ -36,6 +37,7 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       <Route path="/growth-stack" component={GrowthStack} />
+      <Route path="/ai-tools/voice-ai/roi-calculator" component={VoiceAIROI} />
       <Route path="/ai-tools/voice-ai" component={VoiceAI} />
       <Route path="/ai-tools/conversation-ai" component={ConversationAI} />
       <Route path="/ai-tools/funnel-builder" component={FunnelBuilder} />
